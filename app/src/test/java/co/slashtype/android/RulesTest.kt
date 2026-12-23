@@ -48,6 +48,12 @@ class RulesTest {
         assertTrue(offers("late").isEmpty()); assertTrue(offers("see ").isEmpty()); assertTrue(offers("(").isEmpty())
     }
 
+    @Test fun aWordTheKeyboardWritesAgain() {
+        assertEquals("/addr please", KeywordRule.goOn("/addr plea", "please")); assertEquals("/addr please", KeywordRule.goOn("/addr plea", "se"))
+        assertEquals("/addr ", KeywordRule.goOn("/addr", "addr ")); assertEquals("/late ok", KeywordRule.goOn("/late o", "ok"))
+        assertEquals("/late aa", KeywordRule.goOn("/late a", "a")); assertEquals("/late", KeywordRule.goOn("/late", ""))
+    }
+
     @Test fun whatIsWrongWithAKeyword() {
         val have = listOf(Snippet("/a1", "x"))
         assertEquals(Snippet.Problem.SHORT, Snippet.problem("/", "x", have)); assertEquals(Snippet.Problem.SPACE, Snippet.problem("/a b", "x", have))

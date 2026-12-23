@@ -57,6 +57,16 @@ object KeywordRule {
         return byKeyword + byName
     }
 
+    /**
+     * What a person typed so far ([stream]) and what came next ([more]). A keyboard that had not finished its word writes
+     * it once more, one letter longer ("plea", then "pleas"): then only what is new is added.
+     */
+    fun goOn(stream: String, more: String): String {
+        val word = stream.takeLastWhile { it.isLetterOrDigit() }
+        val again = word.isNotEmpty() && more.startsWith(word) && (word.length > 1 || more.length > 1)
+        return (if (again) stream.dropLast(word.length) else stream) + more
+    }
+
     private val joiners = setOf('/', '\\', '.', ':', '_', '-', '~', '@', '$', '%', '#', '&', '=', '+')
 
     fun startsAfter(previous: Char) = previous.isWhitespace() || !previous.isLetterOrDigit() && previous !in joiners

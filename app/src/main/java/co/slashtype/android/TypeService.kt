@@ -124,30 +124,42 @@ class TypeService : AccessibilityService() {
         if (!method.currentInputStarted || method.currentInputEditorInfo?.packageName != node.packageName?.toString()) return false
         val line = method.currentInputConnection ?: return false
         fun read() = line.getSurroundingText(NEAR, 0, 0)?.let { Near(it.text.toString().take(it.selectionEnd.coerceIn(0, it.text.length)), it.offset) }
-        // Letters typed since then stand behind the keyword, and stay.
-        var behind = ""
-        var lost = ""
-        // The person's keyboard goes on meanwhile and can write its word once more: look again until the place is clean.
-        for (look in 0..4) {
-            val extra = extra(read() ?: return false, ahead) ?: return false
-            if (extra.startsWith(typed)) behind = extra.substring(typed.length) else if (look == 0) return false
-            if (extra.isEmpty()) break
+        /** Empties the place between [ahead] and the cursor; what an unfinished word there took along of [ahead] comes back. */
+        fun clear(): String? {
             // The keyboard may still hold the last word as unfinished ("composing"); writing nothing ends that and removes it.
             line.commitText("", 1, null)
-            val near = read() ?: return false
-            val left = extra(near, ahead)
-            if (left == null) { // The unfinished word began before the keyword: that part goes back in.
-                lost = if (near.offset >= 0) ahead.drop(near.offset + near.text.length) else ""
-                break
-            }
-            if (left.isEmpty()) break
-            line.deleteSurroundingText(left.length, 0)
+            val near = read() ?: return null
+            val left = extra(near, ahead) ?: return if (near.offset >= 0) ahead.drop(near.offset + near.text.length) else ""
+            if (left.isNotEmpty()) line.deleteSurroundingText(left.length, 0)
+            return ""
         }
+        val stands = extra(read() ?: return false, ahead) ?: return false
+        if (!stands.startsWith(typed)) return false
         val cursor = filled.text.length - filled.cursorBack
-        val all = lost + filled.text.substring(0, cursor) + behind + filled.text.substring(cursor)
-        all.split(Placeholders.CLIPBOARD).forEachIndexed { i, part ->
+        val before = filled.text.substring(0, cursor)
+        val after = filled.text.substring(cursor)
+        // Letters typed since then stand behind the keyword, and stay, where the cursor is to be.
+        var stream = stands
+        fun write(lost: String) = (lost + before + stream.substring(typed.length) + after).split(Placeholders.CLIPBOARD).forEachIndexed { i, part ->
             if (i > 0) line.performContextMenuAction(android.R.id.paste)
             if (part.isNotEmpty()) line.commitText(part, 1, null)
+        }
+        write(clear() ?: return false)
+        // The person types on meanwhile: letters can land in front of the snippet, and the keyboard can write its last word
+        // once more. So look at what stands there, and put it right.
+        if (Placeholders.CLIPBOARD !in filled.text) for (look in 0..5) {
+            if (look > 0) Thread.sleep(40)
+            val now = extra(read() ?: break, ahead) ?: break
+            val at = now.indexOf(before).takeIf { it >= 0 } ?: break
+            val early = now.substring(0, at)
+            val whole = stream.substring(typed.length) + after
+            val rest = now.substring(at + before.length)
+            if (!rest.startsWith(whole)) break
+            val late = rest.substring(whole.length)
+            val meant = KeywordRule.goOn(KeywordRule.goOn(stream, early), late)
+            if (early.isEmpty() && (late.isEmpty() || after.isEmpty() && meant == stream + late)) { if (look >= 3) break else continue }
+            stream = if (meant.startsWith(typed)) meant else typed
+            write(clear() ?: break)
         }
         if (filled.cursorBack > 0) line.getSurroundingText(NEAR, 0, 0)?.let { val end = it.offset + it.selectionEnd; if (it.offset >= 0) line.setSelection(end - filled.cursorBack, end - filled.cursorBack) }
         return true
