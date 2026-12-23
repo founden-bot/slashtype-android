@@ -12,6 +12,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
@@ -45,6 +46,8 @@ class TypeService : AccessibilityService() {
     /** The text up to the keyword's end, and the most typed behind it that the field reported before the snippet took its place. */
     @Volatile private var ready = ""
     @Volatile private var reported: String? = null
+    /** When a field last reported a change. */
+    @Volatile private var changedAt = 0L
 
     override fun onServiceConnected() {
         running = this
@@ -76,6 +79,7 @@ class TypeService : AccessibilityService() {
         // What stood before the cursor before this change: the old text up to the same distance from its end.
         val was = old?.let { o -> o.substring(0, (o.length - (text.length - cursor)).coerceIn(0, o.length)) } ?: before
         before = now
+        changedAt = SystemClock.uptimeMillis()
         val node = event.source
         if (BuildConfig.DEBUG) Log.d("TYPED", "event ${event.packageName} [$was] to [$now] ${node?.className} editable ${node?.isEditable} busy $busy")
         if (node == null) return bar.hide()
@@ -120,8 +124,11 @@ class TypeService : AccessibilityService() {
             val filled = Placeholders.fill(snippet.text, PhoneClock)
             var byKeys = false
             val done = runCatching {
-                // A web page does not say what stands before its cursor when asked as a keyboard asks, only as a field.
-                byKeys = Build.VERSION.SDK_INT >= 33 && webRole(node) == null && asKeyboard(typed, ahead, filled, node)
+                // A web page does not say what stands before its cursor when asked as a keyboard asks, only as a field. It
+                // also follows slowly: a letter typed while the snippet goes in would be lost there, so typing rests first.
+                val web = webRole(node) != null
+                if (web) rest()
+                byKeys = Build.VERSION.SDK_INT >= 33 && !web && asKeyboard(typed, ahead, filled, node)
                 byKeys || asField(typed, ahead, filled, node)
             }.onFailure { if (BuildConfig.DEBUG) Log.w("TYPED", it) }.getOrDefault(false)
             if (BuildConfig.DEBUG) Log.i("TYPED", "inserted: $done by ${if (byKeys) "keyboard" else "field"} ${node.className} ${webRole(node)}")
@@ -141,6 +148,12 @@ class TypeService : AccessibilityService() {
                 shelf.all.firstOrNull { it.keyword == next.keyword }?.let { insert(it, next.keyword, now.substring(0, next.start), there) }
             }, 60)
         }
+    }
+
+    /** Waits until no key has come for a moment, two and a half seconds at most. */
+    private fun rest() {
+        val end = SystemClock.uptimeMillis() + 2500
+        while (SystemClock.uptimeMillis() - changedAt < 350 && SystemClock.uptimeMillis() < end) Thread.sleep(40)
     }
 
     /** The keyword and what was typed behind it, as the field last reported them before [snippet] took their place. */
