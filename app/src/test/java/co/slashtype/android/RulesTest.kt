@@ -35,6 +35,9 @@ class RulesTest {
         assertEquals("/addr", typed("/add", "/addr")); assertEquals("/addr", typed("Hi /ad", "Hi /addr")) // a suggestion finishing it
         assertNull(typed("", "/addr")); assertNull(typed("Hi ", "Hi send /addr")) // pasted
         assertNull(typed("/addrx", "/addr")) // Backspace
+        val own = setOf("/住所", "/地址", "/адрес")
+        assertEquals(KeywordRule.Match("/住所", 3), KeywordRule.typed("はい /じゅうしょ", "はい /住所", own)); assertEquals(KeywordRule.Match("/地址", 0), KeywordRule.typed("/", "/地址", own))
+        assertEquals(KeywordRule.Match("/адрес", 4), KeywordRule.typed("вот /адре", "вот /адрес", own)); assertNull(KeywordRule.typed("はい", "/住所", own))
         assertEquals(KeywordRule.Match("/late", 3), KeywordRule.typed("o", "ok /late bye", keys, whole = true)); assertNull(typed("o", "ok /late bye")) // the practice field of a phone that froze
         assertNull(typed("/addr", "/addr")); assertEquals("/mo", typed("/mo", "/mo "))
         assertEquals("/addr", typed("/adde", "/addr")) // the keyboard corrected the last letter

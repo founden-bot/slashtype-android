@@ -56,6 +56,9 @@ class Pictures {
         "th" to "/ที่อยู่ /สาย /พร้อม /นัด /ลงชื่อ /จ่าย",
         "ko" to "/주소 /지각 /주문 /예약 /서명 /결제",
         "vi" to "/diachi /tre /donhang /henlich /kyten /thanhtoan",
+        "ja" to "/住所 /遅れ /準備 /予約 /署名 /支払い",
+        "zh-CN" to "/地址 /迟到 /取货 /预约 /签名 /付款",
+        "zh-TW" to "/地址 /遲到 /取貨 /預約 /簽名 /付款",
     )[lang] ?: "/addr /late /ready /meet /sig /pay").split(' ')
 
     @Test fun take() {

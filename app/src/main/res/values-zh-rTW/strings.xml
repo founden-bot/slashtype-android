@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by tools/strings.py -->
 <resources>
-    <string name="keyword_addr">/addr</string>
-    <string name="keyword_late">/late</string>
-    <string name="keyword_thanks">/thanks</string>
-    <string name="keyword_today">/today</string>
+    <string name="keyword_addr">/地址</string>
+    <string name="keyword_late">/遲到</string>
+    <string name="keyword_thanks">/謝謝</string>
+    <string name="keyword_today">/今天</string>
     <string name="starter_late_name">會晚到</string>
     <string name="starter_late">抱歉，我大概會晚 10 分鐘到！等等見。</string>
     <string name="starter_thanks_name">謝謝</string>
@@ -22,9 +22,9 @@
     <string name="copied">已複製</string>
     <string name="bar_insert">插入「%1$s」</string>
     <string name="service_summary">在任何 App 裡，把縮寫換成你存好的文字</string>
-    <string name="service_description">當你打出自己設定的縮寫（例如 /addr），Slashtype 會把它換成你存好的文字。為了做到這點，它會讀取你正在輸入的欄位。比對都在你的手機上進行：你輸入的內容絕不會被儲存、傳送或分享，密碼欄位也會略過。</string>
+    <string name="service_description">當你打出自己設定的縮寫（例如 /地址），Slashtype 會把它換成你存好的文字。為了做到這點，它會讀取你正在輸入的欄位。比對都在你的手機上進行：你輸入的內容絕不會被儲存、傳送或分享，密碼欄位也會略過。</string>
     <string name="turn_on">開啟快速輸入</string>
-    <string name="turn_on_title">打 /late，整句話就出來了</string>
+    <string name="turn_on_title">打 /遲到，整句話就出來了</string>
     <string name="turn_on_text">只要開啟一次快速輸入，縮寫在每個 App 裡都能用，鍵盤也照用你現在的。</string>
     <string name="off_title">快速輸入已關閉</string>
     <string name="off_text">Android 設定裡的 Slashtype 開關是關閉的，所以縮寫不會變成文字。重新開啟只要一下子。</string>
@@ -59,7 +59,7 @@
     <string name="new_snippet">新增常用文字</string>
     <string name="snippet">常用文字</string>
     <string name="keyword">縮寫</string>
-    <string name="keyword_help">你要打的字元，例如 /addr</string>
+    <string name="keyword_help">你要打的字元，例如 /地址</string>
     <string name="text">要換成的文字</string>
     <string name="name">名稱（選填）</string>
     <string name="add_date">日期</string>

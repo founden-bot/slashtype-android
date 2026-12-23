@@ -48,7 +48,7 @@ class TypingTest {
                 Snippet("/addr", address, "Home address"), Snippet("/late", "Running about 10 minutes late, sorry!", "Running late"),
                 Snippet("/mo", "Monday to Friday", "Opening hours"), Snippet("/monitor", "The screen on the left", "Monitor"),
                 Snippet("/dear", "Dear {cursor},\nThank you for your order.", "Dear"), Snippet("/quote", "You wrote: {clipboard} (end)", "Quote"),
-                Snippet("/адрес", "ул. Садовая, 12", "Адрес"), Snippet("/عنوان", "شارع الياسمين 12", "عنوان"),
+                Snippet("/住所", "東京都港区1-2-3", "住所"), Snippet("/地址", "海棠路12號", "地址"), Snippet("/адрес", "ул. Садовая, 12", "Адрес"), Snippet("/عنوان", "شارع الياسمين 12", "عنوان"),
                 Snippet("/emoji", "Great 🎉 \"news\" & <b>more</b>", "News"),
             ), agreed = true, unlimited = true)
         }
@@ -105,6 +105,15 @@ class TypingTest {
     @Test fun insideText() = types("plain", "/late", "Hi there, Running about 10 minutes late, sorry!", start = "Hi there, ")
     @Test fun ownLetters() = types("plain", "Вот /адрес спасибо", "Вот ул. Садовая, 12 спасибо")
     @Test fun ownLettersRightToLeft() = types("plain", "هذا /عنوان شكرا", "هذا شارع الياسمين 12 شكرا")
+    /** A Chinese keyboard writes the characters chosen at once, a Japanese one puts them in the place of the kana typed. */
+    @Test fun chosenCharacters() = chosen("好 /", "地址", "好 海棠路12號")
+    @Test fun convertedKana() = chosen("はい /じゅうしょ", "住所", "はい 東京都港区1-2-3")
+    private fun chosen(typed: String, choice: String, becomes: String) {
+        field("plain"); send(typed, PACE); send(choice, 0, paste = true)
+        var got = read()
+        for (more in 1..10) { if (got == becomes) break; Thread.sleep(300); got = read() }
+        assertEquals(becomes, got)
+    }
     @Test fun notInAPath() = types("plain", "see src/late ok", "see src/late ok")
     @Test fun notAPassword() = types("password", "/late", "/late")
     @Test fun webTextBox() = types("web-text", "Come to /addr please", "Come to $address please")
@@ -147,7 +156,10 @@ class TypingTest {
         phone.wait(Until.findObject(By.res("try")), 8000)!!.click()
         assertNotNull(phone.wait(Until.findObject(By.res("field")), 4000)); Thread.sleep(1200)
         send("ok /late bye", PACE)
-        assertEquals("ok Running about 10 minutes late, sorry! bye", phone.findObject(By.res("field")).text)
+        // The emulator's first screens can stand still for ten seconds; what was typed meanwhile then comes in one go.
+        val becomes = "ok Running about 10 minutes late, sorry! bye"
+        for (more in 1..20) { if (phone.findObject(By.res("field"))?.text == becomes) break; Thread.sleep(300) }
+        assertEquals(becomes, phone.findObject(By.res("field")).text)
     }
 
     @Test fun aNewSnippetWorksAtOnce() {

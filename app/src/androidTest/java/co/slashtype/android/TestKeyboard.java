@@ -21,7 +21,7 @@ public class TestKeyboard extends InputMethodService {
         @Override public void onReceive(Context c, Intent i) {
             String text = i.getStringExtra("text");
             long gap = i.getLongExtra("gap", 60);
-            if (i.getBooleanExtra("paste", false)) { InputConnection to = getCurrentInputConnection(); if (to != null) to.commitText(text, 1); return; }
+            if (i.getBooleanExtra("paste", false)) { InputConnection to = getCurrentInputConnection(); if (to != null) to.commitText(text, 1); word = ""; return; }
             for (int n = 0; n < text.length(); n++) { char ch = text.charAt(n); main.postDelayed(() -> key(ch), gap * (n + 1)); }
         }
     };

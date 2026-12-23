@@ -32,7 +32,8 @@ object KeywordRule {
     fun typed(was: String, now: String, keywords: Set<String>, whole: Boolean = false): Match? {
         if (was == now) return null
         val same = was.commonPrefixWith(now).length
-        if (now.length < was.length || now.length == was.length && same < was.length - MAX) return null
+        // Shorter by Backspace is no typing; shorter by a choice is: Japanese kana become the characters they mean ("/じゅうしょ", "/住所").
+        if (was.startsWith(now) || now.length <= was.length && same < was.length - MAX) return null
         for (end in same + 1..now.length) match(now.substring(0, end), keywords)?.let { return it.takeIf { m -> whole || m.start < same || end == same + 1 && now.length == was.length + 1 } }
         return null
     }

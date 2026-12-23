@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by tools/strings.py -->
 <resources>
-    <string name="keyword_addr">/addr</string>
-    <string name="keyword_late">/late</string>
-    <string name="keyword_thanks">/thanks</string>
-    <string name="keyword_today">/today</string>
+    <string name="keyword_addr">/地址</string>
+    <string name="keyword_late">/迟到</string>
+    <string name="keyword_thanks">/谢谢</string>
+    <string name="keyword_today">/今天</string>
     <string name="starter_late_name">要迟到了</string>
     <string name="starter_late">不好意思，我大概晚到10分钟！一会儿见。</string>
     <string name="starter_thanks_name">感谢</string>
@@ -22,9 +22,9 @@
     <string name="copied">已复制</string>
     <string name="bar_insert">插入“%1$s”</string>
     <string name="service_summary">在任何应用中，把缩写变成你保存的内容</string>
-    <string name="service_description">当你输入自己设置的缩写（例如 /addr）时，Slashtype 会把它替换成你保存的内容。为此，它会读取你正在打字的输入框。比对在你的手机上进行：你输入的内容绝不会被保存、发送或分享，密码框会被跳过。</string>
+    <string name="service_description">当你输入自己设置的缩写（例如 /地址）时，Slashtype 会把它替换成你保存的内容。为此，它会读取你正在打字的输入框。比对在你的手机上进行：你输入的内容绝不会被保存、发送或分享，密码框会被跳过。</string>
     <string name="turn_on">开启快捷输入</string>
-    <string name="turn_on_title">输入 /late，整句话就出来了</string>
+    <string name="turn_on_title">输入 /迟到，整句话就出来了</string>
     <string name="turn_on_text">只需开启一次快捷输入，缩写在所有应用中都能用，键盘还是你现在用的那个。</string>
     <string name="off_title">快捷输入已关闭</string>
     <string name="off_text">Android 设置中的 Slashtype 开关已关闭，所以缩写不会被替换。重新开启只需片刻。</string>
@@ -59,7 +59,7 @@
     <string name="new_snippet">新建快捷短语</string>
     <string name="snippet">快捷短语</string>
     <string name="keyword">缩写</string>
-    <string name="keyword_help">你要输入的字符，例如 /addr</string>
+    <string name="keyword_help">你要输入的字符，例如 /地址</string>
     <string name="text">替换成的内容</string>
     <string name="name">名称（可选）</string>
     <string name="add_date">日期</string>

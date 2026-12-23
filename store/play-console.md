@@ -10,7 +10,8 @@
 
 ## In-app product (one-time, not a subscription)
 
-`unlimited_snippets`, bought once, never consumed. Price US$9.99, other countries from Play's own conversion. Title and
+`unlimited_snippets`, bought once, never consumed. Price US$9.99. Other countries:
+`prices.json`, in US dollars by each country's price level: convert with Play's own rate and round to what looks natural there. Title and
 description per language: `product` in `listing.json`. The app reads this id; it must be active before the first release is reviewed.
 
 ## Data safety
