@@ -82,7 +82,13 @@ object KeywordRule {
      */
     fun meant(stream: String, seen: String?, keyword: String, front: String, late: String): String {
         val all = if (seen != null && seen.length > stream.length && seen.startsWith(stream)) seen else stream
-        return goOn(goOn(all, if (stream.startsWith(front)) "" else front.removePrefix(keyword)), late)
+        val left = stream.take(all.length - stream.length)
+        val since = when {
+            left.isNotEmpty() && front.startsWith(left) -> front.substring(left.length)
+            stream.startsWith(front) -> ""
+            else -> front.removePrefix(keyword)
+        }
+        return goOn(goOn(all, since), late)
     }
 
     private val joiners = setOf('/', '\\', '.', ':', '_', '-', '~', '@', '$', '%', '#', '&', '=', '+')
