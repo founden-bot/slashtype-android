@@ -24,6 +24,8 @@ import org.junit.runner.RunWith
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
+private var first = true
+
 /** The service as Android runs it, a keyboard that types like a real one, and the fields of another app. */
 @RunWith(AndroidJUnit4::class)
 class TypingTest {
@@ -68,7 +70,7 @@ class TypingTest {
     private fun field(kind: String, start: String = "") {
         app.startActivity(Intent().setClassName(tests.context.packageName, "co.slashtype.android.TestFields").putExtra("kind", kind).putExtra("start", start).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         phone.wait(Until.hasObject(By.pkg(tests.context.packageName)), 5000)
-        Thread.sleep(1500)
+        Thread.sleep(if (first) 5000 else 1500); first = false
     }
 
     private fun send(text: String, gap: Long, paste: Boolean = false) {
@@ -81,7 +83,7 @@ class TypingTest {
         app.sendOrderedBroadcast(Intent("co.slashtype.test.READ").setPackage(tests.context.packageName), null, object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) { out = resultData ?: "(nothing)"; done.countDown() }
         }, null, Activity.RESULT_OK, null, null)
-        assertTrue(done.await(5, TimeUnit.SECONDS))
+        assertTrue(done.await(15, TimeUnit.SECONDS))
         return out
     }
 

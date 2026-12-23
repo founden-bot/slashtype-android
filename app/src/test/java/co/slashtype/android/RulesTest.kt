@@ -37,6 +37,8 @@ class RulesTest {
         assertNull(typed("/addrx", "/addr")) // Backspace
         assertNull(typed("/addr", "/addr")); assertEquals("/mo", typed("/mo", "/mo "))
         assertEquals("/addr", typed("/adde", "/addr")) // the keyboard corrected the last letter
+        assertEquals("/late", typed("ok /lat", "ok /late b")); assertEquals("/mo", typed("/m", "/mo x")) // an app that reports two keys at once
+        assertNull(typed("/mo", "/mon")); assertNull(typed("a long text /addr", "a"))
     }
 
     @Test fun theBarOffersWhatFits() {

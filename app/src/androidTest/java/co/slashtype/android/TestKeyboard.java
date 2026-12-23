@@ -49,7 +49,10 @@ public class TestKeyboard extends InputMethodService {
     /** As real keyboards do: when the field no longer holds the unfinished word, it is forgotten. */
     @Override public void onUpdateSelection(int os, int oe, int ns, int ne, int cs, int ce) {
         super.onUpdateSelection(os, oe, ns, ne, cs, ce);
-        if (cs < 0) word = "";
+        if (cs >= 0 || word.isEmpty()) return;
+        InputConnection to = getCurrentInputConnection();
+        CharSequence there = to == null ? null : to.getTextBeforeCursor(word.length(), 0);
+        if (there == null || !word.contentEquals(there)) word = "";
     }
 
     @Override public void onStartInput(EditorInfo info, boolean again) { super.onStartInput(info, again); word = ""; }

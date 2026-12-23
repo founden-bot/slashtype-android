@@ -1,6 +1,8 @@
 package co.slashtype.android
 
 import android.accessibilityservice.AccessibilityService
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Context
 import android.graphics.Rect
@@ -10,6 +12,7 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
 import android.provider.Settings
+import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
@@ -100,9 +103,12 @@ class TypeService : AccessibilityService() {
         busy = true
         typing.post {
             val filled = Placeholders.fill(snippet.text, PhoneClock)
+            var byKeys = false
             val done = runCatching {
-                (Build.VERSION.SDK_INT >= 33 && asKeyboard(typed, ahead, filled, node)) || asField(typed, ahead, filled, node)
-            }.getOrDefault(false)
+                byKeys = Build.VERSION.SDK_INT >= 33 && asKeyboard(typed, ahead, filled, node)
+                byKeys || asField(typed, ahead, filled, node)
+            }.onFailure { if (BuildConfig.DEBUG) Log.w("TYPED", it) }.getOrDefault(false)
+            if (BuildConfig.DEBUG) Log.i("TYPED", "inserted: $done by ${if (byKeys) "keyboard" else "field"} ${node.className} ${node.extras?.getCharSequence("AccessibilityNodeInfo.chromeRole")}")
             if (done) library.change { it.copy(typed = it.typed + 1) }
             main.postDelayed({ busy = false }, 60)
         }
@@ -114,28 +120,41 @@ class TypeService : AccessibilityService() {
         val method = inputMethod ?: return false
         if (!method.currentInputStarted || method.currentInputEditorInfo?.packageName != node.packageName?.toString()) return false
         val line = method.currentInputConnection ?: return false
-        fun read() = line.getSurroundingText(400, 0, 0)?.let { it.text.toString().substring(0, it.selectionEnd.coerceIn(0, it.text.length)) to it.offset + it.selectionEnd }
-        val (text, cursor) = read() ?: return false
-        // Where the keyword stands now: letters typed since then stand behind it, and stay there.
-        val at = text.lastIndexOf(typed).takeIf { it >= 0 && text.length - it - typed.length <= 60 } ?: return false
-        if (at > 0 && !text.substring(0, at).endsWith(ahead.takeLast(at).takeLast(40))) return false
-        val behind = text.substring(at + typed.length)
+        fun read() = line.getSurroundingText(NEAR, 0, 0)?.let { Near(it.text.toString().take(it.selectionEnd.coerceIn(0, it.text.length)), it.offset) }
+        val near = read() ?: return false
+        val at = place(near, typed, ahead) ?: return false
+        // Letters typed since then stand behind the keyword, and stay.
+        val behind = near.text.substring(at + typed.length)
         // The keyboard may still hold the last word as unfinished ("composing"); writing nothing ends that and removes it.
         line.commitText("", 1, null)
-        val (_, left) = read() ?: return false
-        val removed = cursor - left
-        val rest = typed.length + behind.length - removed
+        val left = read() ?: return false
+        val rest = near.text.length - removed(near, left) - at
         if (rest > 0) line.deleteSurroundingText(rest, 0)
-        val kept = if (rest < 0) text.substring(text.length - removed, at) else ""
-        val parts = (kept + filled.text + behind).split(Placeholders.CLIPBOARD)
-        parts.forEachIndexed { i, part ->
+        // Removed further than the keyword (the unfinished word began before it): that part goes back in.
+        val lost = if (rest < 0) near.text.substring(at + rest, at) else ""
+        val cursor = filled.text.length - filled.cursorBack
+        val all = lost + filled.text.substring(0, cursor) + behind + filled.text.substring(cursor)
+        all.split(Placeholders.CLIPBOARD).forEachIndexed { i, part ->
             if (i > 0) line.performContextMenuAction(android.R.id.paste)
             if (part.isNotEmpty()) line.commitText(part, 1, null)
         }
-        if (filled.cursorBack > 0 && behind.isEmpty()) {
-            read()?.let { (_, end) -> line.setSelection(end - filled.cursorBack, end - filled.cursorBack) }
-        }
+        if (filled.cursorBack > 0) line.getSurroundingText(NEAR, 0, 0)?.let { val end = it.offset + it.selectionEnd; if (it.offset >= 0) line.setSelection(end - filled.cursorBack, end - filled.cursorBack) }
         return true
+    }
+
+    /** The text before the cursor, as far back as asked, and where in the field it starts (-1 when the app does not say). */
+    private class Near(val text: String, val offset: Int)
+
+    /** How many characters before the cursor went away between two looks. */
+    private fun removed(was: Near, now: Near): Int =
+        if (was.offset >= 0 && now.offset >= 0) was.offset + was.text.length - now.offset - now.text.length
+        else (0..was.text.length).first { n -> now.text.endsWith(was.text.dropLast(n).takeLast(NEAR - n)) }
+
+    /** Where the keyword stands in what was read: at its own place in the field, or behind the words that came before it. */
+    private fun place(near: Near, typed: String, ahead: String): Int? {
+        val places = generateSequence(near.text.indexOf(typed)) { near.text.indexOf(typed, it + 1) }.takeWhile { it >= 0 }.toList()
+        if (near.offset >= 0) places.firstOrNull { near.offset + it == ahead.length }?.let { return it }
+        return places.lastOrNull { near.text.substring(0, it).let { b -> b == ahead || ahead.isNotEmpty() && b.endsWith(ahead.takeLast(40)) } }
     }
 
     /** Any Android: the field is given its text with the snippet in it. */
@@ -147,16 +166,27 @@ class TypeService : AccessibilityService() {
         val end = at + typed.length
         val cursor = node.textSelectionEnd.takeIf { it >= end } ?: end
         val plain = filled.text.filter { it != Placeholders.CLIPBOARD }
+        fun select(from: Int, to: Int = from) = node.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, Bundle().apply {
+            putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, from); putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, to)
+        })
+        // A web page's formatted text would lose its format with a new text: there the snippet is pasted over the keyword.
+        if (isFormatted(node) && plain == filled.text && select(at, end)) {
+            getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Slashtype", plain))
+            if (node.performAction(AccessibilityNodeInfo.ACTION_PASTE)) return true
+        }
         val set = Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text.replaceRange(at, end, plain)) }
         if (!node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, set)) return false
-        fun select(i: Int) = node.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, Bundle().apply {
-            putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, i); putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, i)
-        })
         select(at + plain.length - (if (cursor == end) filled.cursorBack else 0) + (cursor - end))
         // The clipboard's text goes in last place first, so the places before it stay where they are.
         val places = filled.text.indices.filter { filled.text[it] == Placeholders.CLIPBOARD }
         for ((n, i) in places.withIndex().reversed()) { select(at + i - n); node.performAction(AccessibilityNodeInfo.ACTION_PASTE) }
         return true
+    }
+
+    /** An editable part of a web page that is no plain text box, as the body of a web mail is. */
+    private fun isFormatted(node: AccessibilityNodeInfo): Boolean {
+        val role = node.extras?.getCharSequence("AccessibilityNodeInfo.chromeRole")?.toString() ?: return false
+        return !role.contains("textField", ignoreCase = true) && !role.contains("search", ignoreCase = true)
     }
 
     private fun keyboard(): Rect? = runCatching {
@@ -169,6 +199,8 @@ class TypeService : AccessibilityService() {
     private fun keyboardTop(): Int? = keyboard()?.top?.takeIf { it > 0 }
 
     companion object {
+        /** How much text before the cursor is looked at when a snippet goes in. */
+        private const val NEAR = 400
         /** The service, while Android runs it. */
         @Volatile var running: TypeService? = null
             private set
