@@ -123,7 +123,9 @@ class TypeService : AccessibilityService() {
                 val (now, there) = meanwhile ?: return@postDelayed
                 val head = ahead + filled.text.dropLast(filled.cursorBack)
                 val shelf = library.shelf
-                val next = KeywordRule.behind(head, now, shelf.keywords)?.takeIf { done } ?: return@postDelayed
+                val next = KeywordRule.behind(head, now, shelf.keywords)?.takeIf { done }
+                // Or a slash typed there: the bar it asks for comes now.
+                if (next == null) return@postDelayed offer(before, shelf)
                 shelf.all.firstOrNull { it.keyword == next.keyword }?.let { insert(it, next.keyword, now.substring(0, next.start), there) }
             }, 60)
         }
