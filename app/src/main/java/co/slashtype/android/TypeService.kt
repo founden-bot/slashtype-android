@@ -133,8 +133,11 @@ class TypeService : AccessibilityService() {
                 val head = ahead + filled.text.dropLast(filled.cursorBack)
                 val shelf = library.shelf
                 val next = KeywordRule.behind(head, now, shelf.keywords)?.takeIf { done }
-                // Or a slash typed there: the bar it asks for comes now.
-                if (next == null) return@postDelayed offer(before, shelf)
+                // Or a slash typed there: the bar it asks for comes now. The field says itself where its cursor is.
+                if (next == null) {
+                    if (there.refresh()) there.text?.let { t -> there.textSelectionEnd.takeIf { it in 0..t.length }?.let { before = t.substring(0, it) } }
+                    return@postDelayed offer(before, shelf)
+                }
                 shelf.all.firstOrNull { it.keyword == next.keyword }?.let { insert(it, next.keyword, now.substring(0, next.start), there) }
             }, 60)
         }
