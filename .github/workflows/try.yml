@@ -13,7 +13,7 @@ on:
 permissions: { contents: write }
 jobs:
   phone:
-    if: ${{ !startsWith(inputs.only, 'Walk') }}
+    if: ${{ inputs.only == '' || startsWith(inputs.only, 'TypingTest') }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -49,4 +49,24 @@ jobs:
           mkdir walk; adb pull /sdcard/film.mp4 walk/ || true; adb pull /sdcard/Download walk/pics || true; adb logcat -d -s TYPED:I AndroidRuntime:E | tail -40
           tar cf walk.tar walk
       - run: gh release upload "build-${{ inputs.build }}" walk.tar --clobber
+        env: { GH_TOKEN: '${{ github.token }}' }
+  pictures:
+    if: ${{ inputs.only == 'Pictures' }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: { lang: [en, de, fr, es, pt-BR, it, nl] }
+    steps:
+      - uses: actions/checkout@v7
+      - run: gh release download "build-${{ inputs.build }}" --dir out --pattern '*.apk'
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - run: tools/emulator.sh 36 google_apis_playstore
+      - run: |
+          adb install -r out/app-debug.apk; adb install -r out/app-debug-androidTest.apk
+          adb shell 'settings put global sysui_demo_allowed 1; am broadcast -a com.android.systemui.demo -e command enter; am broadcast -a com.android.systemui.demo -e command clock -e hhmm 0941; am broadcast -a com.android.systemui.demo -e command notifications -e visible false; am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false; am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4 -e fully true -e mobile hide' >/dev/null
+          adb shell am instrument -w -e class co.slashtype.android.Pictures -e lang ${{ matrix.lang }} co.slashtype.android.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt
+          adb logcat -d -s TYPED:I AndroidRuntime:E | tail; adb pull /sdcard/Download "pics-${{ matrix.lang }}"; tar cf "pics-${{ matrix.lang }}.tar" "pics-${{ matrix.lang }}"
+          grep -q '^OK (' result.txt
+      - if: always()
+        run: gh release upload "build-${{ inputs.build }}" "pics-${{ matrix.lang }}.tar" --clobber
         env: { GH_TOKEN: '${{ github.token }}' }

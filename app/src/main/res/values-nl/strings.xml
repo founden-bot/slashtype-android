@@ -28,6 +28,7 @@
     <string name="on_text">Je sneltekst werkt in elke app.</string>
     <string name="try_it">Probeer het</string>
     <string name="try_message">Hoi! We zijn er. Ben jij er bijna?</string>
+    <string name="try_address">Hoi! We zijn er bijna. Wat was je adres ook alweer?</string>
     <string name="try_type">Antwoord met</string>
     <string name="try_more">In je berichten, mail, browser en notities werkt het net zo. Typ alleen / en je teksten staan boven het toetsenbord.</string>
     <string name="your_snippets">Je teksten</string>

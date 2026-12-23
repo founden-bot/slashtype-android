@@ -29,6 +29,7 @@
     <string name="on_text">Your keywords work in every app.</string>
     <string name="try_it">Try it</string>
     <string name="try_message">Hi! We are here. Are you nearly there?</string>
+    <string name="try_address">Hi! We are nearly there. What was your address again?</string>
     <string name="try_type">Answer by typing</string>
     <string name="try_more">It works the same in your messages, mail, browser and notes. Type / alone to see your snippets above the keyboard.</string>
     <string name="your_snippets">Your snippets</string>

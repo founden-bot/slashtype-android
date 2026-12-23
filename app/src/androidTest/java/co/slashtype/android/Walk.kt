@@ -38,19 +38,7 @@ class Walk {
     private fun shot(name: String) { Thread.sleep(500); shell("screencap -p /sdcard/Download/$name.png") }
     private fun pause(ms: Long = 1600) = Thread.sleep(ms)
 
-    /** Types on Google's own keyboard by touching its keys, on a screen of 1080 by 2400 (English, its usual layout). */
-    private fun type(text: String) = text.forEach { c ->
-        fun touch(x: Int, y: Int) { phone.click(x, y); Thread.sleep(130) }
-        val rows = listOf(Triple("qwertyuiop", 59, 1712), Triple("asdfghjkl", 111, 1866), Triple("zxcvbnm", 219, 2022))
-        val row = rows.firstOrNull { c.lowercaseChar() in it.first }
-        when {
-            row != null -> touch(row.second + row.first.indexOf(c.lowercaseChar()) * 107, row.third)
-            c == ' ' -> touch(591, 2179)
-            c == '/' -> { touch(84, 2179); touch(1021, 1866); touch(84, 2179) }
-            else -> shell("input text $c")
-        }
-    }
-
+    private fun type(text: String) = GoogleKeyboard(phone).type(text)
     private fun home() { app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)); find(By.res("new")) }
 
     @Test fun film() {

@@ -28,6 +28,7 @@
     <string name="on_text">Le tue parole chiave funzionano in ogni app.</string>
     <string name="try_it">Prova</string>
     <string name="try_message">Ciao! Noi siamo qui. Tu ci sei quasi?</string>
+    <string name="try_address">Ciao! Ci siamo quasi. Qual era il tuo indirizzo?</string>
     <string name="try_type">Rispondi scrivendo</string>
     <string name="try_more">Funziona allo stesso modo in messaggi, posta, browser e note. Scrivi solo / per vedere i tuoi testi sopra la tastiera.</string>
     <string name="your_snippets">I tuoi testi</string>

@@ -28,6 +28,7 @@
     <string name="on_text">Vos mots-clés marchent dans toutes les apps.</string>
     <string name="try_it">Essayer</string>
     <string name="try_message">Coucou ! On est là. Tu arrives bientôt ?</string>
+    <string name="try_address">Coucou ! On y est presque. C\'est quoi ton adresse, déjà ?</string>
     <string name="try_type">Répondez en tapant</string>
     <string name="try_more">C\'est pareil dans vos messages, e-mails, navigateur et notes. Tapez / seul pour voir vos textes au-dessus du clavier.</string>
     <string name="your_snippets">Vos textes</string>

@@ -28,6 +28,7 @@
     <string name="on_text">Tus palabras clave funcionan en todas las apps.</string>
     <string name="try_it">Probar</string>
     <string name="try_message">¡Hola! Ya estamos aquí. ¿Te falta mucho?</string>
+    <string name="try_address">¡Hola! Ya casi llegamos. ¿Cuál era tu dirección?</string>
     <string name="try_type">Responde escribiendo</string>
     <string name="try_more">Funciona igual en tus mensajes, correo, navegador y notas. Escribe solo / para ver tus textos sobre el teclado.</string>
     <string name="your_snippets">Tus textos</string>

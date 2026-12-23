@@ -28,6 +28,7 @@
     <string name="on_text">Deine Kürzel funktionieren in jeder App.</string>
     <string name="try_it">Ausprobieren</string>
     <string name="try_message">Hi! Wir sind da. Bist du bald hier?</string>
+    <string name="try_address">Hi! Wir sind fast da. Wie war deine Adresse noch mal?</string>
     <string name="try_type">Antworte mit</string>
     <string name="try_more">In Nachrichten, Mail, Browser und Notizen geht es genauso. Tippe nur /, und deine Texte erscheinen über der Tastatur.</string>
     <string name="your_snippets">Deine Texte</string>

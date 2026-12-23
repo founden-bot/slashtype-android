@@ -224,8 +224,9 @@ private fun TryIt(shelf: Library.Shelf, onBack: () -> Unit) = Page(stringResourc
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     Content(p) {
-        Text(stringResource(R.string.try_message), Modifier.clip(RoundedCornerShape(20.dp, 20.dp, 20.dp, 6.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(14.dp))
-        (shelf.all.firstOrNull { it.keyword == "/late" } ?: shelf.all.firstOrNull())?.let { s -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { Soft(stringResource(R.string.try_type)); Key(s.keyword) } }
+        val s = shelf.all.firstOrNull { it.keyword == "/addr" } ?: shelf.all.firstOrNull { it.keyword == "/late" } ?: shelf.all.firstOrNull()
+        Text(stringResource(if (s?.keyword == "/addr") R.string.try_address else R.string.try_message), Modifier.clip(RoundedCornerShape(20.dp, 20.dp, 20.dp, 6.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(14.dp))
+        if (s != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { Soft(stringResource(R.string.try_type)); Key(s.keyword) }
         OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().heightIn(min = 120.dp).focusRequester(focus).testTag("field"), shape = RoundedCornerShape(20.dp), keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences))
         Soft(stringResource(R.string.try_more))
     }
