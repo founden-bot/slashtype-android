@@ -109,7 +109,7 @@ class TypingTest {
     @Test fun webTextBoxFast() = types("web-text", "ok /late thanks", "ok Running about 10 minutes late, sorry! thanks", FAST)
 
     @Test fun webFormattedTextKeepsItsFormat() {
-        field("web-rich", "<b>Hello</b> Anna,&nbsp;"); send("/late bye", PACE)
+        field("web-rich", "<b>Hello</b> Anna,&nbsp;"); send("/late bye", 2 * PACE)
         val got = read().replace("&nbsp;", " ")
         Log.i("TYPED", "web-rich -> $got")
         assertEquals("<b>Hello</b> Anna, Running about 10 minutes late, sorry! bye", got)

@@ -136,27 +136,28 @@ class TypeService : AccessibilityService() {
         if (!method.currentInputStarted || method.currentInputEditorInfo?.packageName != node.packageName?.toString()) return false
         val line = method.currentInputConnection ?: return false
         fun read() = line.getSurroundingText(NEAR, 0, 0)?.let { Near(it.text.toString().take(it.selectionEnd.coerceIn(0, it.text.length)), it.offset) }
-        /** Empties the place between [ahead] and the cursor; what an unfinished word there took along of [ahead] comes back. */
-        fun clear(): String? {
+        val stands = extra(read() ?: return false, ahead) ?: return false
+        if (!stands.startsWith(typed)) return false
+        // Letters typed since then stand behind the keyword, and stay, where the cursor is to be.
+        var stream = stands
+        /** Empties the place between [ahead] and the cursor, where [known] stood; what an unfinished word there took along of [ahead] comes back. */
+        fun clear(known: String): String? {
             // The keyboard may still hold the last word as unfinished ("composing"); writing nothing ends that and removes it.
             line.commitText("", 1, null)
             val near = read() ?: return null
             val left = extra(near, ahead) ?: return if (near.offset >= 0) ahead.drop(near.offset + near.text.length) else ""
+            if (left.startsWith(known)) stream = KeywordRule.goOn(stream, left.substring(known.length)) // typed this very moment
             if (left.isNotEmpty()) line.deleteSurroundingText(left.length, 0)
             return ""
         }
-        val stands = extra(read() ?: return false, ahead) ?: return false
-        if (!stands.startsWith(typed)) return false
         val cursor = filled.text.length - filled.cursorBack
         val before = filled.text.substring(0, cursor)
         val after = filled.text.substring(cursor)
-        // Letters typed since then stand behind the keyword, and stay, where the cursor is to be.
-        var stream = stands
         fun write(lost: String) = (lost + before + stream.substring(typed.length) + after).split(Placeholders.CLIPBOARD).forEachIndexed { i, part ->
             if (i > 0) line.performContextMenuAction(android.R.id.paste)
             if (part.isNotEmpty()) line.commitText(part, 1, null)
         }
-        write(clear() ?: return false)
+        write(clear(stands) ?: return false)
         if (filled.cursorBack > 0) {
             line.getSurroundingText(NEAR, 0, 0)?.let { val end = it.offset + it.selectionEnd; if (it.offset >= 0) line.setSelection(end - filled.cursorBack, end - filled.cursorBack) }
             return true
@@ -173,11 +174,11 @@ class TypeService : AccessibilityService() {
             val rest = now.substring(at + before.length)
             if (!rest.startsWith(whole)) break
             val late = rest.substring(whole.length)
-            val meant = KeywordRule.goOn(KeywordRule.goOn(stream, early), late)
+            val meant = KeywordRule.goOn(KeywordRule.goOn(stream, early.removePrefix(typed)), late)
             if (early.isEmpty() && meant == stream + late) continue
             if (++again > 2 || !meant.startsWith(typed)) break
             stream = meant
-            write(clear() ?: break)
+            write(clear(now) ?: break)
         }
         return true
     }
