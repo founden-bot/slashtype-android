@@ -94,6 +94,7 @@ class RulesTest {
         assertEquals("/late bye /", meant("/late by", "/late bye", "/ ", "/"))     // and the space came in front
         assertEquals("/late bye", meant("/late", "/late by", "/la", "e"))
         assertEquals("/late by /", meant("/late by", null, "/ ", "/"))              // no report of it at all
+        assertEquals("/late /late", meant("/late /la", "/late /lalat", "/la", "e")) // lost, and the keyboard's word once more
         assertEquals("/late t", meant("/late", "/late t", "", ""))                  // a field given a whole new text
         assertEquals("/late by /", meant("/late by", null, "/", " /"))              // never a slash nobody typed
         assertEquals("/late by", meant("/late", null, " ", "by"))                   // typed in front of the snippet

@@ -81,7 +81,7 @@ object KeywordRule {
      * exchange the clearing left the start of the keyword standing: the field had reported that letter ([seen]).
      */
     fun meant(stream: String, seen: String?, front: String, late: String): String {
-        val all = if (seen != null && seen.length > stream.length && seen.startsWith(stream)) seen else stream
+        val all = if (seen != null && seen.length > stream.length && seen.startsWith(stream)) goOn(stream, seen.substring(stream.length)) else stream
         return goOn(goOn(all, front.substring(left(stream, front))), late)
     }
 
