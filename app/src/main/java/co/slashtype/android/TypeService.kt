@@ -135,19 +135,27 @@ class TypeService : AccessibilityService() {
             if (done) library.change { it.copy(typed = it.typed + 1) }
             main.postDelayed({
                 busy = false
-                // A keyword typed right behind the snippet, while it was going in, has its turn now.
-                val (now, there) = meanwhile ?: return@postDelayed
+                // A keyword typed right behind the snippet, while it was going in, has its turn now. The field is asked what
+                // stands there: a text set whole is not reported by every Android.
+                val (heard, there) = meanwhile ?: return@postDelayed
+                val now = standing(there) ?: heard
+                before = now
                 val head = ahead + filled.text.dropLast(filled.cursorBack)
                 val shelf = library.shelf
-                val next = KeywordRule.behind(head, now, shelf.keywords)?.takeIf { done }
-                // Or a slash typed there: the bar it asks for comes now. The field says itself where its cursor is.
-                if (next == null) {
-                    if (there.refresh()) there.text?.let { t -> there.textSelectionEnd.takeIf { it in 0..t.length }?.let { before = t.substring(0, it) } }
-                    return@postDelayed offer(before, shelf)
-                }
-                shelf.all.firstOrNull { it.keyword == next.keyword }?.let { insert(it, next.keyword, now.substring(0, next.start), there) }
+                val next = (KeywordRule.behind(head, now, shelf.keywords) ?: KeywordRule.behind(head, heard, shelf.keywords)?.also { before = heard })?.takeIf { done }
+                // Or a slash typed there: the bar it asks for comes now.
+                if (next == null) return@postDelayed offer(before, shelf)
+                shelf.all.firstOrNull { it.keyword == next.keyword }?.let { insert(it, next.keyword, before.substring(0, next.start), there) }
             }, 60)
         }
+    }
+
+    /** The text before the cursor, as the field itself says now. */
+    private fun standing(node: AccessibilityNodeInfo): String? {
+        if (!node.refresh()) return null
+        if (node.isShowingHintText) return ""
+        val text = node.text ?: return null
+        return node.textSelectionEnd.takeIf { it in 0..text.length }?.let { text.substring(0, it) }
     }
 
     /**
@@ -256,9 +264,12 @@ class TypeService : AccessibilityService() {
             getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Slashtype", plain))
             if (node.performAction(AccessibilityNodeInfo.ACTION_PASTE)) { if (cursor > end) select(at + plain.length + cursor - end); return true }
         }
-        val set = Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text.replaceRange(at, end, plain)) }
+        // What was typed behind the keyword goes on where the snippet puts the cursor.
+        val first = filled.text.dropLast(filled.cursorBack).filter { it != Placeholders.CLIPBOARD }
+        val typedOn = text.substring(end, cursor)
+        val set = Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text.replaceRange(at, cursor, first + typedOn + plain.substring(first.length))) }
         if (!node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, set)) return false
-        select(at + plain.length - (if (cursor == end) filled.cursorBack else 0) + (cursor - end))
+        select(at + first.length + typedOn.length)
         // As above: a letter typed a moment before is lost, or the keyboard writes its last word once more behind the snippet.
         if (plain == filled.text && filled.cursorBack == 0) {
             val head = text.substring(0, at) + plain
@@ -280,7 +291,7 @@ class TypeService : AccessibilityService() {
         }
         // The clipboard's text goes in last place first, so the places before it stay where they are.
         val places = filled.text.indices.filter { filled.text[it] == Placeholders.CLIPBOARD }
-        for ((n, i) in places.withIndex().reversed()) { select(at + i - n); node.performAction(AccessibilityNodeInfo.ACTION_PASTE) }
+        for ((n, i) in places.withIndex().reversed()) { select(at + i - n + if (i - n >= first.length && filled.cursorBack > 0) typedOn.length else 0); node.performAction(AccessibilityNodeInfo.ACTION_PASTE) }
         return true
     }
 
