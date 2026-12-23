@@ -47,7 +47,7 @@ jobs:
           adb shell am instrument -w -e class co.slashtype.android.Walk#film co.slashtype.android.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt
           adb shell pkill -2 screenrecord; sleep 3
           adb shell am instrument -w -e class co.slashtype.android.Walk#pictures,co.slashtype.android.Walk#inMessages,co.slashtype.android.Walk#inChrome co.slashtype.android.test/androidx.test.runner.AndroidJUnitRunner | tee -a result.txt
-          mkdir walk; adb pull /sdcard/film.mp4 walk/ || true; adb pull /sdcard/Download walk/pics || true; adb logcat -d -s TYPED:I AndroidRuntime:E | tail -40
+          mkdir walk; adb pull /sdcard/film.mp4 walk/ || true; adb pull /sdcard/Download walk/pics || true; adb logcat -d -s TYPED:D AndroidRuntime:E | cut -c1-330 | tail -70; grep -vE '^\s+at (org|java|android|kotlin|androidx)' result.txt | cut -c1-300 | tail -30
           tar cf walk.tar walk
       - run: gh release upload "build-${{ inputs.build }}" walk.tar --clobber
         env: { GH_TOKEN: '${{ github.token }}' }

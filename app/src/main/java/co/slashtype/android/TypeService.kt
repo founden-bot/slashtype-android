@@ -42,14 +42,16 @@ class TypeService : AccessibilityService() {
 
     override fun onServiceConnected() {
         running = this
+        if (BuildConfig.DEBUG) Log.i("TYPED", "service connected")
     }
 
-    override fun onUnbind(intent: android.content.Intent?): Boolean { running = null; bar.hide(); return super.onUnbind(intent) }
+    override fun onUnbind(intent: android.content.Intent?): Boolean { if (BuildConfig.DEBUG) Log.i("TYPED", "service unbound"); running = null; bar.hide(); return super.onUnbind(intent) }
     override fun onDestroy() { running = null; bar.hide(); worker.quitSafely(); super.onDestroy() }
     override fun onInterrupt() = Unit
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         val shelf = library.shelf
+        if (BuildConfig.DEBUG) Log.d("TYPED", "news ${AccessibilityEvent.eventTypeToString(event.eventType)} ${event.packageName} agreed ${shelf.agreed} paused $paused")
         if (!shelf.agreed || paused && event.packageName == packageName) return bar.hide()
         when (event.eventType) {
             AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED -> changed(event, shelf)

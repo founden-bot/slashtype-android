@@ -69,7 +69,7 @@ class Walk {
         shell("input keyevent BACK"); pause(1200)
         if (phone.findObject(By.res("field")) == null) { shell("input keyevent BACK"); pause(1200) }
         val field = find(By.res("field")); field.click(); pause(1500)
-        type("hi /late"); pause(2500); shot("6-typed")
+        state(); type("hi /late"); pause(2500); shot("6-typed")
         type(" /"); pause(1500); shot("7-bar")
         find(By.descContains("Home address")).click(); pause(3000); shot("8-address")
         android.util.Log.i("TYPED", "Gboard, our own field -> " + find(By.res("field")).text.replace("\n", "\\n"))
@@ -98,9 +98,13 @@ class Walk {
         shot("c2")
     }
 
+    private fun state() = android.util.Log.i("TYPED", "running ${TypeService.running != null}, on ${TypeService.isOn(app)}, agreed ${library.shelf.agreed}, " + shell("dumpsys accessibility").lines().filter { "ervices:" in it }.joinToString(" | ") { it.trim().take(160) })
+
     private fun on() {
+        // The last test's end stopped the service with the app: off and on again, as a restarted phone does.
+        shell("settings delete secure enabled_accessibility_services"); pause(500)
         shell("settings put secure enabled_accessibility_services ${app.packageName}/co.slashtype.android.TypeService"); shell("settings put secure accessibility_enabled 1")
-        library.change { it.copy(agreed = true) }; pause()
+        library.change { it.copy(agreed = true) }; pause(); state()
     }
 
     @Test fun pictures() {
