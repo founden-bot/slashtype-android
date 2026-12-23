@@ -84,8 +84,8 @@ object KeywordRule {
         val all = if (seen != null && seen.length > stream.length && seen.startsWith(stream)) seen else stream
         val left = stream.take(all.length - stream.length)
         val since = when {
-            left.isNotEmpty() && front.startsWith(left) -> front.substring(left.length)
             stream.startsWith(front) -> ""
+            left.isNotEmpty() && front.startsWith(left) -> front.substring(left.length)
             else -> front.removePrefix(keyword)
         }
         return goOn(goOn(all, since), late)
