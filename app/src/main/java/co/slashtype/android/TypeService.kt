@@ -46,8 +46,9 @@ class TypeService : AccessibilityService() {
     /** The text up to the keyword's end, and the most typed behind it that the field reported before the snippet took its place. */
     @Volatile private var ready = ""
     @Volatile private var reported: String? = null
-    /** When a field last reported a change. */
+    /** When a field last reported a change, and how long after the one before. */
     @Volatile private var changedAt = 0L
+    @Volatile private var gap = 0L
 
     override fun onServiceConnected() {
         running = this
@@ -79,7 +80,7 @@ class TypeService : AccessibilityService() {
         // What stood before the cursor before this change: the old text up to the same distance from its end.
         val was = old?.let { o -> o.substring(0, (o.length - (text.length - cursor)).coerceIn(0, o.length)) } ?: before
         before = now
-        changedAt = SystemClock.uptimeMillis()
+        SystemClock.uptimeMillis().let { gap = it - changedAt; changedAt = it }
         val node = event.source
         if (BuildConfig.DEBUG) Log.d("TYPED", "event ${event.packageName} [$was] to [$now] ${node?.className} editable ${node?.isEditable} busy $busy")
         if (node == null) return bar.hide()
@@ -124,10 +125,9 @@ class TypeService : AccessibilityService() {
             val filled = Placeholders.fill(snippet.text, PhoneClock)
             var byKeys = false
             val done = runCatching {
-                // A web page does not say what stands before its cursor when asked as a keyboard asks, only as a field. It
-                // also follows slowly: a letter typed while the snippet goes in would be lost there, so typing rests first.
+                // A web page does not say what stands before its cursor when asked as a keyboard asks, only as a field.
                 val web = webRole(node) != null
-                if (web) rest()
+                rest(if (web) 450 else 250)
                 byKeys = Build.VERSION.SDK_INT >= 33 && !web && asKeyboard(typed, ahead, filled, node)
                 byKeys || asField(typed, ahead, filled, node)
             }.onFailure { if (BuildConfig.DEBUG) Log.w("TYPED", it) }.getOrDefault(false)
@@ -150,10 +150,14 @@ class TypeService : AccessibilityService() {
         }
     }
 
-    /** Waits until no key has come for a moment, two and a half seconds at most. */
-    private fun rest() {
+    /**
+     * A letter typed in the very moment the snippet goes in can be lost or land in front of it. So where keys come faster
+     * than one in [quiet] milliseconds, the burst ends first (two and a half seconds at most); else the snippet goes in at once.
+     */
+    private fun rest(quiet: Long) {
+        if (gap >= quiet) return
         val end = SystemClock.uptimeMillis() + 2500
-        while (SystemClock.uptimeMillis() - changedAt < 350 && SystemClock.uptimeMillis() < end) Thread.sleep(40)
+        while (SystemClock.uptimeMillis() - changedAt < quiet && SystemClock.uptimeMillis() < end) Thread.sleep(20)
     }
 
     /** The keyword and what was typed behind it, as the field last reported them before [snippet] took their place. */

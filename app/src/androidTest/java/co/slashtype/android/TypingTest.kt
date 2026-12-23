@@ -110,9 +110,11 @@ class TypingTest {
 
     @Test fun webFormattedTextKeepsItsFormat() {
         field("web-rich", "<b>Hello</b> Anna,&nbsp;"); send("/late bye", 2 * PACE)
-        val got = read().replace("&nbsp;", " ")
+        val becomes = "<b>Hello</b> Anna, Running about 10 minutes late, sorry! bye"
+        var got = read().replace("&nbsp;", " ")
+        for (more in 1..10) { if (got == becomes) break; Thread.sleep(300); got = read().replace("&nbsp;", " ") }
         Log.i("TYPED", "web-rich -> $got")
-        assertEquals("<b>Hello</b> Anna, Running about 10 minutes late, sorry! bye", got)
+        assertEquals(becomes, got)
     }
 
     @Test fun clipboard() {
