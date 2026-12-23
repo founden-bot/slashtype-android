@@ -1,0 +1,64 @@
+package co.slashtype.android
+
+/**
+ * When a typed keyword becomes its snippet: the same rules as Slashtype on the Mac, Windows and the iPhone, stated over
+ * the text before the cursor.
+ *   - A keyword expands the moment its last character is typed, when it starts the text or follows a space or
+ *     punctuation, never inside a word or a path ("src/fix", "http://x.com/cc").
+ *   - A keyword that starts a longer one ("/mo" and "/monitor") waits for a space, Return or punctuation.
+ */
+object KeywordRule {
+    const val MAX = 64
+
+    /** The keyword stands at [start] of the text before the cursor; what follows it there is kept behind the snippet. */
+    data class Match(val keyword: String, val start: Int)
+
+    /** The keyword the text before the cursor has just completed, if any. */
+    fun match(before: String, keywords: Set<String>): Match? {
+        longest(before, keywords)?.let { if (!startsLonger(it, keywords)) return Match(it, before.length - it.length) }
+        val last = before.lastOrNull() ?: return null
+        if (!ends(last)) return null
+        val typed = before.dropLast(1)
+        return longest(typed, keywords)?.takeIf { startsLonger(it, keywords) }?.let { Match(it, typed.length - it.length) }
+    }
+
+    /**
+     * The same, for a change from [was] to [now] (both the text before the cursor): only what a person typed counts. The
+     * keyword must have been begun before this change, so a pasted text that ends in one stays as it is; a suggestion the
+     * keyboard completes ("/ad" to "/addr ") counts as typed.
+     */
+    fun typed(was: String, now: String, keywords: Set<String>): Match? {
+        if (now.length <= was.length && !now.startsWith(was.dropLast(MAX))) return null
+        val m = match(now, keywords) ?: return null
+        val same = was.commonPrefixWith(now).length
+        val grew = now.length - was.length
+        return m.takeIf { grew >= 1 && (grew == 1 || it.start < same) || grew == 0 && it.start < same && was != now }
+    }
+
+    private fun startsLonger(keyword: String, all: Set<String>) = all.any { it.length > keyword.length && it.startsWith(keyword) }
+
+    private fun longest(text: String, keywords: Set<String>) = keywords.filter { k ->
+        k.isNotEmpty() && text.endsWith(k) && (text.length == k.length || startsAfter(text[text.length - k.length - 1]))
+    }.maxByOrNull { it.length }
+
+    /** The word being typed at the end of [before], with the "/" it may start with: what the bar offers matches for. */
+    fun word(before: String): String = before.takeLastWhile { !it.isWhitespace() }.takeLast(MAX)
+
+    /** The snippets the word being typed could mean: its keyword, or a word of its name, starts with it. */
+    fun offers(word: String, snippets: List<Snippet>): List<Snippet> {
+        val bare = word.dropWhile { !it.isLetterOrDigit() }
+        if (word.isEmpty() || word.first().isLetterOrDigit()) return emptyList()
+        // Only a word that begins the way one of the keywords does ("/", ";", "."), so nothing shows over ordinary typing.
+        if (snippets.none { it.keyword.first() == word.first() }) return emptyList()
+        if (bare.isEmpty()) return snippets.filter { it.keyword.startsWith(word) }
+        val byKeyword = snippets.filter { it.keyword.startsWith(word, ignoreCase = true) }
+        val byName = snippets.filter { s -> s !in byKeyword && s.name.split(' ').any { it.startsWith(bare, ignoreCase = true) } }
+        return byKeyword + byName
+    }
+
+    private val joiners = setOf('/', '\\', '.', ':', '_', '-', '~', '@', '$', '%', '#', '&', '=', '+')
+
+    fun startsAfter(previous: Char) = previous.isWhitespace() || !previous.isLetterOrDigit() && previous !in joiners
+
+    private fun ends(c: Char) = c.isWhitespace() || !c.isLetterOrDigit() && c !in setOf('_', '-', '/')
+}

@@ -1,0 +1,15 @@
+# Slashtype for Android
+
+Type a keyword such as `/addr` in any app and it becomes the text you saved, with the keyboard you already use.
+Kotlin and Jetpack Compose, Android 8 and later. The website is https://slashtype.co/android.
+
+- **Rules** (`KeywordRule.kt`, `Placeholders.kt`): the same as Slashtype on the Mac, Windows and the iPhone.
+- **Typing** (`TypeService.kt`): an accessibility service that compares the end of the field being typed in with the
+  person's keywords. From Android 13 it writes the way a keyboard does; before that it sets the field's text. It keeps,
+  logs and sends nothing of what is typed, skips password fields, and does nothing before the person agreed (`Setup` in `Screens.kt`).
+- **Without it**: "Slashtype" in the menu of a selected word, and a Quick Settings tile (`PickActivity.kt`).
+- **Words**: `python3 tools/strings.py` writes every language from one table.
+- **Build and test**: the `build` workflow runs the rules, builds the app and types with it on emulators of three Android
+  versions (`TypingTest.kt`, with a keyboard that composes words the way Gboard does). Nothing is signed there.
+- **Release**: raise `VERSION`, run `build`, sign the build's `app-release.aab` with the upload key (it exists only where
+  releases are made) and hand it to Google Play.

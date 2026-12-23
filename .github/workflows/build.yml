@@ -1,0 +1,45 @@
+name: build
+on:
+  workflow_dispatch:
+    inputs:
+      phones: { description: 'Android versions to test on, as JSON', default: '["36","33","30"]' }
+      only: { description: 'Test class or class#test, empty for all', default: '' }
+permissions: { contents: write }
+env: { BUILD_NUMBER: '${{ github.run_number }}' }
+jobs:
+  app:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with: { path: "~/.gradle/caches", key: "gradle-${{ hashFiles('**/*.kts') }}" }
+      - run: |
+          export JAVA_HOME=$JAVA_HOME_21_X64
+          gradle --no-daemon --console=plain testDebugUnitTest assembleDebug assembleDebugAndroidTest assembleRelease bundleRelease
+          mkdir out; cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/bundle/release/app-release.aab app/build/outputs/mapping/release/mapping.txt out/
+          python3 - <<'P'
+          import glob, xml.etree.ElementTree as e
+          for f in glob.glob('app/build/test-results/**/*.xml', recursive=True): r = e.parse(f).getroot(); print('RULES', r.get('tests'), 'tests,', r.get('failures'), 'failed')
+          P
+      - uses: actions/upload-artifact@v7
+        with: { name: app, path: out }
+      - run: gh release create "build-$BUILD_NUMBER" out/* --prerelease --title "Build $BUILD_NUMBER" --notes "Unsigned build of $GITHUB_SHA, for tests." --target "$GITHUB_SHA"
+        env: { GH_TOKEN: '${{ github.token }}' }
+  phone:
+    needs: app
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: { api: '${{ fromJSON(inputs.phones) }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: app, path: out }
+      - run: tools/emulator.sh ${{ matrix.api }} google_apis
+      - run: |
+          adb install -r out/app-debug.apk; adb install -r out/app-debug-androidTest.apk
+          adb logcat -c
+          O=""; [ -n "${{ inputs.only }}" ] && O="-e class co.slashtype.android.${{ inputs.only }}" || O="-e class co.slashtype.android.TypingTest"
+          timeout 480 adb shell am instrument -w $O co.slashtype.android.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt
+          adb logcat -d -s TYPED:I AndroidRuntime:E | tail -60
+          grep -q '^OK (' result.txt

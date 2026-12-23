@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-sdk tools:overrideLibrary="androidx.test.uiautomator" />
+    <queries><package android:name="co.slashtype.android" /></queries>
+    <application>
+        <!-- A keyboard that holds the word being typed as unfinished, as Gboard and Samsung's do; tests tell it what to type. -->
+        <service android:name="co.slashtype.android.TestKeyboard" android:exported="true" android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter><action android:name="android.view.InputMethod" /></intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/test_keyboard" />
+        </service>
+        <!-- Another app's fields: a plain one, a password, a web page's text box and a web page's formatted text. -->
+        <activity android:name="co.slashtype.android.TestFields" android:exported="true" android:launchMode="singleTask" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:windowSoftInputMode="stateVisible|adjustResize" />
+    </application>
+</manifest>

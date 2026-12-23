@@ -1,0 +1,153 @@
+package co.slashtype.android
+
+import android.app.Activity
+import android.app.UiAutomation
+import android.content.BroadcastReceiver
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import android.os.ParcelFileDescriptor
+import android.util.Log
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.Configurator
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+
+/** The service as Android runs it, a keyboard that types like a real one, and the fields of another app. */
+@RunWith(AndroidJUnit4::class)
+class TypingTest {
+    private val tests = InstrumentationRegistry.getInstrumentation()
+    private val app: Context = tests.targetContext
+    private val phone: UiDevice
+    private val library = Library.of(app)
+    private val address = "12 Harbour Street\nFlat 3\nBristol BS1 4QA"
+
+    init {
+        Configurator.getInstance().uiAutomationFlags = UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES
+        phone = UiDevice.getInstance(tests)
+    }
+
+    private fun shell(c: String) = ParcelFileDescriptor.AutoCloseInputStream(tests.getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES).executeShellCommand(c)).use { it.readBytes().decodeToString() }
+
+    @Before fun ready() {
+        library.change {
+            Library.Shelf(listOf(
+                Snippet("/addr", address, "Home address"), Snippet("/late", "Running about 10 minutes late, sorry!", "Running late"),
+                Snippet("/mo", "Monday to Friday", "Opening hours"), Snippet("/monitor", "The screen on the left", "Monitor"),
+                Snippet("/dear", "Dear {cursor},\nThank you for your order.", "Dear"), Snippet("/quote", "You wrote: {clipboard} (end)", "Quote"),
+                Snippet("/emoji", "Great 🎉 \"news\" & <b>more</b>", "News"),
+            ), agreed = true, unlimited = true)
+        }
+        if (TypeService.running == null) {
+            shell("settings put secure enabled_accessibility_services ${app.packageName}/co.slashtype.android.TypeService")
+            shell("settings put secure accessibility_enabled 1")
+        }
+        val board = "${tests.context.packageName}/co.slashtype.android.TestKeyboard"
+        shell("ime enable $board"); shell("ime set $board")
+        wait("the service") { TypeService.running != null }
+        assertTrue(TypeService.isOn(app))
+        TypeService.paused = false
+    }
+
+    private fun wait(what: String, ms: Long = 10_000, ok: () -> Boolean) {
+        val end = System.currentTimeMillis() + ms
+        while (!ok()) { assertTrue("waited for $what", System.currentTimeMillis() < end); Thread.sleep(50) }
+    }
+
+    private fun field(kind: String, start: String = "") {
+        app.startActivity(Intent().setClassName(tests.context.packageName, "co.slashtype.android.TestFields").putExtra("kind", kind).putExtra("start", start).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        phone.wait(Until.hasObject(By.pkg(tests.context.packageName)), 5000)
+        Thread.sleep(1500)
+    }
+
+    private fun send(text: String, gap: Long, paste: Boolean = false) {
+        app.sendBroadcast(Intent("co.slashtype.test.TYPE").setPackage(tests.context.packageName).putExtra("text", text).putExtra("gap", gap).putExtra("paste", paste))
+        Thread.sleep(gap * text.length + 900)
+    }
+
+    private fun read(): String {
+        val done = CountDownLatch(1); var out = ""
+        app.sendOrderedBroadcast(Intent("co.slashtype.test.READ").setPackage(tests.context.packageName), null, object : BroadcastReceiver() {
+            override fun onReceive(c: Context, i: Intent) { out = resultData ?: "(nothing)"; done.countDown() }
+        }, null, Activity.RESULT_OK, null, null)
+        assertTrue(done.await(5, TimeUnit.SECONDS))
+        return out
+    }
+
+    private fun types(kind: String, typed: String, becomes: String, gap: Long = 90, start: String = "") {
+        field(kind, start); send(typed, gap)
+        val got = read()
+        Log.i("TYPED", "$kind, $gap ms a key: ${typed.replace("\n", "\\n")} -> ${got.replace("\n", "\\n")}")
+        assertEquals("$kind at $gap ms", becomes, got)
+    }
+
+    @Test fun plainField() = types("plain", "Come to /addr please", "Come to $address please")
+    @Test fun plainFieldFast() = types("plain", "Come to /addr please", "Come to $address please", 45)
+    @Test fun plainTwice() = types("plain", "/late /late ok", "Running about 10 minutes late, sorry! Running about 10 minutes late, sorry! ok")
+    @Test fun oneThatStartsALonger() = types("plain", "/mo /monitor.", "Monday to Friday The screen on the left.")
+    @Test fun cursor() = types("plain", "/dearAnna", "Dear Anna,\nThank you for your order.")
+    @Test fun signs() = types("plain", "x /emoji y", "x Great 🎉 \"news\" & <b>more</b> y")
+    @Test fun insideText() = types("plain", "/late", "Hi there, Running about 10 minutes late, sorry!", start = "Hi there, ")
+    @Test fun notInAPath() = types("plain", "see src/late ok", "see src/late ok")
+    @Test fun notAPassword() = types("password", "/late", "/late")
+    @Test fun webTextBox() = types("web-text", "Come to /addr please", "Come to $address please")
+    @Test fun webTextBoxFast() = types("web-text", "ok /late thanks", "ok Running about 10 minutes late, sorry! thanks", 45)
+
+    @Test fun webFormattedTextKeepsItsFormat() {
+        field("web-rich", "<b>Hello</b> Anna,&nbsp;"); send("/late bye", 90)
+        val got = read().replace("&nbsp;", " ")
+        Log.i("TYPED", "web-rich -> $got")
+        assertEquals("<b>Hello</b> Anna, Running about 10 minutes late, sorry! bye", got)
+    }
+
+    @Test fun clipboard() {
+        tests.runOnMainSync { app.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("x", "see you at 5")) }
+        types("plain", "/quote", "You wrote: see you at 5 (end)")
+    }
+
+    @Test fun aPastedKeywordStays() { field("plain"); send("Type /late", 0, paste = true); assertEquals("Type /late", read()) }
+
+    @Test fun withoutTheAgreementNothingHappens() {
+        library.change { it.copy(agreed = false) }
+        types("plain", "a /late b", "a /late b")
+    }
+
+    @Test fun theBarAboveTheKeyboard() {
+        field("plain"); send("Hi /", 90)
+        val chip = phone.wait(Until.findObject(By.descContains("Home address")), 4000)
+        assertNotNull("the bar shows the snippets", chip)
+        chip.click(); Thread.sleep(900)
+        assertEquals("Hi $address", read())
+        send(" ok", 90)
+        assertEquals("Hi $address ok", read())
+        assertTrue("the bar is gone", phone.findObject(By.descContains("Running late")) == null)
+    }
+
+    @Test fun ourOwnTryField() {
+        app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        phone.wait(Until.findObject(By.res("try")), 8000)!!.click()
+        assertNotNull(phone.wait(Until.findObject(By.res("field")), 4000)); Thread.sleep(1200)
+        send("ok /late bye", 90)
+        assertEquals("ok Running about 10 minutes late, sorry! bye", phone.findObject(By.res("field")).text)
+    }
+
+    @Test fun aNewSnippetWorksAtOnce() {
+        app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        phone.wait(Until.findObject(By.res("new")), 8000)!!.click()
+        phone.wait(Until.findObject(By.res("keyword")), 4000)!!.text = "/wifi"
+        phone.findObject(By.res("text")).text = "Network: Harbour, password on the fridge"
+        phone.findObject(By.res("save")).click(); Thread.sleep(800)
+        types("plain", "/wifi!", "Network: Harbour, password on the fridge!")
+    }
+}

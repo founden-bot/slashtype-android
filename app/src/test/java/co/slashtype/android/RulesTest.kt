@@ -1,0 +1,76 @@
+package co.slashtype.android
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.text.DateFormat
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.GregorianCalendar
+import java.util.Locale
+
+class RulesTest {
+    private val keys = setOf("/addr", "/mo", "/monitor", ";sig", "/late", "omw")
+    private fun match(text: String) = KeywordRule.match(text, keys)?.keyword
+
+    @Test fun aKeywordExpandsOnItsLastCharacter() {
+        assertEquals("/addr", match("/addr")); assertEquals("/addr", match("Send it to /addr")); assertEquals("/addr", match("(/addr"))
+        assertEquals("/addr", match("line one\n/addr")); assertEquals(";sig", match("Bye ;sig")); assertEquals("omw", match("omw"))
+        assertEquals(KeywordRule.Match("/addr", 11), KeywordRule.match("Send it to /addr", keys))
+    }
+
+    @Test fun neverInsideAWordOrAPath() {
+        for (t in listOf("src/addr", "http://x.com/addr", "tomw", "a;sig", "//addr", "/add", "/addr2", "")) assertNull(t, match(t))
+        assertNull(match("/addr ")) // it had its chance on the last character
+    }
+
+    @Test fun oneThatStartsALongerOneWaits() {
+        assertNull(match("/mo")); assertEquals("/mo", match("/mo ")); assertEquals("/mo", match("/mo.")); assertEquals("/mo", match("/mo\n"))
+        assertNull(match("/mon")); assertEquals("/monitor", match("/monitor")); assertNull(match("/mo_"))
+    }
+
+    @Test fun onlyTypingCounts() {
+        fun typed(was: String, now: String) = KeywordRule.typed(was, now, keys)?.keyword
+        assertEquals("/addr", typed("/add", "/addr")); assertEquals("/addr", typed("Hi /ad", "Hi /addr")) // a suggestion finishing it
+        assertNull(typed("", "/addr")); assertNull(typed("Hi ", "Hi send /addr")) // pasted
+        assertNull(typed("/addrx", "/addr")) // Backspace
+        assertNull(typed("/addr", "/addr")); assertEquals("/mo", typed("/mo", "/mo "))
+        assertEquals("/addr", typed("/adde", "/addr")) // the keyboard corrected the last letter
+    }
+
+    @Test fun theBarOffersWhatFits() {
+        val s = listOf(Snippet("/addr", "x", "Home address"), Snippet("/late", "y", "Running late"), Snippet("/ad", "z", "Ad copy"))
+        fun offers(w: String) = KeywordRule.offers(KeywordRule.word(w), s).map { it.keyword }
+        assertEquals(listOf("/addr", "/late", "/ad"), offers("see /")); assertEquals(listOf("/addr", "/ad"), offers("/ad")); assertEquals(listOf("/addr"), offers("/home"))
+        assertTrue(offers("late").isEmpty()); assertTrue(offers("see ").isEmpty()); assertTrue(offers("(").isEmpty())
+    }
+
+    @Test fun whatIsWrongWithAKeyword() {
+        val have = listOf(Snippet("/a1", "x"))
+        assertEquals(Snippet.Problem.SHORT, Snippet.problem("/", "x", have)); assertEquals(Snippet.Problem.SPACE, Snippet.problem("/a b", "x", have))
+        assertEquals(Snippet.Problem.TAKEN, Snippet.problem("/a1", "x", have)); assertEquals(Snippet.Problem.NO_TEXT, Snippet.problem("/a2", "", have))
+        assertNull(Snippet.problem("/a2", "x", have))
+    }
+
+    private val clock = object : Placeholders.Clock {
+        override fun pattern(moment: Date, pattern: String, locale: Locale) = SimpleDateFormat(pattern, locale).format(moment)
+        private fun of(s: Placeholders.Style) = when (s) { Placeholders.Style.SHORT -> DateFormat.SHORT; Placeholders.Style.MEDIUM -> DateFormat.MEDIUM; Placeholders.Style.LONG -> DateFormat.LONG; else -> DateFormat.FULL }
+        override fun style(moment: Date, date: Placeholders.Style?, time: Placeholders.Style?, locale: Locale) =
+            if (date == null) "T" + of(time!!) else if (time == null) DateFormat.getDateInstance(of(date), locale).format(moment) else "DT"
+    }
+    private val now = GregorianCalendar(2026, 11, 23, 14, 5).time
+    private fun fill(t: String, clip: String? = "copied") = Placeholders.fill(t, clock, now, clip, Locale.US)
+
+    @Test fun placeholders() {
+        assertEquals("Dec 23, 2026", fill("{date}").text); assertEquals("December 23, 2026", fill("{date:long}").text)
+        assertEquals("2026-12-26", fill("{date format=\"yyyy-MM-dd\" offset=+3d}").text); assertEquals("2027-01-23", fill("{date +1M:yyyy-MM-dd}").text)
+        assertEquals("Wednesday", fill("{day}").text); assertEquals("Tuesday", fill("{day offset=-1d}").text)
+        assertEquals("x copied y", fill("x {clipboard} y").text); assertEquals("x ${Placeholders.CLIPBOARD} y", fill("x {clipboard} y", null).text)
+        assertEquals(Placeholders.Filled("Dear ,\nBye", 5), fill("Dear {cursor},\nBye")); assertEquals(36, fill("{uuid}").text.length)
+    }
+
+    @Test fun anotherAppsPlaceholderIsTypedAsWritten() {
+        for (t in listOf("{name}", "{{date}}", "{clipboard offset=1}", "{date x=1}", "{ }", "a { b", "{argument name=\"x\"}")) assertEquals(t, fill(t).text)
+    }
+}
