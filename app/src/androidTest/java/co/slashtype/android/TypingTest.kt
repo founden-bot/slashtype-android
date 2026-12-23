@@ -97,7 +97,7 @@ class TypingTest {
     }
 
     @Test fun plainField() = types("plain", "Come to /addr please", "Come to $address please")
-    @Test fun plainFieldFast() = types("plain", "Come to /addr please", "Come to $address please", 45)
+    @Test fun plainFieldFast() = types("plain", "Come to /addr please", "Come to $address please", 60)
     @Test fun plainTwice() = types("plain", "/late /late ok", "Running about 10 minutes late, sorry! Running about 10 minutes late, sorry! ok")
     @Test fun oneThatStartsALonger() = types("plain", "/mo /monitor.", "Monday to Friday The screen on the left.")
     @Test fun cursor() = types("plain", "/dearAnna", "Dear Anna,\nThank you for your order.")

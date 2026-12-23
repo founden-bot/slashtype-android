@@ -36,6 +36,13 @@ object KeywordRule {
         return null
     }
 
+    /** A keyword typed whole behind a snippet that was still going in: [head] is the text up to that snippet's end. */
+    fun behind(head: String, now: String, keywords: Set<String>): Match? {
+        if (!now.startsWith(head)) return null
+        for (end in head.length + 1..now.length) match(now.substring(0, end), keywords)?.let { if (it.start >= head.length) return it }
+        return null
+    }
+
     private fun startsLonger(keyword: String, all: Set<String>) = all.any { it.length > keyword.length && it.startsWith(keyword) }
 
     private fun longest(text: String, keywords: Set<String>) = keywords.filter { k ->

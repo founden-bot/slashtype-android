@@ -48,6 +48,12 @@ class RulesTest {
         assertTrue(offers("late").isEmpty()); assertTrue(offers("see ").isEmpty()); assertTrue(offers("(").isEmpty())
     }
 
+    @Test fun aKeywordRightBehindASnippet() {
+        val k = setOf("/late", "/mo", "/monitor")
+        assertEquals(KeywordRule.Match("/late", 7), KeywordRule.behind("Sorry!", "Sorry! /late ok", k)); assertNull(KeywordRule.behind("I am /late", "I am /late ok", k))
+        assertEquals(KeywordRule.Match("/monitor", 7), KeywordRule.behind("Monday", "Monday /monitor.", k)); assertNull(KeywordRule.behind("Sorry!", "Sorr", k))
+    }
+
     @Test fun aWordTheKeyboardWritesAgain() {
         assertEquals("/addr please", KeywordRule.goOn("/addr plea", "please")); assertEquals("/addr please", KeywordRule.goOn("/addr plea", "se"))
         assertEquals("/addr ", KeywordRule.goOn("/addr", "addr ")); assertEquals("/late ok", KeywordRule.goOn("/late o", "ok"))

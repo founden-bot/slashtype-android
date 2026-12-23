@@ -57,7 +57,7 @@ class Pictures {
         home(); find(By.res("try")); shot("home")
         find(By.text(w[4])).click(); find(By.res("keyword")); shot("editor")
         home(); app.startActivity(Intent(app, PickActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)); find(By.clazz("android.widget.EditText")); Thread.sleep(1500); shot("pick"); phone.pressBack()
-        val keyboard = GoogleKeyboard(phone, lang == "fr")
+        val keyboard = GoogleKeyboard(phone)
         // A slow phone can miss a touch: what was typed is read back, and typed again when it is not the address.
         for (attempt in 1..4) {
             home(); find(By.res("try")).click(); find(By.res("field")).click(); Thread.sleep(3000)
@@ -72,10 +72,9 @@ class Pictures {
     }
 }
 
-/** Google's own keyboard, typed on by touching its keys, on a screen of 1080 by 2400 (its usual layout, or the French one). */
-class GoogleKeyboard(private val phone: UiDevice, french: Boolean = false) {
-    private val rows = if (french) listOf(Triple("azertyuiop", 59, 1712), Triple("qsdfghjklm", 59, 1866), Triple("wxcvbn", 219, 2022))
-        else listOf(Triple("qwertyuiop", 59, 1712), Triple("asdfghjkl", 111, 1866), Triple("zxcvbnm", 219, 2022))
+/** Google's own keyboard, typed on by touching its keys, on a screen of 1080 by 2400 (its usual layout). */
+class GoogleKeyboard(private val phone: UiDevice) {
+    private val rows = listOf(Triple("qwertyuiop", 59, 1712), Triple("asdfghjkl", 111, 1866), Triple("zxcvbnm", 219, 2022))
     private fun touch(x: Int, y: Int) { phone.click(x, y); Thread.sleep(260) }
     fun type(text: String) = text.forEach { c ->
         val row = rows.firstOrNull { c.lowercaseChar() in it.first }

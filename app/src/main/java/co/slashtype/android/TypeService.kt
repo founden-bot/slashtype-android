@@ -39,6 +39,8 @@ class TypeService : AccessibilityService() {
     @Volatile private var before = ""
     /** Our own text is going in: the changes it causes are not typing. */
     @Volatile private var busy = false
+    /** The text before the cursor as last seen while a snippet was going in. */
+    private var meanwhile: Pair<String, AccessibilityNodeInfo>? = null
 
     override fun onServiceConnected() {
         running = this
@@ -75,7 +77,7 @@ class TypeService : AccessibilityService() {
         if (node == null) return bar.hide()
         if (node.isPassword || !node.isEditable) return bar.hide()
         field = node
-        if (busy) return bar.hide()
+        if (busy) { meanwhile = now to node; return bar.hide() }
         val match = KeywordRule.typed(was, now, shelf.keywords)
         val snippet = match?.let { m -> shelf.all.firstOrNull { it.keyword == m.keyword } }
         if (snippet != null) { bar.hide(); insert(snippet, match.keyword, now.substring(0, match.start), node); return }
@@ -104,7 +106,7 @@ class TypeService : AccessibilityService() {
     }
 
     private fun insert(snippet: Snippet, typed: String, ahead: String, node: AccessibilityNodeInfo) {
-        busy = true
+        busy = true; meanwhile = null
         typing.post {
             val filled = Placeholders.fill(snippet.text, PhoneClock)
             var byKeys = false
@@ -115,7 +117,15 @@ class TypeService : AccessibilityService() {
             }.onFailure { if (BuildConfig.DEBUG) Log.w("TYPED", it) }.getOrDefault(false)
             if (BuildConfig.DEBUG) Log.i("TYPED", "inserted: $done by ${if (byKeys) "keyboard" else "field"} ${node.className} ${webRole(node)}")
             if (done) library.change { it.copy(typed = it.typed + 1) }
-            main.postDelayed({ busy = false }, 60)
+            main.postDelayed({
+                busy = false
+                // A keyword typed right behind the snippet, while it was going in, has its turn now.
+                val (now, there) = meanwhile ?: return@postDelayed
+                val head = ahead + filled.text.dropLast(filled.cursorBack)
+                val shelf = library.shelf
+                val next = KeywordRule.behind(head, now, shelf.keywords)?.takeIf { done } ?: return@postDelayed
+                shelf.all.firstOrNull { it.keyword == next.keyword }?.let { insert(it, next.keyword, now.substring(0, next.start), there) }
+            }, 60)
         }
     }
 
@@ -201,11 +211,13 @@ class TypeService : AccessibilityService() {
         // A web page's formatted text would lose its format with a new text: there the snippet goes over the keyword alone.
         if (isFormatted(node) && plain == filled.text && select(at, end)) {
             getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Slashtype", plain))
-            if (node.performAction(AccessibilityNodeInfo.ACTION_PASTE)) return true
+            if (node.performAction(AccessibilityNodeInfo.ACTION_PASTE)) { if (cursor > end) select(at + plain.length + cursor - end); return true }
         }
         val set = Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text.replaceRange(at, end, plain)) }
         if (!node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, set)) return false
-        select(at + plain.length - (if (cursor == end) filled.cursorBack else 0) + (cursor - end))
+        // A field puts its cursor behind a new text. Where that is the place, it is left alone: a letter may have come since.
+        val back = if (cursor == end) filled.cursorBack else 0
+        if (back > 0 || cursor < text.length) select(at + plain.length - back + (cursor - end))
         // As above: the keyboard can write its last word once more, behind the snippet.
         if (plain == filled.text && filled.cursorBack == 0) {
             val head = text.substring(0, at) + plain
@@ -222,7 +234,7 @@ class TypeService : AccessibilityService() {
                 stream = meant
                 val good = head + meant.substring(typed.length)
                 set.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, good + rest)
-                node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, set); select(good.length)
+                node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, set); if (rest.isNotEmpty()) select(good.length)
             }
         }
         // The clipboard's text goes in last place first, so the places before it stay where they are.
