@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by tools/strings.py -->
 <resources>
+    <string name="keyword_addr">/адрес</string>
+    <string name="keyword_late">/опоздаю</string>
+    <string name="keyword_thanks">/спасибо</string>
+    <string name="keyword_today">/сегодня</string>
     <string name="starter_late_name">Опаздываю</string>
     <string name="starter_late">Опаздываю минут на 10, извини! Скоро буду.</string>
     <string name="starter_thanks_name">Спасибо</string>
@@ -18,9 +22,9 @@
     <string name="copied">Скопировано</string>
     <string name="bar_insert">Вставить %1$s</string>
     <string name="service_summary">Превращает ваши сокращения в ваш текст в любом приложении</string>
-    <string name="service_description">Когда вы вводите одно из своих сокращений, например /addr, Slashtype заменяет его текстом, который вы сохранили. Для этого приложение читает поле, в котором вы пишете. Сравнение происходит на вашем телефоне: то, что вы вводите, никогда не сохраняется, не отправляется и никому не передаётся, а поля паролей пропускаются.</string>
+    <string name="service_description">Когда вы вводите одно из своих сокращений, например /адрес, Slashtype заменяет его текстом, который вы сохранили. Для этого приложение читает поле, в котором вы пишете. Сравнение происходит на вашем телефоне: то, что вы вводите, никогда не сохраняется, не отправляется и никому не передаётся, а поля паролей пропускаются.</string>
     <string name="turn_on">Включить автозамену</string>
-    <string name="turn_on_title">Введите /late и получите всю фразу</string>
+    <string name="turn_on_title">Введите /опоздаю и получите всю фразу</string>
     <string name="turn_on_text">Включите автозамену один раз, и ваши сокращения будут работать в любом приложении с вашей обычной клавиатурой.</string>
     <string name="off_title">Автозамена выключена</string>
     <string name="off_text">Переключатель Slashtype в настройках Android выключен, поэтому сокращения остаются как есть. Снова включить его недолго.</string>
@@ -55,7 +59,7 @@
     <string name="new_snippet">Новый шаблон</string>
     <string name="snippet">Шаблон</string>
     <string name="keyword">Сокращение</string>
-    <string name="keyword_help">То, что вы вводите, например /addr</string>
+    <string name="keyword_help">То, что вы вводите, например /адрес</string>
     <string name="text">Полный текст</string>
     <string name="name">Название (необязательно)</string>
     <string name="add_date">Дата</string>

@@ -2,6 +2,10 @@
 <!-- Written by tools/strings.py -->
 <resources>
     <string name="app_name" translatable="false">Slashtype</string>
+    <string name="keyword_addr">/addr</string>
+    <string name="keyword_late">/late</string>
+    <string name="keyword_thanks">/thanks</string>
+    <string name="keyword_today">/today</string>
     <string name="starter_late_name">Running late</string>
     <string name="starter_late">Running about 10 minutes late, sorry! See you soon.</string>
     <string name="starter_thanks_name">Thank you</string>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by tools/strings.py -->
 <resources>
+    <string name="keyword_addr">/addr</string>
+    <string name="keyword_late">/late</string>
+    <string name="keyword_thanks">/thanks</string>
+    <string name="keyword_today">/today</string>
     <string name="starter_late_name">Forsinket</string>
     <string name="starter_late">Jeg blir rundt 10 minutter forsinket, beklager! Ses snart.</string>
     <string name="starter_thanks_name">Takk</string>

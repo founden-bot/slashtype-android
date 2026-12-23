@@ -31,7 +31,7 @@ jobs:
           adb install -r out/app-debug.apk; adb install -r out/app-debug-androidTest.apk
           adb logcat -G 8M; adb logcat -c
           O=""; [ -n "${{ inputs.only }}" ] && O="-e class co.slashtype.android.${{ inputs.only }}" || O="-e class co.slashtype.android.TypingTest"
-          for i in $(seq ${{ inputs.times }}); do timeout 480 adb shell am instrument -w $O co.slashtype.android.test/androidx.test.runner.AndroidJUnitRunner | tee -a result.txt; done
+          for i in $(seq ${{ inputs.times }}); do adb shell "settings put secure enabled_accessibility_services ''"; timeout 480 adb shell am instrument -w $O co.slashtype.android.test/androidx.test.runner.AndroidJUnitRunner | tee -a result.txt; done
           adb logcat -d -s TYPED:D TestRunner:I AndroidRuntime:E | cut -c1-240 > log-${{ matrix.api }}.txt
           # What the service heard in each test that failed.
           awk '/TestRunner: started/{b=""} {b=b $0 "\n"} /TestRunner: failed/{f=1} /TestRunner: finished/{if(f)printf "%s\n",b; f=0; b=""}' log-${{ matrix.api }}.txt | head -400

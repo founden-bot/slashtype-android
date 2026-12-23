@@ -1,4 +1,8 @@
 {
+ "keyword_addr": "/addr",
+ "keyword_late": "/late",
+ "keyword_thanks": "/thanks",
+ "keyword_today": "/today",
  "starter_late_name": "Telat",
  "starter_late": "Maaf, aku telat sekitar 10 menit ya! Sampai ketemu sebentar lagi.",
  "starter_thanks_name": "Terima kasih",

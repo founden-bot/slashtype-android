@@ -1,4 +1,8 @@
 {
+ "keyword_addr": "/addr",
+ "keyword_late": "/late",
+ "keyword_thanks": "/thanks",
+ "keyword_today": "/today",
  "starter_late_name": "遅れます",
  "starter_late": "ごめん、10分くらい遅れそう！またあとでね。",
  "starter_thanks_name": "お礼",

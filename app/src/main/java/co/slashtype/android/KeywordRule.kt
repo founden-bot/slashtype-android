@@ -26,13 +26,14 @@ object KeywordRule {
      * The same, for a change from [was] to [now] (both the text before the cursor): only what a person typed counts. The
      * keyword must have been begun before this change, so a pasted text that holds one stays as it is; a suggestion the
      * keyboard completes ("/ad" to "/addr ") counts as typed. An app that reports fast typing in one go ("/lat" to
-     * "/late b") counts too: each place the text stood at in between is looked at.
+     * "/late b") counts too: each place the text stood at in between is looked at. Where nobody pastes ([whole], the app's own
+     * place to practise) a keyword counts also when it came in one go: a slow phone reports what was typed in its first seconds so.
      */
-    fun typed(was: String, now: String, keywords: Set<String>): Match? {
+    fun typed(was: String, now: String, keywords: Set<String>, whole: Boolean = false): Match? {
         if (was == now) return null
         val same = was.commonPrefixWith(now).length
         if (now.length < was.length || now.length == was.length && same < was.length - MAX) return null
-        for (end in same + 1..now.length) match(now.substring(0, end), keywords)?.let { return it.takeIf { m -> m.start < same || end == same + 1 && now.length == was.length + 1 } }
+        for (end in same + 1..now.length) match(now.substring(0, end), keywords)?.let { return it.takeIf { m -> whole || m.start < same || end == same + 1 && now.length == was.length + 1 } }
         return null
     }
 

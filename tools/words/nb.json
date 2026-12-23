@@ -1,4 +1,8 @@
 {
+ "keyword_addr": "/addr",
+ "keyword_late": "/late",
+ "keyword_thanks": "/thanks",
+ "keyword_today": "/today",
  "starter_late_name": "Forsinket",
  "starter_late": "Jeg blir rundt 10 minutter forsinket, beklager! Ses snart.",
  "starter_thanks_name": "Takk",

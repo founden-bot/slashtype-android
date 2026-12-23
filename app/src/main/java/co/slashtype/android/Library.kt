@@ -76,9 +76,9 @@ class Library private constructor(private val context: Context) {
         fun of(context: Context): Library = one ?: synchronized(this) { one ?: Library(context.applicationContext).also { one = it } }
 
         private fun starters(c: Context) = listOf(
-            Snippet("/late", c.getString(R.string.starter_late), c.getString(R.string.starter_late_name)),
-            Snippet("/thanks", c.getString(R.string.starter_thanks), c.getString(R.string.starter_thanks_name)),
-            Snippet("/today", "{date:long}", c.getString(R.string.starter_today_name)),
+            Snippet(c.getString(R.string.keyword_late), c.getString(R.string.starter_late), c.getString(R.string.starter_late_name)),
+            Snippet(c.getString(R.string.keyword_thanks), c.getString(R.string.starter_thanks), c.getString(R.string.starter_thanks_name)),
+            Snippet(c.getString(R.string.keyword_today), "{date:long}", c.getString(R.string.starter_today_name)),
         )
     }
 }

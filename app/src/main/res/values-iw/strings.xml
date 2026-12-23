@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by tools/strings.py -->
 <resources>
+    <string name="keyword_addr">/כתובת</string>
+    <string name="keyword_late">/איחור</string>
+    <string name="keyword_thanks">/תודה</string>
+    <string name="keyword_today">/היום</string>
     <string name="starter_late_name">איחור קטן</string>
     <string name="starter_late">אאחר בערך 10 דקות, סליחה! נתראה עוד מעט.</string>
     <string name="starter_thanks_name">תודה</string>
@@ -18,9 +22,9 @@
     <string name="copied">הועתק</string>
     <string name="bar_insert">הוספת %1$s</string>
     <string name="service_summary">הופך את הקיצורים שלכם לטקסט שלכם, בכל אפליקציה</string>
-    <string name="service_description">כשאתם מקלידים אחד מהקיצורים שלכם, למשל ⁦/addr⁩, האפליקציה Slashtype מחליפה אותו בטקסט ששמרתם. לשם כך היא קוראת את השדה שבו אתם מקלידים. ההשוואה נעשית בטלפון שלכם: מה שאתם מקלידים אף פעם לא נשמר, לא נשלח ולא משותף, ועל שדות סיסמה היא מדלגת.</string>
+    <string name="service_description">כשאתם מקלידים אחד מהקיצורים שלכם, למשל /כתובת, האפליקציה Slashtype מחליפה אותו בטקסט ששמרתם. לשם כך היא קוראת את השדה שבו אתם מקלידים. ההשוואה נעשית בטלפון שלכם: מה שאתם מקלידים אף פעם לא נשמר, לא נשלח ולא משותף, ועל שדות סיסמה היא מדלגת.</string>
     <string name="turn_on">הפעלת ההחלפה האוטומטית</string>
-    <string name="turn_on_title">מקלידים ⁦/late⁩ ומקבלים את כל המשפט</string>
+    <string name="turn_on_title">מקלידים /איחור ומקבלים את כל המשפט</string>
     <string name="turn_on_text">הפעילו את ההחלפה האוטומטית פעם אחת, והקיצורים שלכם יעבדו בכל אפליקציה, עם המקלדת שכבר יש לכם.</string>
     <string name="off_title">ההחלפה האוטומטית כבויה</string>
     <string name="off_text">המתג של Slashtype בהגדרות Android כבוי, ולכן הקיצורים נשארים כמו שהם. להפעיל אותו שוב לוקח רק רגע.</string>
@@ -55,7 +59,7 @@
     <string name="new_snippet">תבנית חדשה</string>
     <string name="snippet">תבנית</string>
     <string name="keyword">קיצור</string>
-    <string name="keyword_help">מה שאתם מקלידים, למשל ⁦/addr⁩</string>
+    <string name="keyword_help">מה שאתם מקלידים, למשל /כתובת</string>
     <string name="text">הטקסט המלא</string>
     <string name="name">שם (אופציונלי)</string>
     <string name="add_date">תאריך</string>

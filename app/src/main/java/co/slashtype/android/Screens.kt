@@ -27,6 +27,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -77,7 +78,7 @@ fun App(activity: MainActivity) {
     val on = activity.typingOn && shelf.agreed
     // Back from Android's settings with the switch on: straight to trying it.
     LaunchedEffect(on) { if (on && trail.last() == SETUP) trail = trail.dropLast(1) + TRY }
-    TypeService.paused = trail.last() == EDIT
+    TypeService.practice = trail.last() == TRY
     BackHandler(trail.size > 1) { back() }
 
     Surface(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }, color = MaterialTheme.colorScheme.background) {
@@ -131,8 +132,12 @@ private fun Big(text: String, onClick: () -> Unit, tag: String = "", enabled: Bo
 @Composable
 private fun Key(text: String) = Text(
     text, Modifier.clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.primaryContainer).padding(horizontal = 8.dp, vertical = 3.dp),
-    color = MaterialTheme.colorScheme.onPrimaryContainer, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+    color = MaterialTheme.colorScheme.onPrimaryContainer, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, style = asTyped(),
 )
+
+/** A keyword reads the way it is typed, also between Arabic or Hebrew words: "/addr", never "addr/". */
+@Composable
+private fun asTyped() = LocalTextStyle.current.copy(textDirection = TextDirection.Content)
 
 @Composable
 private fun Soft(text: String) = Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
@@ -224,10 +229,11 @@ private fun TryIt(shelf: Library.Shelf, onBack: () -> Unit) = Page(stringResourc
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     Content(p) {
-        val s = shelf.all.firstOrNull { it.keyword == "/addr" } ?: shelf.all.firstOrNull { it.keyword == "/late" } ?: shelf.all.firstOrNull()
-        Text(stringResource(if (s?.keyword == "/addr") R.string.try_address else R.string.try_message), Modifier.clip(RoundedCornerShape(20.dp, 20.dp, 20.dp, 6.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(14.dp))
+        val address = setOf("/addr", stringResource(R.string.keyword_addr)); val late = setOf("/late", stringResource(R.string.keyword_late))
+        val s = shelf.all.firstOrNull { it.keyword in address } ?: shelf.all.firstOrNull { it.keyword in late } ?: shelf.all.firstOrNull()
+        Text(stringResource(if (s?.keyword in address) R.string.try_address else R.string.try_message), Modifier.clip(RoundedCornerShape(20.dp, 20.dp, 20.dp, 6.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(14.dp))
         if (s != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { Soft(stringResource(R.string.try_type)); Key(s.keyword) }
-        OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().heightIn(min = 120.dp).focusRequester(focus).testTag("field"), shape = RoundedCornerShape(20.dp), keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences))
+        OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().heightIn(min = 120.dp).focusRequester(focus).testTag("field"), textStyle = asTyped(), shape = RoundedCornerShape(20.dp), keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences))
         Soft(stringResource(R.string.try_more))
     }
 }
@@ -246,7 +252,7 @@ private fun Editor(library: Library, old: Snippet?, draft: String, onBack: () ->
         Content(p, 14) {
             val wrong = problem.takeIf { tried || keyword.length > 2 && it != Snippet.Problem.NO_TEXT }
             OutlinedTextField(
-                keyword, { keyword = it }, Modifier.fillMaxWidth().testTag("keyword"), label = { Text(stringResource(R.string.keyword)) }, singleLine = true, shape = RoundedCornerShape(16.dp),
+                keyword, { keyword = it }, Modifier.fillMaxWidth().testTag("keyword"), textStyle = asTyped(), label = { Text(stringResource(R.string.keyword)) }, singleLine = true, shape = RoundedCornerShape(16.dp),
                 isError = wrong != null && wrong != Snippet.Problem.NO_TEXT, keyboardOptions = KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false),
                 supportingText = { Text(stringResource(when (wrong) {
                     Snippet.Problem.SPACE -> R.string.bad_space; Snippet.Problem.LONG -> R.string.bad_long; Snippet.Problem.TAKEN -> R.string.bad_taken

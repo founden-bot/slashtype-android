@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by tools/strings.py -->
 <resources>
+    <string name="keyword_addr">/διευ</string>
+    <string name="keyword_late">/αργω</string>
+    <string name="keyword_thanks">/ευχ</string>
+    <string name="keyword_today">/ημερ</string>
     <string name="starter_late_name">Θα αργήσω</string>
     <string name="starter_late">Θα αργήσω γύρω στα 10 λεπτά, συγγνώμη! Τα λέμε σε λίγο.</string>
     <string name="starter_thanks_name">Ευχαριστώ</string>
@@ -18,9 +22,9 @@
     <string name="copied">Αντιγράφηκε</string>
     <string name="bar_insert">Εισαγωγή %1$s</string>
     <string name="service_summary">Μετατρέπει τις συντομεύσεις σας στο κείμενό σας, σε κάθε εφαρμογή</string>
-    <string name="service_description">Όταν πληκτρολογείτε μία από τις συντομεύσεις σας, όπως /addr, το Slashtype την αντικαθιστά με το κείμενο που έχετε αποθηκεύσει. Για να το κάνει, διαβάζει το πεδίο στο οποίο πληκτρολογείτε. Η σύγκριση γίνεται στο τηλέφωνό σας: ό,τι πληκτρολογείτε δεν αποθηκεύεται, δεν αποστέλλεται και δεν κοινοποιείται ποτέ, και τα πεδία κωδικών πρόσβασης παραλείπονται.</string>
+    <string name="service_description">Όταν πληκτρολογείτε μία από τις συντομεύσεις σας, όπως /διευ, το Slashtype την αντικαθιστά με το κείμενο που έχετε αποθηκεύσει. Για να το κάνει, διαβάζει το πεδίο στο οποίο πληκτρολογείτε. Η σύγκριση γίνεται στο τηλέφωνό σας: ό,τι πληκτρολογείτε δεν αποθηκεύεται, δεν αποστέλλεται και δεν κοινοποιείται ποτέ, και τα πεδία κωδικών πρόσβασης παραλείπονται.</string>
     <string name="turn_on">Ενεργοποίηση αντικατάστασης</string>
-    <string name="turn_on_title">Γράψτε /late και βγαίνει όλη η πρόταση</string>
+    <string name="turn_on_title">Γράψτε /αργω και βγαίνει όλη η πρόταση</string>
     <string name="turn_on_text">Ενεργοποιήστε την αντικατάσταση κειμένου μία φορά και οι συντομεύσεις σας λειτουργούν σε κάθε εφαρμογή, με το πληκτρολόγιο που ήδη χρησιμοποιείτε.</string>
     <string name="off_title">Η αντικατάσταση είναι ανενεργή</string>
     <string name="off_text">Ο διακόπτης του Android για το Slashtype είναι ανενεργός, γι\' αυτό οι συντομεύσεις μένουν όπως είναι. Θέλει μόνο μια στιγμή για να τον ενεργοποιήσετε ξανά.</string>
@@ -55,7 +59,7 @@
     <string name="new_snippet">Νέο πρότυπο</string>
     <string name="snippet">Πρότυπο</string>
     <string name="keyword">Συντόμευση</string>
-    <string name="keyword_help">Αυτό που πληκτρολογείτε, όπως /addr</string>
+    <string name="keyword_help">Αυτό που πληκτρολογείτε, όπως /διευ</string>
     <string name="text">Το κείμενο που γίνεται</string>
     <string name="name">Όνομα (προαιρετικά)</string>
     <string name="add_date">Ημερομηνία</string>

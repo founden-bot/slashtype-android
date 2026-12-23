@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by tools/strings.py -->
 <resources>
+    <string name="keyword_addr">/주소</string>
+    <string name="keyword_late">/지각</string>
+    <string name="keyword_thanks">/감사</string>
+    <string name="keyword_today">/오늘</string>
     <string name="starter_late_name">늦을 때</string>
     <string name="starter_late">미안, 10분 정도 늦을 것 같아! 조금 이따 봐.</string>
     <string name="starter_thanks_name">고마울 때</string>
@@ -18,9 +22,9 @@
     <string name="copied">복사했어요</string>
     <string name="bar_insert">%1$s 넣기</string>
     <string name="service_summary">어떤 앱에서든 단축어를 내 상용구로 바꿔 줘요</string>
-    <string name="service_description">/addr 같은 단축어를 입력하면 Slashtype이 저장해 둔 글로 바꿔 줘요. 그러기 위해 지금 입력 중인 입력란을 읽어요. 비교는 휴대폰 안에서 이루어져요. 입력하는 내용은 절대 저장, 전송, 공유하지 않으며 비밀번호 입력란은 건너뛰어요.</string>
+    <string name="service_description">/주소 같은 단축어를 입력하면 Slashtype이 저장해 둔 글로 바꿔 줘요. 그러기 위해 지금 입력 중인 입력란을 읽어요. 비교는 휴대폰 안에서 이루어져요. 입력하는 내용은 절대 저장, 전송, 공유하지 않으며 비밀번호 입력란은 건너뛰어요.</string>
     <string name="turn_on">상용구 입력 켜기</string>
-    <string name="turn_on_title">/late만 치면 문장 전체가 완성돼요</string>
+    <string name="turn_on_title">/지각만 치면 문장 전체가 완성돼요</string>
     <string name="turn_on_text">상용구 입력을 한 번만 켜 두면, 지금 쓰는 키보드 그대로 모든 앱에서 단축어를 쓸 수 있어요.</string>
     <string name="off_title">상용구 입력이 꺼져 있어요</string>
     <string name="off_text">Android 설정에서 Slashtype이 꺼져 있어 단축어가 바뀌지 않아요. 금방 다시 켤 수 있어요.</string>
@@ -55,7 +59,7 @@
     <string name="new_snippet">새 상용구</string>
     <string name="snippet">상용구</string>
     <string name="keyword">단축어</string>
-    <string name="keyword_help">직접 입력할 글자, 예: /addr</string>
+    <string name="keyword_help">직접 입력할 글자, 예: /주소</string>
     <string name="text">바뀔 내용</string>
     <string name="name">이름(선택)</string>
     <string name="add_date">날짜</string>

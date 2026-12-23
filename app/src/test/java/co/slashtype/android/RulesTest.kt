@@ -35,6 +35,7 @@ class RulesTest {
         assertEquals("/addr", typed("/add", "/addr")); assertEquals("/addr", typed("Hi /ad", "Hi /addr")) // a suggestion finishing it
         assertNull(typed("", "/addr")); assertNull(typed("Hi ", "Hi send /addr")) // pasted
         assertNull(typed("/addrx", "/addr")) // Backspace
+        assertEquals(KeywordRule.Match("/late", 3), KeywordRule.typed("o", "ok /late bye", keys, whole = true)); assertNull(typed("o", "ok /late bye")) // the practice field of a phone that froze
         assertNull(typed("/addr", "/addr")); assertEquals("/mo", typed("/mo", "/mo "))
         assertEquals("/addr", typed("/adde", "/addr")) // the keyboard corrected the last letter
         assertEquals("/late", typed("ok /lat", "ok /late b")); assertEquals("/mo", typed("/m", "/mo x")) // an app that reports two keys at once

@@ -1,4 +1,8 @@
 {
+ "keyword_addr": "/addr",
+ "keyword_late": "/late",
+ "keyword_thanks": "/thanks",
+ "keyword_today": "/today",
  "starter_late_name": "會晚到",
  "starter_late": "抱歉，我大概會晚 10 分鐘到！等等見。",
  "starter_thanks_name": "謝謝",

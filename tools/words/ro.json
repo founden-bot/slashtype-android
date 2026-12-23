@@ -1,4 +1,8 @@
 {
+ "keyword_addr": "/addr",
+ "keyword_late": "/late",
+ "keyword_thanks": "/thanks",
+ "keyword_today": "/today",
  "starter_late_name": "Întârzii",
  "starter_late": "Întârzii cam 10 minute, scuze! Ne vedem imediat.",
  "starter_thanks_name": "Mulțumesc",

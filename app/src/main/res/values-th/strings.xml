@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by tools/strings.py -->
 <resources>
+    <string name="keyword_addr">/ที่อยู่</string>
+    <string name="keyword_late">/สาย</string>
+    <string name="keyword_thanks">/ขอบคุณ</string>
+    <string name="keyword_today">/วันนี้</string>
     <string name="starter_late_name">ไปสาย</string>
     <string name="starter_late">ขอโทษนะ จะไปถึงช้าประมาณ 10 นาที เดี๋ยวเจอกัน</string>
     <string name="starter_thanks_name">ขอบคุณ</string>
@@ -18,9 +22,9 @@
     <string name="copied">คัดลอกแล้ว</string>
     <string name="bar_insert">แทรก %1$s</string>
     <string name="service_summary">เปลี่ยนคีย์ลัดเป็นข้อความของคุณ ในทุกแอป</string>
-    <string name="service_description">เมื่อคุณพิมพ์คีย์ลัดของคุณ เช่น /addr แอป Slashtype จะแทนที่ด้วยข้อความที่คุณบันทึกไว้ โดยแอปต้องอ่านช่องที่คุณกำลังพิมพ์ การเปรียบเทียบเกิดขึ้นบนโทรศัพท์ของคุณ สิ่งที่คุณพิมพ์จะไม่ถูกบันทึก ส่ง หรือแชร์เลย และแอปจะข้ามช่องรหัสผ่าน</string>
+    <string name="service_description">เมื่อคุณพิมพ์คีย์ลัดของคุณ เช่น /ที่อยู่ แอป Slashtype จะแทนที่ด้วยข้อความที่คุณบันทึกไว้ โดยแอปต้องอ่านช่องที่คุณกำลังพิมพ์ การเปรียบเทียบเกิดขึ้นบนโทรศัพท์ของคุณ สิ่งที่คุณพิมพ์จะไม่ถูกบันทึก ส่ง หรือแชร์เลย และแอปจะข้ามช่องรหัสผ่าน</string>
     <string name="turn_on">เปิดการพิมพ์ลัด</string>
-    <string name="turn_on_title">พิมพ์ /late ได้ทั้งประโยค</string>
+    <string name="turn_on_title">พิมพ์ /สาย ได้ทั้งประโยค</string>
     <string name="turn_on_text">เปิดการพิมพ์ลัดครั้งเดียว คีย์ลัดของคุณก็ใช้ได้ในทุกแอป ด้วยแป้นพิมพ์เดิมที่ใช้อยู่</string>
     <string name="off_title">การพิมพ์ลัดปิดอยู่</string>
     <string name="off_text">สวิตช์ของ Slashtype ในการตั้งค่า Android ปิดอยู่ คีย์ลัดจึงไม่เปลี่ยนเป็นข้อความ เปิดใหม่ได้ในไม่กี่วินาที</string>
@@ -55,7 +59,7 @@
     <string name="new_snippet">เพิ่มข้อความใหม่</string>
     <string name="snippet">ข้อความสำเร็จรูป</string>
     <string name="keyword">คีย์ลัด</string>
-    <string name="keyword_help">สิ่งที่คุณจะพิมพ์ เช่น /addr</string>
+    <string name="keyword_help">สิ่งที่คุณจะพิมพ์ เช่น /ที่อยู่</string>
     <string name="text">ข้อความที่จะขึ้นมาแทน</string>
     <string name="name">ชื่อ (ไม่บังคับ)</string>
     <string name="add_date">วันที่</string>

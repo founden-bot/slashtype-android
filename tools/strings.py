@@ -5,6 +5,11 @@ from xml.sax.saxutils import escape
 LANGS = ["", "de", "fr", "es", "pt-rBR", "it", "nl"]
 T = {
 "app_name": ["Slashtype"] * 7,
+# The keywords the app starts with and names: typed on the language's own keyboard, so in its own letters.
+"keyword_addr": ["/addr"] * 7,
+"keyword_late": ["/late"] * 7,
+"keyword_thanks": ["/thanks"] * 7,
+"keyword_today": ["/today"] * 7,
 "starter_late_name": ["Running late", "Bin spät dran", "En retard", "Llego tarde", "Atrasado", "In ritardo", "Iets later"],
 "starter_late": ["Running about 10 minutes late, sorry! See you soon.", "Ich komme etwa 10 Minuten später, sorry! Bis gleich.", "J'aurai environ 10 minutes de retard, désolé ! À tout de suite.", "Llego unos 10 minutos tarde, ¡perdón! Nos vemos enseguida.", "Vou chegar uns 10 minutos atrasado, desculpe! Até já.", "Arrivo con circa 10 minuti di ritardo, scusa! A tra poco.", "Ik ben ongeveer 10 minuten later, sorry! Tot zo."],
 "starter_thanks_name": ["Thank you", "Danke", "Merci", "Gracias", "Obrigado", "Grazie", "Bedankt"],

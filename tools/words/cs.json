@@ -1,4 +1,8 @@
 {
+ "keyword_addr": "/addr",
+ "keyword_late": "/late",
+ "keyword_thanks": "/thanks",
+ "keyword_today": "/today",
  "starter_late_name": "Mám zpoždění",
  "starter_late": "Budu mít asi 10 minut zpoždění, omlouvám se! Za chvíli se vidíme.",
  "starter_thanks_name": "Poděkování",

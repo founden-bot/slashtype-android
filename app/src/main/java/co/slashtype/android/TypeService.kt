@@ -61,8 +61,11 @@ class TypeService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         val shelf = library.shelf
-        if (BuildConfig.DEBUG) Log.d("TYPED", "news ${AccessibilityEvent.eventTypeToString(event.eventType)} ${event.packageName} agreed ${shelf.agreed} paused $paused")
-        if (!shelf.agreed || paused && event.packageName == packageName) return bar.hide()
+        if (BuildConfig.DEBUG) Log.d("TYPED", "news ${AccessibilityEvent.eventTypeToString(event.eventType)} ${event.packageName} agreed ${shelf.agreed} practice $practice")
+        if (!shelf.agreed) return bar.hide()
+        // In the app itself a keyword is typed to be saved or searched for, except where it is practised.
+        val typing = event.eventType == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED || event.eventType == AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED
+        if (typing && !practice && event.packageName == packageName) return bar.hide()
         when (event.eventType) {
             AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED -> changed(event, shelf)
             AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED -> moved(event)
@@ -91,7 +94,7 @@ class TypeService : AccessibilityService() {
             meanwhile = now to node
             return bar.hide()
         }
-        val match = KeywordRule.typed(was, now, shelf.keywords)
+        val match = KeywordRule.typed(was, now, shelf.keywords, whole = event.packageName == packageName)
         val snippet = match?.let { m -> shelf.all.firstOrNull { it.keyword == m.keyword } }
         if (snippet != null) { bar.hide(); insert(snippet, match.keyword, now.substring(0, match.start), node); return }
         offer(now, shelf)
@@ -346,8 +349,8 @@ class TypeService : AccessibilityService() {
         /** The service, while Android runs it. */
         @Volatile var running: TypeService? = null
             private set
-        /** The app's own editor is open: a keyword typed there is being written, not used. */
-        @Volatile var paused = false
+        /** The app shows its place to practise: only there does it use the keywords typed in it. Elsewhere they are being written. */
+        @Volatile var practice = false
 
         fun isOn(context: Context): Boolean {
             val on = Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false

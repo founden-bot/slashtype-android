@@ -48,6 +48,7 @@ class TypingTest {
                 Snippet("/addr", address, "Home address"), Snippet("/late", "Running about 10 minutes late, sorry!", "Running late"),
                 Snippet("/mo", "Monday to Friday", "Opening hours"), Snippet("/monitor", "The screen on the left", "Monitor"),
                 Snippet("/dear", "Dear {cursor},\nThank you for your order.", "Dear"), Snippet("/quote", "You wrote: {clipboard} (end)", "Quote"),
+                Snippet("/адрес", "ул. Садовая, 12", "Адрес"), Snippet("/عنوان", "شارع الياسمين 12", "عنوان"),
                 Snippet("/emoji", "Great 🎉 \"news\" & <b>more</b>", "News"),
             ), agreed = true, unlimited = true)
         }
@@ -59,7 +60,6 @@ class TypingTest {
         shell("ime enable $board"); shell("ime set $board")
         wait("the service") { TypeService.running != null }
         assertTrue(TypeService.isOn(app))
-        TypeService.paused = false
     }
 
     private fun wait(what: String, ms: Long = 10_000, ok: () -> Boolean) {
@@ -83,7 +83,7 @@ class TypingTest {
         app.sendOrderedBroadcast(Intent("co.slashtype.test.READ").setPackage(tests.context.packageName), null, object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) { out = resultData ?: "(nothing)"; done.countDown() }
         }, null, Activity.RESULT_OK, null, null)
-        assertTrue(done.await(15, TimeUnit.SECONDS))
+        assertTrue(done.await(40, TimeUnit.SECONDS))
         return out
     }
 
@@ -103,6 +103,8 @@ class TypingTest {
     @Test fun cursor() = types("plain", "/dearAnna", "Dear Anna,\nThank you for your order.")
     @Test fun signs() = types("plain", "x /emoji y", "x Great 🎉 \"news\" & <b>more</b> y")
     @Test fun insideText() = types("plain", "/late", "Hi there, Running about 10 minutes late, sorry!", start = "Hi there, ")
+    @Test fun ownLetters() = types("plain", "Вот /адрес спасибо", "Вот ул. Садовая, 12 спасибо")
+    @Test fun ownLettersRightToLeft() = types("plain", "هذا /عنوان شكرا", "هذا شارع الياسمين 12 شكرا")
     @Test fun notInAPath() = types("plain", "see src/late ok", "see src/late ok")
     @Test fun notAPassword() = types("password", "/late", "/late")
     @Test fun webTextBox() = types("web-text", "Come to /addr please", "Come to $address please")

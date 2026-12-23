@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by tools/strings.py -->
 <resources>
+    <string name="keyword_addr">/адреса</string>
+    <string name="keyword_late">/запізнюсь</string>
+    <string name="keyword_thanks">/дякую</string>
+    <string name="keyword_today">/сьогодні</string>
     <string name="starter_late_name">Запізнююся</string>
     <string name="starter_late">Запізнююся хвилин на 10, вибач! Скоро буду.</string>
     <string name="starter_thanks_name">Дякую</string>
@@ -18,9 +22,9 @@
     <string name="copied">Скопійовано</string>
     <string name="bar_insert">Вставити %1$s</string>
     <string name="service_summary">Перетворює ваші скорочення на ваш текст у будь-якому додатку</string>
-    <string name="service_description">Коли ви вводите одне зі своїх скорочень, наприклад /addr, Slashtype замінює його текстом, який ви зберегли. Для цього додаток читає поле, у якому ви пишете. Порівняння відбувається на вашому телефоні: те, що ви вводите, ніколи не зберігається, не надсилається й нікому не передається, а поля паролів пропускаються.</string>
+    <string name="service_description">Коли ви вводите одне зі своїх скорочень, наприклад /адреса, Slashtype замінює його текстом, який ви зберегли. Для цього додаток читає поле, у якому ви пишете. Порівняння відбувається на вашому телефоні: те, що ви вводите, ніколи не зберігається, не надсилається й нікому не передається, а поля паролів пропускаються.</string>
     <string name="turn_on">Увімкнути автозаміну</string>
-    <string name="turn_on_title">Введіть /late й отримайте всю фразу</string>
+    <string name="turn_on_title">Введіть /запізнюсь й отримайте всю фразу</string>
     <string name="turn_on_text">Увімкніть автозаміну один раз, і ваші скорочення працюватимуть у будь-якому додатку з вашою звичною клавіатурою.</string>
     <string name="off_title">Автозаміну вимкнено</string>
     <string name="off_text">Перемикач Slashtype у налаштуваннях Android вимкнено, тому скорочення залишаються як є. Знову ввімкнути його недовго.</string>
@@ -55,7 +59,7 @@
     <string name="new_snippet">Новий шаблон</string>
     <string name="snippet">Шаблон</string>
     <string name="keyword">Скорочення</string>
-    <string name="keyword_help">Те, що ви вводите, наприклад /addr</string>
+    <string name="keyword_help">Те, що ви вводите, наприклад /адреса</string>
     <string name="text">Повний текст</string>
     <string name="name">Назва (необов’язково)</string>
     <string name="add_date">Дата</string>

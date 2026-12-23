@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by tools/strings.py -->
 <resources>
+    <string name="keyword_addr">/diachi</string>
+    <string name="keyword_late">/tre</string>
+    <string name="keyword_thanks">/camon</string>
+    <string name="keyword_today">/homnay</string>
     <string name="starter_late_name">Đến muộn</string>
     <string name="starter_late">Mình đến muộn khoảng 10 phút nhé, xin lỗi nha! Lát gặp.</string>
     <string name="starter_thanks_name">Cảm ơn</string>
@@ -18,9 +22,9 @@
     <string name="copied">Đã sao chép</string>
     <string name="bar_insert">Chèn %1$s</string>
     <string name="service_summary">Biến từ viết tắt thành văn bản của bạn, trong mọi ứng dụng</string>
-    <string name="service_description">Khi bạn gõ một từ viết tắt của mình, ví dụ /addr, Slashtype sẽ thay từ đó bằng văn bản bạn đã lưu. Để làm vậy, ứng dụng đọc ô bạn đang gõ. Việc so sánh diễn ra trên điện thoại của bạn: những gì bạn gõ không bao giờ bị lưu lại, gửi đi hay chia sẻ, và các ô mật khẩu được bỏ qua.</string>
+    <string name="service_description">Khi bạn gõ một từ viết tắt của mình, ví dụ /diachi, Slashtype sẽ thay từ đó bằng văn bản bạn đã lưu. Để làm vậy, ứng dụng đọc ô bạn đang gõ. Việc so sánh diễn ra trên điện thoại của bạn: những gì bạn gõ không bao giờ bị lưu lại, gửi đi hay chia sẻ, và các ô mật khẩu được bỏ qua.</string>
     <string name="turn_on">Bật gõ tắt</string>
-    <string name="turn_on_title">Gõ /late, có ngay cả câu</string>
+    <string name="turn_on_title">Gõ /tre, có ngay cả câu</string>
     <string name="turn_on_text">Chỉ cần bật gõ tắt một lần, từ viết tắt của bạn sẽ dùng được trong mọi ứng dụng, với chính bàn phím bạn đang dùng.</string>
     <string name="off_title">Tính năng gõ tắt chưa bật</string>
     <string name="off_text">Công tắc của Slashtype trong cài đặt Android đang tắt nên từ viết tắt vẫn giữ nguyên. Bật lại chỉ mất một lát.</string>
@@ -55,7 +59,7 @@
     <string name="new_snippet">Thêm văn bản mẫu</string>
     <string name="snippet">Văn bản mẫu</string>
     <string name="keyword">Từ viết tắt</string>
-    <string name="keyword_help">Chữ bạn sẽ gõ, ví dụ /addr</string>
+    <string name="keyword_help">Chữ bạn sẽ gõ, ví dụ /diachi</string>
     <string name="text">Văn bản thay thế</string>
     <string name="name">Tên (không bắt buộc)</string>
     <string name="add_date">Ngày</string>

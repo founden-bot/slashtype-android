@@ -46,11 +46,23 @@ class Pictures {
         "nl" to listOf("Adres", "Havenstraat 12\n3 hoog\n3024 EA Rotterdam", "Iets later", "Ik ben ongeveer 10 minuten later, sorry! Tot zo.", "Bestelling klaar", "Hoi {cursor},\nje bestelling van {date} ligt klaar.", "Afspraak maken", "Kies hier een tijd die je past: calendar.example.com/anna", "Afsluiting", "Groetjes,\nAnna Mulder\nHavenfietsen", "Betaalgegevens", "Je kunt betalen per overschrijving aan Havenfietsen. Zet je bestelnummer erbij."),
     )
 
+    /** Keywords in the letters of the language's own keyboard, as the app's own words have them (tools/words). */
+    private val keywords = (mapOf(
+        "ru" to "/адрес /опоздаю /заказ /звонок /подпись /оплата",
+        "uk" to "/адреса /запізнюсь /замовлення /дзвінок /підпис /оплата",
+        "el" to "/διευ /αργω /ετοιμο /ραντ /υπογ /πληρ",
+        "he" to "/כתובת /איחור /הזמנה /שיחה /חתימה /תשלום",
+        "ar" to "/عنوان /تأخير /طلب /موعد /توقيع /دفع",
+        "th" to "/ที่อยู่ /สาย /พร้อม /นัด /ลงชื่อ /จ่าย",
+        "ko" to "/주소 /지각 /주문 /예약 /서명 /결제",
+        "vi" to "/diachi /tre /donhang /henlich /kyten /thanhtoan",
+    )[lang] ?: "/addr /late /ready /meet /sig /pay").split(' ')
+
     @Test fun take() {
         shell("cmd locale set-app-locales ${app.packageName} --user 0 --locales $lang")
         // The other languages' samples: app/src/androidTest/assets/samples.json, written by store/listing.py.
         val w = words[lang] ?: org.json.JSONObject(tests.context.assets.open("samples.json").use { it.readBytes().decodeToString() }).getJSONArray(lang).let { a -> List(a.length()) { a.getString(it) } }
-        library.change { Library.Shelf(listOf("/addr", "/late", "/ready", "/meet", "/sig", "/pay").mapIndexed { i, k -> Snippet(k, w[2 * i + 1], w[2 * i]) }) }
+        library.change { Library.Shelf(keywords.mapIndexed { i, k -> Snippet(k, w[2 * i + 1], w[2 * i]) }) }
         home(); Thread.sleep(1500)
         find(By.res("turn_on")).click(); find(By.res("agree")); shot("ask"); phone.pressBack()
         shell("settings put secure enabled_accessibility_services ${app.packageName}/co.slashtype.android.TypeService"); shell("settings put secure accessibility_enabled 1")
@@ -59,15 +71,19 @@ class Pictures {
         find(By.text(w[4])).click(); find(By.res("keyword")); shot("editor")
         home(); app.startActivity(Intent(app, PickActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)); find(By.clazz("android.widget.EditText")); Thread.sleep(1500); shot("pick"); phone.pressBack()
         val keyboard = GoogleKeyboard(phone)
-        // A slow phone can miss a touch: what was typed is read back, and typed again when it is not the address.
+        // A slow phone can miss a touch: what was typed is read back, and typed again when it is not the address. Where the
+        // keyboard has other letters than its usual ones, the snippet comes from the bar the "/" brings.
         for (attempt in 1..4) {
             home(); find(By.res("try")).click(); find(By.res("field")).click(); Thread.sleep(3000)
-            keyboard.type("/addr"); Thread.sleep(1500)
+            if (keyboard.has(lang)) keyboard.type(keywords[0], lang) else {
+                if (lang == "ja") keyboard.slashOnTwelveKeys() else keyboard.type("/"); phone.wait(Until.findObject(By.descContains(w[0])), 5000)?.click()
+            }
+            Thread.sleep(1500)
             if (find(By.res("field")).text == w[1]) break
             android.util.Log.i("TYPED", "again, it was " + find(By.res("field")).text)
         }
         shot("typed")
-        keyboard.type("\n/"); shot("bar")
+        if (lang == "ja") keyboard.slashOnTwelveKeys(true) else keyboard.type("\n/"); shot("bar")
         assertEquals(w[1] + "\n/", find(By.res("field")).text)
         android.util.Log.i("TYPED", "Gboard, $lang -> " + find(By.res("field")).text.replace("\n", "\\n"))
     }
@@ -77,7 +93,18 @@ class Pictures {
 class GoogleKeyboard(private val phone: UiDevice) {
     private val rows = listOf(Triple("qwertyuiop", 59, 1712), Triple("asdfghjkl", 111, 1866), Triple("zxcvbnm", 219, 2022))
     private fun touch(x: Int, y: Int) { phone.click(x, y); Thread.sleep(260) }
-    fun type(text: String) = text.forEach { c ->
+    // The keys of keyboards that have their letters where the usual one has them: Greek, and the parts of a Korean syllable.
+    private val greek = "ςερτυθιοπασδφγηξκλζχψωβνμ".zip("wertyuiopasdfghjklzxcvbnm").toMap()
+    private val korean = mapOf('주' to "wn", '소' to "th")
+    /** Each time the board goes one on: from kana to ABC, to numbers and back; the bar shows once ABC was there. */
+    fun slashOnTwelveKeys(below: Boolean = false) {
+        if (below) touch(951, 2179) else touch(111, 2179)
+        repeat(4) { touch(360, 1724) }
+    }
+    fun has(lang: String) = lang !in listOf("ru", "uk", "he", "ar", "th", "ja", "zh-CN", "zh-TW")
+    fun type(text: String, lang: String = "en") = text.flatMap { c ->
+        (if (lang == "el") greek[c]?.toString() else if (lang == "ko") korean[c] else null)?.toList() ?: listOf(c)
+    }.forEach { c ->
         val row = rows.firstOrNull { c.lowercaseChar() in it.first }
         when {
             row != null -> touch(row.second + row.first.indexOf(c.lowercaseChar()) * 107, row.third)
