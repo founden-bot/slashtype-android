@@ -28,7 +28,8 @@ jobs:
           adb logcat -c
           O=""; [ -n "${{ inputs.only }}" ] && O="-e class co.slashtype.android.${{ inputs.only }}" || O="-e class co.slashtype.android.TypingTest"
           timeout 480 adb shell am instrument -w $O co.slashtype.android.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt
-          adb logcat -d -s TYPED:D AndroidRuntime:E | tail -400
+          adb logcat -d -s TYPED:D AndroidRuntime:E | cut -c1-240 | tail -130
+          grep -vE '^\s+at (org|java|android|kotlin|androidx)' result.txt | cut -c1-300 | tail -60
           grep -q '^OK (' result.txt
   walk:
     if: ${{ inputs.only == '' || startsWith(inputs.only, 'Walk') }}

@@ -204,6 +204,25 @@ class TypeService : AccessibilityService() {
         val set = Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text.replaceRange(at, end, plain)) }
         if (!node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, set)) return false
         select(at + plain.length - (if (cursor == end) filled.cursorBack else 0) + (cursor - end))
+        // As above: the keyboard can write its last word once more, behind the snippet.
+        if (plain == filled.text && filled.cursorBack == 0) {
+            val head = text.substring(0, at) + plain
+            val rest = text.substring(cursor)
+            var stream = typed + text.substring(end, cursor)
+            for (look in 0..2) {
+                Thread.sleep(80); node.refresh()
+                val now = node.text?.toString() ?: break
+                val behind = stream.substring(typed.length)
+                if (!now.startsWith(head + behind) || !now.endsWith(rest) || now.length < head.length + behind.length + rest.length) continue
+                val late = now.substring(head.length + behind.length, now.length - rest.length)
+                val meant = KeywordRule.goOn(stream, late)
+                if (meant == stream + late || !meant.startsWith(typed)) continue
+                stream = meant
+                val good = head + meant.substring(typed.length)
+                set.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, good + rest)
+                node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, set); select(good.length)
+            }
+        }
         // The clipboard's text goes in last place first, so the places before it stay where they are.
         val places = filled.text.indices.filter { filled.text[it] == Placeholders.CLIPBOARD }
         for ((n, i) in places.withIndex().reversed()) { select(at + i - n); node.performAction(AccessibilityNodeInfo.ACTION_PASTE) }
