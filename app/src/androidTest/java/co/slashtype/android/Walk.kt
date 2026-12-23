@@ -67,7 +67,9 @@ class Walk {
         (phone.findObject(By.text("Allow")) ?: phone.findObject(By.textContains("Allow")))?.click(); pause(2500)
         phone.wait(Until.findObject(By.textContains("Not now")), 500)
         shell("input keyevent BACK"); pause(1200)
-        if (phone.findObject(By.res("field")) == null) { shell("input keyevent BACK"); pause(1200) }
+        // The screen is opened anew: with a test attached Android counts as "accessible" from the start, and a screen that
+        // was open before the switch never hears of it. Without a test it does (the plain check in try.yml).
+        home(); pause(2000); find(By.res("try")).click(); pause(2000)
         val field = find(By.res("field")); field.click(); pause(1500)
         state(); type("hi /late"); pause(2500); shot("6-typed")
         type(" /"); pause(1500); shot("7-bar")
@@ -81,7 +83,7 @@ class Walk {
         app.startActivity(Intent(Intent.ACTION_SENDTO, android.net.Uri.parse("smsto:+441632960123")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); pause(6000); shot("m1")
         for (words in listOf("Use Messages without an account", "without an account", "Skip", "Not now", "No thanks", "Continue", "Got it")) phone.findObject(By.textContains(words))?.let { it.click(); pause(3000) }
         shot("m2")
-        val field = phone.findObject(By.clazz("android.widget.EditText")) ?: return
+        val field = phone.findObject(By.clazz("android.widget.EditText")) ?: return android.util.Log.i("TYPED", "no field in Google Messages").let {}
         field.click(); pause(2000); shot("m3")
         type("hi /late"); pause(2500); shot("m4")
         android.util.Log.i("TYPED", "Gboard, Google Messages -> " + phone.findObject(By.clazz("android.widget.EditText"))?.text)
