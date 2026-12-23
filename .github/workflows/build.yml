@@ -15,7 +15,7 @@ jobs:
         with: { path: "~/.gradle/caches", key: "gradle-${{ hashFiles('**/*.kts') }}" }
       - run: |
           export JAVA_HOME=$JAVA_HOME_21_X64
-          gradle --no-daemon --console=plain testDebugUnitTest assembleDebug assembleDebugAndroidTest assembleRelease bundleRelease
+          gradle --no-daemon --console=plain --continue testDebugUnitTest assembleDebug assembleDebugAndroidTest assembleRelease bundleRelease
           mkdir out; cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/bundle/release/app-release.aab app/build/outputs/mapping/release/mapping.txt out/
           python3 - <<'P'
           import glob, xml.etree.ElementTree as e

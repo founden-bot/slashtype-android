@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "co.slashtype.android"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
     defaultConfig {
         applicationId = "co.slashtype.android"
         minSdk = 26
