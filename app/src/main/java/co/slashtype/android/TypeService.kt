@@ -68,7 +68,9 @@ class TypeService : AccessibilityService() {
         // What stood before the cursor before this change: the old text up to the same distance from its end.
         val was = old?.let { o -> o.substring(0, (o.length - (text.length - cursor)).coerceIn(0, o.length)) } ?: before
         before = now
-        val node = event.source ?: return bar.hide()
+        val node = event.source
+        if (BuildConfig.DEBUG) Log.d("TYPED", "event ${event.packageName} [$was] to [$now] ${node?.className} editable ${node?.isEditable} busy $busy")
+        if (node == null) return bar.hide()
         if (node.isPassword || !node.isEditable) return bar.hide()
         field = node
         if (busy) return bar.hide()
@@ -105,10 +107,11 @@ class TypeService : AccessibilityService() {
             val filled = Placeholders.fill(snippet.text, PhoneClock)
             var byKeys = false
             val done = runCatching {
-                byKeys = Build.VERSION.SDK_INT >= 33 && asKeyboard(typed, ahead, filled, node)
+                // A web page does not say what stands before its cursor when asked as a keyboard asks, only as a field.
+                byKeys = Build.VERSION.SDK_INT >= 33 && webRole(node) == null && asKeyboard(typed, ahead, filled, node)
                 byKeys || asField(typed, ahead, filled, node)
             }.onFailure { if (BuildConfig.DEBUG) Log.w("TYPED", it) }.getOrDefault(false)
-            if (BuildConfig.DEBUG) Log.i("TYPED", "inserted: $done by ${if (byKeys) "keyboard" else "field"} ${node.className} ${node.extras?.getCharSequence("AccessibilityNodeInfo.chromeRole")}")
+            if (BuildConfig.DEBUG) Log.i("TYPED", "inserted: $done by ${if (byKeys) "keyboard" else "field"} ${node.className} ${webRole(node)}")
             if (done) library.change { it.copy(typed = it.typed + 1) }
             main.postDelayed({ busy = false }, 60)
         }
@@ -121,17 +124,25 @@ class TypeService : AccessibilityService() {
         if (!method.currentInputStarted || method.currentInputEditorInfo?.packageName != node.packageName?.toString()) return false
         val line = method.currentInputConnection ?: return false
         fun read() = line.getSurroundingText(NEAR, 0, 0)?.let { Near(it.text.toString().take(it.selectionEnd.coerceIn(0, it.text.length)), it.offset) }
-        val near = read() ?: return false
-        val at = place(near, typed, ahead) ?: return false
         // Letters typed since then stand behind the keyword, and stay.
-        val behind = near.text.substring(at + typed.length)
-        // The keyboard may still hold the last word as unfinished ("composing"); writing nothing ends that and removes it.
-        line.commitText("", 1, null)
-        val left = read() ?: return false
-        val rest = near.text.length - removed(near, left) - at
-        if (rest > 0) line.deleteSurroundingText(rest, 0)
-        // Removed further than the keyword (the unfinished word began before it): that part goes back in.
-        val lost = if (rest < 0) near.text.substring(at + rest, at) else ""
+        var behind = ""
+        var lost = ""
+        // The person's keyboard goes on meanwhile and can write its word once more: look again until the place is clean.
+        for (look in 0..4) {
+            val extra = extra(read() ?: return false, ahead) ?: return false
+            if (extra.startsWith(typed)) behind = extra.substring(typed.length) else if (look == 0) return false
+            if (extra.isEmpty()) break
+            // The keyboard may still hold the last word as unfinished ("composing"); writing nothing ends that and removes it.
+            line.commitText("", 1, null)
+            val near = read() ?: return false
+            val left = extra(near, ahead)
+            if (left == null) { // The unfinished word began before the keyword: that part goes back in.
+                lost = if (near.offset >= 0) ahead.drop(near.offset + near.text.length) else ""
+                break
+            }
+            if (left.isEmpty()) break
+            line.deleteSurroundingText(left.length, 0)
+        }
         val cursor = filled.text.length - filled.cursorBack
         val all = lost + filled.text.substring(0, cursor) + behind + filled.text.substring(cursor)
         all.split(Placeholders.CLIPBOARD).forEachIndexed { i, part ->
@@ -145,23 +156,27 @@ class TypeService : AccessibilityService() {
     /** The text before the cursor, as far back as asked, and where in the field it starts (-1 when the app does not say). */
     private class Near(val text: String, val offset: Int)
 
-    /** How many characters before the cursor went away between two looks. */
-    private fun removed(was: Near, now: Near): Int =
-        if (was.offset >= 0 && now.offset >= 0) was.offset + was.text.length - now.offset - now.text.length
-        else (0..was.text.length).first { n -> now.text.endsWith(was.text.dropLast(n).takeLast(NEAR - n)) }
-
-    /** Where the keyword stands in what was read: at its own place in the field, or behind the words that came before it. */
-    private fun place(near: Near, typed: String, ahead: String): Int? {
-        val places = generateSequence(near.text.indexOf(typed)) { near.text.indexOf(typed, it + 1) }.takeWhile { it >= 0 }.toList()
-        if (near.offset >= 0) places.firstOrNull { near.offset + it == ahead.length }?.let { return it }
-        return places.lastOrNull { near.text.substring(0, it).let { b -> b == ahead || ahead.isNotEmpty() && b.endsWith(ahead.takeLast(40)) } }
+    /** What stands between the words that came before the keyword ([ahead]) and the cursor; null when that place is not found. */
+    private fun extra(near: Near, ahead: String): String? {
+        val from = when {
+            near.offset >= 0 -> ahead.length - near.offset
+            near.text.startsWith(ahead) -> ahead.length
+            else -> ahead.takeLast(40).let { tail -> near.text.lastIndexOf(tail).takeIf { it >= 0 }?.plus(tail.length) ?: -1 }
+        }
+        return if (from in 0..near.text.length && near.text.substring(0, from).endsWith(ahead.takeLast(minOf(40, from)))) near.text.substring(from) else null
     }
 
     /** Any Android: the field is given its text with the snippet in it. */
     private fun asField(typed: String, ahead: String, filled: Placeholders.Filled, node: AccessibilityNodeInfo): Boolean {
-        node.refresh()
-        val text = (if (node.isShowingHintText) "" else node.text?.toString()) ?: return false
-        val at = if (text.startsWith(ahead + typed)) ahead.length else text.lastIndexOf(typed, node.textSelectionEnd.coerceIn(0, text.length))
+        // What the field says of itself can be a moment behind what was typed.
+        var text = ""; var at = -1
+        for (look in 0..7) {
+            node.refresh()
+            text = (if (node.isShowingHintText) "" else node.text?.toString()).orEmpty()
+            at = if (text.startsWith(ahead + typed)) ahead.length else text.lastIndexOf(typed, node.textSelectionEnd.coerceIn(0, text.length))
+            if (at >= 0) break
+            Thread.sleep(40)
+        }
         if (at < 0) return false
         val end = at + typed.length
         val cursor = node.textSelectionEnd.takeIf { it >= end } ?: end
@@ -169,7 +184,7 @@ class TypeService : AccessibilityService() {
         fun select(from: Int, to: Int = from) = node.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, Bundle().apply {
             putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, from); putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, to)
         })
-        // A web page's formatted text would lose its format with a new text: there the snippet is pasted over the keyword.
+        // A web page's formatted text would lose its format with a new text: there the snippet goes over the keyword alone.
         if (isFormatted(node) && plain == filled.text && select(at, end)) {
             getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Slashtype", plain))
             if (node.performAction(AccessibilityNodeInfo.ACTION_PASTE)) return true
@@ -183,9 +198,12 @@ class TypeService : AccessibilityService() {
         return true
     }
 
+    /** What a part of a web page is, in the browser's own word for it; null outside a web page. */
+    private fun webRole(node: AccessibilityNodeInfo): String? = node.extras?.getCharSequence("AccessibilityNodeInfo.chromeRole")?.toString()?.ifEmpty { null }
+
     /** An editable part of a web page that is no plain text box, as the body of a web mail is. */
     private fun isFormatted(node: AccessibilityNodeInfo): Boolean {
-        val role = node.extras?.getCharSequence("AccessibilityNodeInfo.chromeRole")?.toString() ?: return false
+        val role = webRole(node) ?: return false
         return !role.contains("textField", ignoreCase = true) && !role.contains("search", ignoreCase = true)
     }
 

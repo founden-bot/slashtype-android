@@ -34,28 +34,34 @@ public class TestKeyboard extends InputMethodService {
 
     @Override public void onDestroy() { unregisterReceiver(orders); super.onDestroy(); }
 
+    /** Where the keyboard believes the cursor is, as real keyboards keep it. */
+    private int at = 0;
+
     private void key(char c) {
         InputConnection to = getCurrentInputConnection();
         if (to == null) return;
-        if (Character.isLetterOrDigit(c)) { word += c; to.setComposingText(word, 1); return; }
-        if (c == '\b') {
-            if (!word.isEmpty()) { word = word.substring(0, word.length() - 1); to.setComposingText(word, 1); } else to.deleteSurroundingText(1, 0);
-            return;
-        }
+        if (Character.isLetterOrDigit(c)) { word += c; at++; to.setComposingText(word, 1); return; }
         if (!word.isEmpty()) { to.commitText(word, 1); word = ""; }
+        at++;
         to.commitText(String.valueOf(c), 1);
     }
 
-    /** As real keyboards do: when the field no longer holds the unfinished word, it is forgotten. */
+    /**
+     * As Android's own keyboard does (isBelatedExpectedUpdate): news of its own typing that comes late is let pass; a
+     * cursor somewhere else means someone else changed the text, and the unfinished word is finished as it is.
+     */
     @Override public void onUpdateSelection(int os, int oe, int ns, int ne, int cs, int ce) {
         super.onUpdateSelection(os, oe, ns, ne, cs, ce);
-        if (cs >= 0 || word.isEmpty()) return;
+        if (at == ns) return;
+        if (at != os && ns == ne && (long) (ns - os) * (at - ns) >= 0) return;
+        at = ns;
+        if (word.isEmpty()) return;
+        word = "";
         InputConnection to = getCurrentInputConnection();
-        CharSequence there = to == null ? null : to.getTextBeforeCursor(word.length(), 0);
-        if (there == null || !word.contentEquals(there)) word = "";
+        if (to != null) to.finishComposingText();
     }
 
-    @Override public void onStartInput(EditorInfo info, boolean again) { super.onStartInput(info, again); word = ""; }
+    @Override public void onStartInput(EditorInfo info, boolean again) { super.onStartInput(info, again); word = ""; at = Math.max(0, info.initialSelEnd); }
 
     @Override public View onCreateInputView() {
         View v = new View(this) { @Override protected void onMeasure(int w, int h) { setMeasuredDimension(MeasureSpec.getSize(w), (int) (240 * getResources().getDisplayMetrics().density)); } };
