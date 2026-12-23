@@ -8,7 +8,8 @@ Kotlin and Jetpack Compose, Android 8 and later. The website is https://slashtyp
   person's keywords. From Android 13 it writes the way a keyboard does; before that it sets the field's text. It keeps,
   logs and sends nothing of what is typed, skips password fields, and does nothing before the person agreed (`Setup` in `Screens.kt`).
 - **Without it**: "Slashtype" in the menu of a selected word, and a Quick Settings tile (`PickActivity.kt`).
-- **Words**: `python3 tools/strings.py` writes every language from one table.
+- **Words**: 29 languages. `python3 tools/strings.py` writes them from its table (seven) and `tools/words/<language>.json` (the others);
+  `python3 store/listing.py` does the same for the Google Play listing, with `store/words/<Play's code>.json`. A correction to a language is welcome.
 - **Build and test**: the `build` workflow runs the rules, builds the app and types with it on emulators of three Android
   versions (`TypingTest.kt`, with a keyboard that composes words the way Gboard does). Nothing is signed there.
 - **Release**: raise `VERSION`, run `build`, sign the build's `app-release.aab` with the upload key (it exists only where
