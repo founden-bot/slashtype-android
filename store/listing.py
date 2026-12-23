@@ -195,6 +195,17 @@ SAME = {"en-GB": "en-US", "en-CA": "en-US", "en-AU": "en-US", "es-419": "es-ES",
 PRODUCT = {"en-US": ("Unlimited snippets", "No limit on snippets, paid once"), "de-DE": ("Unbegrenzt viele Texte", "Keine Grenze für Texte, einmal bezahlt"), "fr-FR": ("Textes illimités", "Aucune limite de textes, un seul paiement"),
  "es-ES": ("Textos ilimitados", "Sin límite de textos, un solo pago"), "pt-BR": ("Textos ilimitados", "Sem limite de textos, um só pagamento"), "it-IT": ("Testi illimitati", "Nessun limite ai testi, un solo pagamento"), "nl-NL": ("Onbeperkt teksten", "Geen limiet op teksten, één keer betalen")}
 NEWS = {"en-US": "The first version of Slashtype for Android.", "de-DE": "Die erste Version von Slashtype für Android.", "fr-FR": "La première version de Slashtype pour Android.", "es-ES": "La primera versión de Slashtype para Android.", "pt-BR": "A primeira versão do Slashtype para Android.", "it-IT": "La prima versione di Slashtype per Android.", "nl-NL": "De eerste versie van Slashtype voor Android."}
+CAPTIONED = list(L)
+# Every other language is a file of its own, store/words/<Play's code>.json, with what the store's pictures say beside it.
+for f in sorted(pathlib.Path(__file__).with_name("words").glob("*.json")):
+    if f.stem in L: continue
+    w = json.loads(f.read_text()); assert "\u2014" not in f.read_text(), f
+    L[f.stem] = (w["title"], w["shortDescription"], w["fullDescription"]); PRODUCT[f.stem] = (w["product"]["title"], w["product"]["description"]); NEWS[f.stem] = w["releaseNotes"]
+    assert len(w["pictures"]["captions"]) == 6 and len(w["pictures"]["samples"]) == 12, f
+assets = pathlib.Path(__file__).parent.parent / "app/src/androidTest/assets"; assets.mkdir(exist_ok=True)
+APP = {"no-NO": "nb", "iw-IL": "he", "pt-PT": "pt-PT", "zh-CN": "zh-CN", "zh-TW": "zh-TW"}  # Play's code of a language, where it is not the app's code and a country
+SAMPLES = {APP.get(l, l.split("-")[0]): json.loads((pathlib.Path(__file__).with_name("words") / f"{l}.json").read_text())["pictures"]["samples"] for l in L if l not in CAPTIONED}
+(assets / "samples.json").write_text(json.dumps(SAMPLES, ensure_ascii=False, indent=1) + "\n")
 out = {}
 for lang, src in {**{k: k for k in L}, **SAME}.items():
     t, s, f = L[src]

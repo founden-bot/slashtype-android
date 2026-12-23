@@ -1,0 +1,10 @@
+{
+ "title": "Textbausteine: Slashtype",
+ "shortDescription": "Tippe /addr und deine ganze Adresse steht da, in jeder App, mit deiner Tastatur.",
+ "fullDescription": "Tippe nicht immer dasselbe. Speichere einen Text einmal, gib ihm ein Kürzel wie /addr und tippe das Kürzel in einer beliebigen App: Sofort steht der ganze Text da.\n\nMIT DER TASTATUR, DIE DU SCHON NUTZT\nSlashtype ist keine Tastatur. Es arbeitet neben Gboard, SwiftKey, der Samsung-Tastatur oder jeder anderen. Autokorrektur, Sprachen und Wischen bleiben, wie sie sind.\n\nFÜR ALLES, WAS DU ZWEIMAL TIPPST\nDeine Adresse. Zahlungsdaten. Ein Buchungslink. Die Antwort, die du zehnmal am Tag schickst. Ein Gruß in drei Zeilen. Einmal speichern, jede Zeile an ihrem Platz.\n\nKÜRZEL VERGESSEN? TIPPE /\nDie passenden Textbausteine erscheinen in einer kleinen Leiste über der Tastatur. Einmal antippen, fertig.\n\nMEHR ALS NUR TEXT\n{date} und {time} werden zu Datum und Uhrzeit. Bei {cursor} schreibst du weiter. {clipboard} setzt ein, was du kopiert hast.\n\nSO TIPPT ES: DIE BEDIENUNGSHILFEN\nAndroid erlaubt einer App nur über die AccessibilityService API, Text in einer anderen App zu ändern. Slashtype fragt dich, bevor es sie nutzt. Es liest auf deinem Handy den Text des Feldes, in das du tippst, nur um zu sehen, wann du eines deiner Kürzel getippt hast, und setzt deinen Text an dessen Stelle. Was du tippst, wird nie gespeichert, gesendet oder geteilt, und Passwortfelder werden nie gelesen.\n\nEs geht auch ohne diese Berechtigung: Markiere in einer App ein Wort und wähle Slashtype im Menü, oder lege die Kachel in deine Schnelleinstellungen.\n\nGRATIS, ODER UNBEGRENZT FÜR EINE ZAHLUNG\n10 Texte sind gratis, so lange du willst. Eine einmalige Zahlung hebt die Grenze auf. Kein Abo, keine Werbung, kein Konto nötig.\n\nNUTZT DU SLASHTYPE AUF EINEM MAC ODER WINDOWS-PC?\nVerbinde deine Sammlung in den Einstellungen, und dieselben Texte funktionieren auf dem Handy. Das ist freiwillig.\n\nFragen? hello@slashtype.co",
+ "releaseNotes": "Die erste Version von Slashtype für Android.",
+ "product": {
+  "title": "Unbegrenzt viele Texte",
+  "description": "Keine Grenze für Texte, einmal bezahlt"
+ }
+}

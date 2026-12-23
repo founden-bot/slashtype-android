@@ -1,0 +1,34 @@
+{
+ "title": "Szövegsablonok: Slashtype",
+ "shortDescription": "Írja be: /addr, és ott a teljes címe, bármely appban, a saját billentyűzetén.",
+ "fullDescription": "Ne gépelje be mindig ugyanazt. Mentse el a szöveget egyszer, adjon neki egy rövidítést, például: /addr, és írja be bármelyik alkalmazásban: azonnal a teljes szöveg lesz belőle.\n\nA MEGSZOKOTT BILLENTYŰZETÉN\nA Slashtype nem billentyűzet. A Gboard, a SwiftKey, a Samsung billentyűzet vagy bármelyik másik mellett működik, így az automatikus javítás, a nyelvek és a csúsztatásos gépelés a régi marad.\n\nMINDENRE, AMIT KÉTSZER ÍR LE\nA címe. Fizetési adatok. Egy foglalási link. A válasz, amelyet naponta tízszer elküld. Egy háromsoros elköszönés. Mentse el egyszer, és minden sor a helyén marad.\n\nELFELEJTETTE A RÖVIDÍTÉST? ÍRJON BE EGY / JELET\nAz egyező sablonok megjelennek egy kis sávban a billentyűzet felett. Koppintson az egyikre, és már ott is van.\n\nTÖBB, MINT EGYSZERŰ SZÖVEG\nA {date} és a {time} helyére a mai dátum és az idő kerül. A {cursor} az a hely, ahol tovább ír. A {clipboard} beilleszti, amit kimásolt.\n\nÍGY ÍR: A KISEGÍTŐ LEHETŐSÉGEK ENGEDÉLYE\nAz Android csak az AccessibilityService API-n keresztül engedi, hogy egy alkalmazás szöveget módosítson egy másik alkalmazásban. A Slashtype megkérdezi Önt, mielőtt használná. A telefonján elolvassa annak a mezőnek a szövegét, amelybe éppen ír, kizárólag azért, hogy lássa, mikor írta be valamelyik rövidítését, és a helyére teszi az Ön szövegét. Amit beír, azt soha nem menti, nem küldi el és nem osztja meg, a jelszómezőket pedig soha nem olvassa.\n\nA Slashtype enélkül az engedély nélkül is használható: jelöljön ki egy szót egy alkalmazásban, és válassza a menüben a Slashtype lehetőséget, vagy vegye fel a mozaikját a Gyorsbeállítások közé.\n\nINGYEN, VAGY EGYETLEN FIZETÉSSEL KORLÁTLANUL\n10 sablon ingyenes, ameddig csak szeretné. Egyetlen fizetés megszünteti a korlátot. Ez nem előfizetés. Nincs reklám, és fiók sem kell hozzá.\n\nMAC VAGY WINDOWS RENDSZERŰ GÉPEN IS HASZNÁLJA A SLASHTYPE-OT?\nCsatlakoztassa a könyvtárát a beállításokban, és ugyanazok a sablonok a telefonján is működnek. Ez nem kötelező.\n\nKérdése van? hello@slashtype.co",
+ "releaseNotes": "A Slashtype első androidos verziója.",
+ "product": {
+  "title": "Korlátlan számú sablon",
+  "description": "Nincs korlát a sablonok számára, egyszer kell fizetni"
+ },
+ "pictures": {
+  "captions": [
+   "Írja be: /addr, és kész a teljes cím",
+   "Nem jut eszébe a rövidítés? Elég egy /",
+   "Minden szöveg, amit kétszer írna le",
+   "Dátum, idő és kurzor a helyén",
+   "Amit beír, a telefonján marad",
+   "Vagy koppintással kimásolhatja"
+  ],
+  "samples": [
+   "Lakcím",
+   "6720 Szeged\nKikötő utca 12., 2. em. 3.",
+   "Késni fogok",
+   "Kb. 10 percet kések, bocsi! Mindjárt találkozunk.",
+   "Kész a rendelés",
+   "Kedves {cursor}!\nA rendelése ({date}) átvehető.",
+   "Hívás egyeztetése",
+   "Válasszon egy Önnek megfelelő időpontot: calendar.example.com/anna",
+   "Elköszönés",
+   "Üdvözlettel:\nMolnár Anna\nKikötő Kerékpárbolt",
+   "Fizetési adatok",
+   "Átutalással is fizethet a Kikötő Kerékpárbolt számlájára. Kérjük, tüntesse fel a rendelési számot."
+  ]
+ }
+}

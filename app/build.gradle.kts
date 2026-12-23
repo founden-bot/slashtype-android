@@ -14,7 +14,7 @@ android {
         versionName = rootProject.file("VERSION").readText().trim()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-    androidResources { localeFilters += listOf("en", "de", "fr", "es", "pt-rBR", "it", "nl") }
+    androidResources { localeFilters += listOf("en", "de", "fr", "es", "pt-rBR", "it", "nl", "ar", "cs", "da", "el", "fi", "iw", "hu", "in", "ja", "ko", "nb", "pl", "pt-rPT", "ro", "ru", "sv", "th", "tr", "uk", "vi", "zh-rCN", "zh-rTW") }
     buildTypes {
         release {
             isMinifyEnabled = true

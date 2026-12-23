@@ -1,5 +1,6 @@
-"""Writes res/values*/strings.xml from one table: `python3 tools/strings.py`. A word added here is in every language."""
-import pathlib, re
+"""Writes res/values*/strings.xml, res/xml/locales.xml and the build's list of languages: `python3 tools/strings.py`. Seven
+languages stand in the table below, every other one in tools/words/<language>.json with the same keys."""
+import json, pathlib, re
 from xml.sax.saxutils import escape
 LANGS = ["", "de", "fr", "es", "pt-rBR", "it", "nl"]
 T = {
@@ -117,15 +118,31 @@ T = {
 # One word for one thing in Dutch, whatever the row says.
 fix = {"nl": [("sneltoetswoorden", "snelteksten")]}
 res = pathlib.Path(__file__).parent.parent / "app/src/main/res"
-for i, lang in enumerate(LANGS):
+words_dir = pathlib.Path(__file__).parent / "words"
+# Android's folder of a language: its old codes for Hebrew and Indonesian, -r before a country.
+folder = lambda l: {"he": "iw", "id": "in"}.get(l, l.replace("-", "-r"))
+MORE = {f.stem: json.loads(f.read_text()) for f in sorted(words_dir.glob("*.json")) if f.stem not in ("en", "de")}
+slots = lambda s: sorted(re.findall(r"%\d\$[sd]", s))
+for l, words in MORE.items():
+    assert list(words) == [k for k in T if k != "app_name"], (l, set(words) ^ set(T))
+    for k, w in words.items(): assert w.strip() and slots(w) == slots(T[k][0]) and "\u2014" not in w, (l, k, w)
+ALL = [(l, {k: v[i] for k, v in T.items()}) for i, l in enumerate(LANGS)] + [(folder(l), words) for l, words in MORE.items()]
+for key, words in T.items(): assert len(words) == 7, (key, len(words))
+for i, (lang, table) in enumerate(ALL):
     rows = []
-    for key, words in T.items():
-        assert len(words) == 7, (key, len(words))
-        w = words[i]
+    for key, w in table.items():
         for a, b in fix.get(lang, []): w = w.replace(a, b)
         # French keeps its question mark on the line of the word before it.
         if lang == "fr": w = re.sub(r" ([?!:;])", "\u00a0\\1", w)
+        # Between Arabic or Hebrew words /addr would read "addr/": it keeps its own direction.
+        if lang in ("ar", "iw"): w = re.sub(r"(?<![\w\u2066/])(/[a-z]+)", "\u2066\\1\u2069", w)
         if i and key == "app_name": continue
         rows.append(f'    <string name="{key}"' + (' translatable="false"' if key == "app_name" else '') + '>' + escape(w).replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"') + '</string>')
     d = res / ("values" + ("-" + lang if lang else "")); d.mkdir(exist_ok=True)
     (d / "strings.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<!-- Written by tools/strings.py -->\n<resources>\n' + "\n".join(rows) + "\n</resources>\n")
+codes = ["en"] + [l.replace("-r", "-") for l in LANGS[1:]] + list(MORE)
+(res / "xml/locales.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<!-- Written by tools/strings.py -->\n<locale-config xmlns:android="http://schemas.android.com/apk/res/android">\n'
+    + "".join(f'    <locale android:name="{c}" />\n' for c in codes) + "</locale-config>\n")
+gradle = pathlib.Path(__file__).parent.parent / "app/build.gradle.kts"
+gradle.write_text(re.sub(r"localeFilters \+= listOf\(.*?\)", "localeFilters += listOf(" + ", ".join(f'"{l or "en"}"' for l, _ in ALL) + ")", gradle.read_text()))
+print(len(codes), "languages")

@@ -1,0 +1,34 @@
+{
+ "title": "Textové zkratky: Slashtype",
+ "shortDescription": "Napište /addr a máte celou adresu, v každé aplikaci, na své vlastní klávesnici.",
+ "fullDescription": "Přestaňte psát pořád totéž. Text jednou uložíte, dáte mu zkratku, třeba /addr, a tu napíšete v kterékoli aplikaci: hned se změní v celý text.\n\nNA KLÁVESNICI, KTEROU UŽ POUŽÍVÁTE\nSlashtype není klávesnice. Funguje vedle Gboardu, SwiftKey, Klávesnice Samsung i jakékoli jiné, takže automatické opravy, jazyky i psaní gesty zůstávají, jak jsou.\n\nNA VŠECHNO, CO PÍŠETE DVAKRÁT\nVaše adresa. Platební údaje. Odkaz na rezervaci. Odpověď, kterou posíláte desetkrát denně. Zakončení na tři řádky. Uložíte jednou a každý řádek zůstane na svém místě.\n\nZAPOMNĚLI JSTE ZKRATKU? NAPIŠTE /\nOdpovídající šablony se objeví v malé liště nad klávesnicí. Klepnete na jednu a je tam.\n\nVÍC NEŽ OBYČEJNÝ TEXT\n{date} a {time} se změní v dnešní datum a čas. {cursor} je místo, kde píšete dál. {clipboard} vloží to, co jste zkopírovali.\n\nJAK TO PÍŠE: OPRÁVNĚNÍ PŘÍSTUPNOSTI\nAndroid dovoluje aplikaci měnit text v jiné aplikaci jen přes rozhraní AccessibilityService API. Slashtype se vás zeptá, než ho použije. Ve vašem telefonu čte text pole, do kterého píšete, jen aby zjistil, kdy jste napsali některou ze svých zkratek, a na její místo vloží váš text. To, co píšete, se nikdy neukládá, neodesílá ani nesdílí a pole pro hesla se nikdy nečtou.\n\nSlashtype můžete používat i bez tohoto oprávnění: v aplikaci označte slovo a v nabídce vyberte Slashtype, nebo si přidejte jeho dlaždici do Rychlého nastavení.\n\nZDARMA, NEBO BEZ OMEZENÍ ZA JEDNU PLATBU\n10 šablon je zdarma, na jak dlouho budete chtít. Jedna platba omezení zruší. Není to předplatné. Nejsou tu žádné reklamy a nepotřebujete účet.\n\nPOUŽÍVÁTE SLASHTYPE NA MACU NEBO POČÍTAČI S WINDOWS?\nPřipojte v nastavení svou knihovnu a stejné šablony budou fungovat i v telefonu. Je to nepovinné.\n\nMáte dotaz? hello@slashtype.co",
+ "releaseNotes": "První verze Slashtype pro Android.",
+ "product": {
+  "title": "Šablony bez omezení",
+  "description": "Žádný limit počtu šablon, zaplatíte jednou"
+ },
+ "pictures": {
+  "captions": [
+   "Napište /addr a máte celou adresu",
+   "Zapomněli jste zkratku? Napište /",
+   "Každý text, který píšete dvakrát",
+   "Datum, čas i kurzor se doplní samy",
+   "Co píšete, zůstává v telefonu",
+   "Nebo šablonu klepnutím zkopírujte"
+  ],
+  "samples": [
+   "Adresa domů",
+   "Lodní 12\n602 00 Brno",
+   "Mám zpoždění",
+   "Budu mít asi 10 minut zpoždění, omlouvám se! Za chvíli se vidíme.",
+   "Objednávka připravena",
+   "Dobrý den, {cursor},\nvaše objednávka ze dne {date} je připravená k vyzvednutí.",
+   "Domluvit hovor",
+   "Vyberte si termín, který se vám hodí: calendar.example.com/anna",
+   "Zakončení e-mailu",
+   "S pozdravem\nAnna Malá\nKola u Přístavu",
+   "Platební údaje",
+   "Zaplatit můžete převodem na účet Kola u Přístavu. Uveďte prosím číslo objednávky."
+  ]
+ }
+}

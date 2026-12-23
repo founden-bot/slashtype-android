@@ -1,0 +1,34 @@
+{
+ "title": "Textersättning: Slashtype",
+ "shortDescription": "Skriv /addr så står hela adressen där, i alla appar, med ditt eget tangentbord.",
+ "fullDescription": "Sluta skriva samma saker om och om igen. Spara en text en gång, ge den en förkortning som /addr och skriv förkortningen i valfri app: genast står hela texten där.\n\nMED TANGENTBORDET DU REDAN ANVÄNDER\nSlashtype är inget tangentbord. Det fungerar tillsammans med Gboard, SwiftKey, Samsungs tangentbord eller vilket annat som helst, så autokorrigering, språk och svepskrivning förblir som de är.\n\nFÖR ALLT DU SKRIVER TVÅ GÅNGER\nDin adress. Betalningsuppgifter. En bokningslänk. Svaret du skickar tio gånger om dagen. En avslutning på tre rader. Spara det en gång, med varje rad på sin plats.\n\nGLÖMT FÖRKORTNINGEN? SKRIV /\nTextsnuttarna som passar visas i ett litet fält ovanför tangentbordet. Tryck på en så är den på plats.\n\nMER ÄN BARA TEXT\n{date} och {time} blir dagens datum och klockslaget. Vid {cursor} skriver du vidare. {clipboard} lägger in det du har kopierat.\n\nSÅ SKRIVER DET: BEHÖRIGHETEN TILLGÄNGLIGHET\nAndroid låter en app ändra text i en annan app bara genom sitt AccessibilityService API. Slashtype frågar dig innan det använder det. Det läser texten i fältet du skriver i, på din telefon, bara för att se när du har skrivit en av dina förkortningar, och sätter in din text i stället. Det du skriver sparas, skickas eller delas aldrig, och lösenordsfält läses aldrig.\n\nDu kan också använda Slashtype utan den behörigheten: markera ett ord i en app och välj Slashtype i menyn, eller lägg till dess ruta i Snabbinställningar.\n\nGRATIS, ELLER OBEGRÄNSAT FÖR EN BETALNING\n10 textsnuttar är gratis så länge du vill. En enda betalning tar bort gränsen. Det är ingen prenumeration. Det finns ingen reklam och du behöver inget konto.\n\nANVÄNDER DU SLASHTYPE PÅ EN MAC ELLER WINDOWS-DATOR?\nAnslut ditt bibliotek i inställningarna, så fungerar samma textsnuttar i telefonen. Det är frivilligt.\n\nFrågor? hello@slashtype.co",
+ "releaseNotes": "Den första versionen av Slashtype för Android.",
+ "product": {
+  "title": "Obegränsat med textsnuttar",
+  "description": "Ingen gräns för antalet textsnuttar, betala en gång"
+ },
+ "pictures": {
+  "captions": [
+   "Skriv /addr, få hela adressen",
+   "Glömt förkortningen? Skriv bara /",
+   "Allt du skriver två gånger",
+   "Datum, tid och markör fylls i",
+   "Det du skriver stannar i telefonen",
+   "Eller tryck för att kopiera texten"
+  ],
+  "samples": [
+   "Hemadress",
+   "Kajgatan 12\nLgh 1103\n411 06 Göteborg",
+   "Blir sen",
+   "Jag blir ungefär 10 minuter sen, förlåt! Vi ses snart.",
+   "Beställning klar",
+   "Hej {cursor}!\nDin beställning från {date} är klar att hämta.",
+   "Boka ett samtal",
+   "Välj en tid som passar dig: kalender.example.com/anna",
+   "Avslutning",
+   "Vänliga hälsningar\nAnna Lind\nHamncykeln",
+   "Betalning",
+   "Du kan betala med banköverföring till Hamncykeln. Ange ditt ordernummer."
+  ]
+ }
+}

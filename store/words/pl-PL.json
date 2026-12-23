@@ -1,0 +1,34 @@
+{
+ "title": "Skróty tekstowe: Slashtype",
+ "shortDescription": "Wpisz /addr i masz cały swój adres, w każdej aplikacji, na swojej klawiaturze.",
+ "fullDescription": "Nie pisz w kółko tego samego. Zapisz tekst raz, nadaj mu skrót, na przykład /addr, i wpisz ten skrót w dowolnej aplikacji: od razu zamieni się w cały tekst.\n\nNA KLAWIATURZE, KTÓREJ JUŻ UŻYWASZ\nSlashtype nie jest klawiaturą. Działa obok Gboard, SwiftKey, Klawiatury Samsung i każdej innej, więc autokorekta, języki i pisanie gestami zostają takie, jakie są.\n\nDO WSZYSTKIEGO, CO PISZESZ DWA RAZY\nTwój adres. Dane do płatności. Link do rezerwacji. Odpowiedź, którą wysyłasz dziesięć razy dziennie. Zakończenie w trzech wierszach. Zapisujesz raz, a każdy wiersz zostaje na swoim miejscu.\n\nNIE PAMIĘTASZ SKRÓTU? WPISZ /\nPasujące szablony pojawią się na małym pasku nad klawiaturą. Dotknij jednego i gotowe.\n\nWIĘCEJ NIŻ ZWYKŁY TEKST\n{date} i {time} zamieniają się w dzisiejszą datę i godzinę. {cursor} to miejsce, w którym piszesz dalej. {clipboard} wstawia skopiowany tekst.\n\nJAK TO DZIAŁA: UPRAWNIENIE DO UŁATWIEŃ DOSTĘPU\nAndroid pozwala aplikacji zmieniać tekst w innej aplikacji tylko przez interfejs AccessibilityService API. Slashtype pyta Cię o zgodę, zanim go użyje. Odczytuje na Twoim telefonie tekst pola, w którym piszesz, tylko po to, by zobaczyć, kiedy wpiszesz jeden ze swoich skrótów, i wstawia w jego miejsce Twój tekst. To, co piszesz, nigdy nie jest zapisywane, wysyłane ani udostępniane, a pola haseł nigdy nie są odczytywane.\n\nZe Slashtype można korzystać także bez tego uprawnienia: zaznacz słowo w aplikacji i wybierz Slashtype z menu albo dodaj kafelek do Szybkich ustawień.\n\nZA DARMO ALBO BEZ LIMITU ZA JEDNĄ OPŁATĄ\n10 szablonów jest za darmo, tak długo, jak chcesz. Jedna opłata znosi limit. To nie jest subskrypcja. Nie ma reklam i nie potrzebujesz konta.\n\nUŻYWASZ SLASHTYPE NA MACU LUB KOMPUTERZE Z WINDOWS?\nPołącz swoją bibliotekę w ustawieniach, a te same szablony będą działać na telefonie. To nieobowiązkowe.\n\nPytania? hello@slashtype.co",
+ "releaseNotes": "Pierwsza wersja Slashtype na Androida.",
+ "product": {
+  "title": "Szablony bez limitu",
+  "description": "Bez limitu szablonów, płacisz raz"
+ },
+ "pictures": {
+  "captions": [
+   "Wpisz /addr i masz cały adres",
+   "Nie pamiętasz skrótu? Wpisz /",
+   "Każdy tekst, który piszesz dwa razy",
+   "Data, godzina i kursor na miejscu",
+   "To, co piszesz, zostaje w telefonie",
+   "Albo dotknij szablonu, by go skopiować"
+  ],
+  "samples": [
+   "Adres domowy",
+   "ul. Portowa 12/3\n80-205 Gdańsk",
+   "Spóźnię się",
+   "Spóźnię się jakieś 10 minut, przepraszam! Do zobaczenia.",
+   "Zamówienie gotowe",
+   "Dzień dobry, {cursor}!\nZamówienie z dnia {date} jest gotowe do odbioru.",
+   "Umów rozmowę",
+   "Proszę wybrać dogodny termin: calendar.example.com/anna",
+   "Zakończenie",
+   "Pozdrawiam serdecznie\nAnna Malinowska\nPortowe Rowery",
+   "Dane do płatności",
+   "Można zapłacić przelewem na konto Portowe Rowery. W tytule prosimy podać numer zamówienia."
+  ]
+ }
+}

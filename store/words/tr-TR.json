@@ -1,0 +1,34 @@
+{
+ "title": "Metin Genişletici: Slashtype",
+ "shortDescription": "/addr yazın, tüm adresiniz gelsin: her uygulamada, kendi klavyenizle.",
+ "fullDescription": "Aynı şeyleri tekrar tekrar yazmayın. Bir metni bir kez kaydedin, ona /addr gibi bir kısaltma verin ve bu kısaltmayı herhangi bir uygulamada yazın: anında metnin tamamına dönüşür.\n\nZATEN KULLANDIĞINIZ KLAVYEYLE\nSlashtype bir klavye değildir. Gboard, SwiftKey, Samsung Klavye veya başka herhangi bir klavyeyle birlikte çalışır; otomatik düzeltme, diller ve kaydırarak yazma olduğu gibi kalır.\n\nİKİ KEZ YAZDIĞINIZ HER ŞEY İÇİN\nAdresiniz. Ödeme bilgileri. Bir randevu bağlantısı. Günde on kez gönderdiğiniz yanıt. Üç satırlık bir kapanış. Bir kez kaydedin, her satır yerli yerinde kalsın.\n\nKISALTMAYI MI UNUTTUNUZ? / YAZIN\nEşleşen hazır metinler klavyenizin üstündeki küçük bir çubukta belirir. Birine dokunun, metin yerine gelsin.\n\nDÜZ METİNDEN FAZLASI\n{date} ve {time} bugünün tarihine ve saate dönüşür. {cursor}, yazmaya devam edeceğiniz yerdir. {clipboard} kopyaladığınız şeyi yerleştirir.\n\nNASIL YAZAR: ERİŞİLEBİLİRLİK İZNİ\nAndroid, bir uygulamanın başka bir uygulamadaki metni değiştirmesine yalnızca AccessibilityService API (Erişilebilirlik) aracılığıyla izin verir. Slashtype bunu kullanmadan önce size sorar. Telefonunuzda, yazmakta olduğunuz alandaki metni yalnızca kısaltmalarınızdan birini yazdığınızı görmek için okur ve onun yerine sizin metninizi koyar. Yazdıklarınız hiçbir zaman kaydedilmez, gönderilmez veya paylaşılmaz ve şifre alanları hiçbir zaman okunmaz.\n\nSlashtype’ı bu izin olmadan da kullanabilirsiniz: bir uygulamada bir kelime seçip menüden Slashtype’a dokunun ya da kutusunu Hızlı Ayarlar’a ekleyin.\n\nÜCRETSİZ YA DA TEK ÖDEMEYLE SINIRSIZ\n10 hazır metin, istediğiniz sürece ücretsizdir. Tek bir ödeme sınırı kaldırır. Abonelik değildir. Reklam yoktur, hesap gerekmez.\n\nSLASHTYPE’I MAC’TE VEYA WINDOWS BİLGİSAYARDA KULLANIYOR MUSUNUZ?\nAyarlardan kitaplığınızı bağlayın, aynı hazır metinler telefonunuzda da çalışsın. Bu isteğe bağlıdır.\n\nSorularınız mı var? hello@slashtype.co",
+ "releaseNotes": "Android için Slashtype’ın ilk sürümü.",
+ "product": {
+  "title": "Sınırsız hazır metin",
+  "description": "Hazır metin sınırı yok, tek ödeme"
+ },
+ "pictures": {
+  "captions": [
+   "/addr yazın, tüm adresiniz gelsin",
+   "Kısaltmayı mı unuttunuz? / yazın",
+   "İki kez yazdığınız her metin",
+   "Tarih, saat ve imleç yerli yerinde",
+   "Yazdıklarınız telefonunuzda kalır",
+   "Ya da hazır metne dokunup kopyalayın"
+  ],
+  "samples": [
+   "Ev adresi",
+   "Çınar Mahallesi, Portakal Sokak\nNo: 12 Daire: 3\n35340 Balçova / İzmir",
+   "Gecikiyorum",
+   "Yaklaşık 10 dakika gecikeceğim, kusura bakma! Birazdan görüşürüz.",
+   "Sipariş hazır",
+   "Merhaba {cursor},\n{date} tarihli siparişiniz hazır, teslim alabilirsiniz.",
+   "Görüşme ayarla",
+   "Size uyan bir saat seçin: calendar.example.com/deniz",
+   "İmza",
+   "Saygılarımla,\nDeniz Aydın\nMavi Çıpa Bisiklet",
+   "Ödeme bilgileri",
+   "Ödemeyi Mavi Çıpa Bisiklet hesabına havale ile yapabilirsiniz. Lütfen sipariş numaranızı ekleyin."
+  ]
+ }
+}

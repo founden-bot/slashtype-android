@@ -1,0 +1,34 @@
+{
+ "title": "Pintasan Teks: Slashtype",
+ "shortDescription": "Ketik /addr dan alamat lengkap muncul, di aplikasi apa pun, di keyboard Anda.",
+ "fullDescription": "Berhenti mengetik hal yang sama berulang kali. Simpan teks sekali, beri pintasan seperti /addr, lalu ketik pintasan itu di aplikasi mana pun: seluruh teksnya langsung muncul.\n\nDENGAN KEYBOARD YANG SUDAH ANDA PAKAI\nSlashtype bukan keyboard. Slashtype bekerja berdampingan dengan Gboard, SwiftKey, Keyboard Samsung, atau keyboard lain, jadi koreksi otomatis, bahasa, dan ketik geser tetap seperti biasa.\n\nUNTUK SEMUA YANG ANDA KETIK DUA KALI\nAlamat Anda. Info pembayaran. Tautan booking. Jawaban yang Anda kirim sepuluh kali sehari. Penutup tiga baris. Simpan sekali saja, setiap baris tetap di tempatnya.\n\nLUPA PINTASANNYA? KETIK /\nTemplate yang cocok muncul di bilah kecil di atas keyboard. Ketuk salah satu, dan teksnya langsung masuk.\n\nLEBIH DARI SEKADAR TEKS\n{date} dan {time} menjadi tanggal hari ini dan jam. {cursor} adalah tempat Anda lanjut mengetik. {clipboard} memasukkan teks yang Anda salin.\n\nCARA MENGETIKNYA: IZIN AKSESIBILITAS\nAndroid hanya mengizinkan aplikasi mengubah teks di aplikasi lain melalui AccessibilityService API. Slashtype meminta persetujuan Anda sebelum menggunakannya. Slashtype membaca teks di kolom tempat Anda mengetik, di ponsel Anda, hanya untuk mengetahui kapan Anda mengetik salah satu pintasan Anda, lalu menempatkan teks Anda sebagai gantinya. Apa yang Anda ketik tidak pernah disimpan, dikirim, atau dibagikan, dan kolom sandi tidak pernah dibaca.\n\nAnda juga bisa memakai Slashtype tanpa izin itu: pilih sebuah kata di aplikasi lalu pilih Slashtype di menu, atau tambahkan kartunya ke Setelan Cepat.\n\nGRATIS, ATAU TANPA BATAS DENGAN SEKALI BAYAR\n10 template gratis selama yang Anda mau. Sekali bayar, batasnya hilang. Ini bukan langganan. Tidak ada iklan dan Anda tidak perlu akun.\n\nANDA MEMAKAI SLASHTYPE DI MAC ATAU PC WINDOWS?\nHubungkan pustaka Anda di setelan, dan template yang sama berfungsi di ponsel Anda. Ini opsional.\n\nAda pertanyaan? hello@slashtype.co",
+ "releaseNotes": "Versi pertama Slashtype untuk Android.",
+ "product": {
+  "title": "Template tanpa batas",
+  "description": "Tanpa batas jumlah template, cukup sekali bayar"
+ },
+ "pictures": {
+  "captions": [
+   "Ketik /addr, muncul alamat lengkap",
+   "Lupa pintasannya? Cukup ketik /",
+   "Semua yang Anda ketik dua kali",
+   "Tanggal, jam, dan kursor terisi",
+   "Yang Anda ketik tetap di ponsel",
+   "Atau ketuk template untuk menyalin"
+  ],
+  "samples": [
+   "Alamat rumah",
+   "Jl. Dermaga No. 12\nRT 03/RW 05\nSemarang 50174",
+   "Telat",
+   "Maaf, aku telat sekitar 10 menit ya! Sampai ketemu sebentar lagi.",
+   "Pesanan siap",
+   "Halo {cursor},\npesanan Anda tanggal {date} sudah siap diambil.",
+   "Jadwalkan telepon",
+   "Pilih waktu yang cocok untuk Anda: kalender.example.com/anna",
+   "Penutup",
+   "Salam hormat,\nAnna Wijaya\nSepeda Dermaga",
+   "Info pembayaran",
+   "Pembayaran bisa lewat transfer ke Sepeda Dermaga. Mohon cantumkan nomor pesanan Anda."
+  ]
+ }
+}

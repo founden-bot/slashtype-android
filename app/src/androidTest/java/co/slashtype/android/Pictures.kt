@@ -48,7 +48,8 @@ class Pictures {
 
     @Test fun take() {
         shell("cmd locale set-app-locales ${app.packageName} --user 0 --locales $lang")
-        val w = words.getValue(lang)
+        // The other languages' samples: app/src/androidTest/assets/samples.json, written by store/listing.py.
+        val w = words[lang] ?: org.json.JSONObject(tests.context.assets.open("samples.json").use { it.readBytes().decodeToString() }).getJSONArray(lang).let { a -> List(a.length()) { a.getString(it) } }
         library.change { Library.Shelf(listOf("/addr", "/late", "/ready", "/meet", "/sig", "/pay").mapIndexed { i, k -> Snippet(k, w[2 * i + 1], w[2 * i]) }) }
         home(); Thread.sleep(1500)
         find(By.res("turn_on")).click(); find(By.res("agree")); shot("ask"); phone.pressBack()

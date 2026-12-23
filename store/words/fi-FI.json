@@ -1,0 +1,34 @@
+{
+ "title": "Tekstin korvaus: Slashtype",
+ "shortDescription": "Kirjoita /addr, saat koko osoitteen: joka sovelluksessa, omalla näppäimistöllä.",
+ "fullDescription": "Älä kirjoita samoja asioita yhä uudelleen. Tallenna teksti kerran, anna sille lyhenne, kuten /addr, ja kirjoita lyhenne missä tahansa sovelluksessa: koko teksti on siinä saman tien.\n\nNÄPPÄIMISTÖLLÄ, JOTA JO KÄYTÄT\nSlashtype ei ole näppäimistö. Se toimii Gboardin, SwiftKeyn, Samsungin näppäimistön tai minkä tahansa muun rinnalla, joten automaattinen korjaus, kielet ja liukukirjoitus pysyvät ennallaan.\n\nKAIKKEEN, MINKÄ KIRJOITAT KAHDESTI\nOsoitteesi. Maksutiedot. Varauslinkki. Vastaus, jonka lähetät kymmenen kertaa päivässä. Kolmen rivin lopputervehdys. Tallenna se kerran, jokainen rivi paikallaan.\n\nUNOHTUIKO LYHENNE? KIRJOITA /\nSopivat tekstipohjat ilmestyvät pieneen palkkiin näppäimistön yläpuolelle. Napauta yhtä, ja se on paikallaan.\n\nENEMMÄN KUIN PELKKÄÄ TEKSTIÄ\n{date} ja {time} muuttuvat päivämääräksi ja kellonajaksi. Kohdasta {cursor} jatkat kirjoittamista. {clipboard} lisää sen, minkä olet kopioinut.\n\nNÄIN SE KIRJOITTAA: SAAVUTETTAVUUSLUPA\nAndroid antaa sovelluksen muuttaa tekstiä toisessa sovelluksessa vain AccessibilityService API:n kautta. Slashtype kysyy sinulta ennen kuin se käyttää sitä. Se lukee puhelimessasi sen kentän tekstin, johon kirjoitat, vain nähdäkseen, milloin olet kirjoittanut jonkin lyhenteistäsi, ja laittaa tekstisi sen tilalle. Kirjoittamaasi ei koskaan tallenneta, lähetetä tai jaeta, eikä salasanakenttiä koskaan lueta.\n\nVoit käyttää Slashtypea myös ilman tätä lupaa: valitse sana sovelluksessa ja valitse valikosta Slashtype, tai lisää sen ruutu pika-asetuksiin.\n\nILMAINEN, TAI RAJATON YHDELLÄ MAKSULLA\n10 tekstipohjaa on ilmaisia niin pitkään kuin haluat. Yksi maksu poistaa rajan. Se ei ole tilaus. Mainoksia ei ole, etkä tarvitse tiliä.\n\nKÄYTÄTKÖ SLASHTYPEA MACILLA TAI WINDOWS-TIETOKONEELLA?\nYhdistä kirjastosi asetuksissa, niin samat tekstipohjat toimivat puhelimessasi. Tämä on vapaaehtoista.\n\nKysyttävää? hello@slashtype.co",
+ "releaseNotes": "Slashtypen ensimmäinen versio Androidille.",
+ "product": {
+  "title": "Rajattomasti tekstipohjia",
+  "description": "Ei rajaa tekstipohjien määrälle, maksat kerran"
+ },
+ "pictures": {
+  "captions": [
+   "Kirjoita /addr, saat koko osoitteen",
+   "Lyhenne unohtui? Kirjoita vain /",
+   "Kaikki, minkä kirjoitat kahdesti",
+   "Päivä, aika ja kohdistin paikallaan",
+   "Kirjoittamasi pysyy puhelimessasi",
+   "Tai kopioi teksti napauttamalla"
+  ],
+  "samples": [
+   "Kotiosoite",
+   "Satamakatu 12 A 3\n33200 Tampere",
+   "Myöhässä",
+   "Olen noin 10 minuuttia myöhässä, anteeksi! Nähdään pian.",
+   "Tilaus valmis",
+   "Hei {cursor},\n{date} tekemäsi tilaus on noudettavissa.",
+   "Varaa puhelu",
+   "Valitse sinulle sopiva aika: kalenteri.example.com/anna",
+   "Lopputervehdys",
+   "Ystävällisin terveisin\nAnna Laine\nLaiturin Pyörä",
+   "Maksutiedot",
+   "Voit maksaa tilisiirrolla. Saaja on Laiturin Pyörä. Lisää viestiin tilausnumerosi."
+  ]
+ }
+}

@@ -5,11 +5,13 @@ on:
       build: { description: 'Number of the build to try', type: string, required: true }
       phones: { description: 'Android versions, as JSON', type: string, default: '["36","33","30"]' }
       only: { description: 'Test class or class#test, empty for all', type: string, default: '' }
+      langs: { description: 'Languages for the Pictures run, as JSON', type: string, default: '["en","de","fr","es","pt-BR","it","nl"]' }
   workflow_call:
     inputs:
       build: { description: 'Number of the build to try', type: string, required: true }
       phones: { description: 'Android versions, as JSON', type: string, default: '["36","33","30"]' }
       only: { description: 'Test class or class#test, empty for all', type: string, default: '' }
+      langs: { description: 'Languages for the Pictures run, as JSON', type: string, default: '["en","de","fr","es","pt-BR","it","nl"]' }
 permissions: { contents: write }
 jobs:
   phone:
@@ -60,7 +62,7 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
-      matrix: { lang: [en, de, fr, es, pt-BR, it, nl] }
+      matrix: { lang: '${{ fromJSON(inputs.langs) }}' }
     steps:
       - uses: actions/checkout@v7
       - run: gh release download "build-${{ inputs.build }}" --dir out --pattern '*.apk'
