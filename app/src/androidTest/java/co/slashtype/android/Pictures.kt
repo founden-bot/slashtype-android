@@ -56,7 +56,7 @@ class Pictures {
         library.change { it.copy(agreed = true) }; Thread.sleep(3000)
         home(); find(By.res("try")); shot("home")
         find(By.text(w[4])).click(); find(By.res("keyword")); shot("editor")
-        home(); app.startActivity(Intent(app, PickActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)); find(By.res("search")); shot("pick"); phone.pressBack()
+        home(); app.startActivity(Intent(app, PickActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)); find(By.clazz("android.widget.EditText")); Thread.sleep(1500); shot("pick"); phone.pressBack()
         val keyboard = GoogleKeyboard(phone, lang == "fr")
         // A slow phone can miss a touch: what was typed is read back, and typed again when it is not the address.
         for (attempt in 1..4) {
