@@ -96,7 +96,7 @@ class TypeService : AccessibilityService() {
         }
         val match = KeywordRule.typed(was, now, shelf.keywords, whole = event.packageName == packageName)
         val snippet = match?.let { m -> shelf.all.firstOrNull { it.keyword == m.keyword } }
-        if (snippet != null) { bar.hide(); insert(snippet, match.keyword, now.substring(0, match.start), node); return }
+        if (snippet != null) { bar.hide(); insert(snippet, now.substring(match.start, match.start + match.keyword.length), now.substring(0, match.start), node); return }
         offer(now, shelf)
     }
 
@@ -148,7 +148,7 @@ class TypeService : AccessibilityService() {
                 val next = (KeywordRule.behind(head, now, shelf.keywords) ?: KeywordRule.behind(head, heard, shelf.keywords)?.also { before = heard })?.takeIf { done }
                 // Or a slash typed there: the bar it asks for comes now.
                 if (next == null) return@postDelayed offer(before, shelf)
-                shelf.all.firstOrNull { it.keyword == next.keyword }?.let { insert(it, next.keyword, before.substring(0, next.start), there) }
+                shelf.all.firstOrNull { it.keyword == next.keyword }?.let { insert(it, before.substring(next.start, next.start + next.keyword.length), before.substring(0, next.start), there) }
             }, 60)
         }
     }

@@ -108,6 +108,7 @@ class TypingTest {
     /** A Chinese keyboard writes the characters chosen at once, a Japanese one puts them in the place of the kana typed. */
     @Test fun chosenCharacters() = chosen("好 /", "地址", "好 海棠路12號")
     @Test fun convertedKana() = chosen("はい /じゅうしょ", "住所", "はい 東京都港区1-2-3")
+    @Test fun wideSlash() = chosen("はい ／じゅうしょ", "住所", "はい 東京都港区1-2-3")
     private fun chosen(typed: String, choice: String, becomes: String) {
         field("plain"); send(typed, PACE); send(choice, 0, paste = true)
         var got = read()

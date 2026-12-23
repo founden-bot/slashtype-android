@@ -9,6 +9,9 @@ package co.slashtype.android
  */
 object KeywordRule {
     const val MAX = 64
+    /** The slash as a Japanese or Chinese keyboard writes it among its own characters: it counts as "/", place for place. */
+    private const val WIDE = '／'
+    private fun narrow(text: String) = text.replace(WIDE, '/')
 
     /** The keyword stands at [start] of the text before the cursor; what follows it there is kept behind the snippet. */
     data class Match(val keyword: String, val start: Int)
@@ -30,6 +33,7 @@ object KeywordRule {
      * place to practise) a keyword counts also when it came in one go: a slow phone reports what was typed in its first seconds so.
      */
     fun typed(was: String, now: String, keywords: Set<String>, whole: Boolean = false): Match? {
+        if (WIDE in now) return typed(narrow(was), narrow(now), keywords, whole)
         if (was == now) return null
         val same = was.commonPrefixWith(now).length
         // Shorter by Backspace is no typing; shorter by a choice is: Japanese kana become the characters they mean ("/じゅうしょ", "/住所").
@@ -40,6 +44,7 @@ object KeywordRule {
 
     /** A keyword typed whole behind a snippet that was still going in: [head] is the text up to that snippet's end. */
     fun behind(head: String, now: String, keywords: Set<String>): Match? {
+        if (WIDE in now) return behind(narrow(head), narrow(now), keywords)
         if (!now.startsWith(head)) return null
         for (end in head.length + 1..now.length) match(now.substring(0, end), keywords)?.let { if (it.start >= head.length) return it }
         return null
@@ -56,6 +61,7 @@ object KeywordRule {
 
     /** The snippets the word being typed could mean: its keyword, or a word of its name, starts with it. */
     fun offers(word: String, snippets: List<Snippet>): List<Snippet> {
+        if (WIDE in word) return offers(narrow(word), snippets)
         val bare = word.dropWhile { !it.isLetterOrDigit() }
         if (word.isEmpty() || word.first().isLetterOrDigit()) return emptyList()
         // Only a word that begins the way one of the keywords does ("/", ";", "."), so nothing shows over ordinary typing.
