@@ -1,6 +1,8 @@
 name: build
 on:
   workflow_dispatch:
+    inputs:
+      only: { description: 'What to try afterwards: Walk, TypingTest, or empty for all', default: '' }
 permissions: { contents: write }
 env: { BUILD_NUMBER: '${{ github.run_number }}' }
 jobs:
@@ -26,4 +28,4 @@ jobs:
   try:
     needs: app
     uses: ./.github/workflows/try.yml
-    with: { build: '${{ github.run_number }}' }
+    with: { build: '${{ github.run_number }}', only: '${{ inputs.only }}' }

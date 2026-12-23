@@ -225,7 +225,7 @@ private fun TryIt(shelf: Library.Shelf, onBack: () -> Unit) = Page(stringResourc
     LaunchedEffect(Unit) { focus.requestFocus() }
     Content(p) {
         Text(stringResource(R.string.try_message), Modifier.clip(RoundedCornerShape(20.dp, 20.dp, 20.dp, 6.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(14.dp))
-        shelf.all.firstOrNull()?.let { s -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { Soft(stringResource(R.string.try_type)); Key(s.keyword) } }
+        (shelf.all.firstOrNull { it.keyword == "/late" } ?: shelf.all.firstOrNull())?.let { s -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { Soft(stringResource(R.string.try_type)); Key(s.keyword) } }
         OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().heightIn(min = 120.dp).focusRequester(focus).testTag("field"), shape = RoundedCornerShape(20.dp), keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences))
         Soft(stringResource(R.string.try_more))
     }
@@ -292,7 +292,7 @@ private fun SettingsScreen(activity: MainActivity, library: Library, cloud: Clou
             }
             Panel {
                 if (shelf.unlimited) Line(stringResource(R.string.unlimited), stringResource(R.string.yours))
-                else { Line(stringResource(R.string.unlimited), stringResource(R.string.pay_once), onPay); TextButton({ shop.owned(ask = true) }) { Text(stringResource(R.string.restore)) } }
+                else { Line(stringResource(R.string.unlimited), stringResource(R.string.pay_once), onPay) { shop.price?.let { Text(it, fontWeight = FontWeight.SemiBold) } }; TextButton({ shop.owned(ask = true) }) { Text(stringResource(R.string.restore)) } }
             }
             Panel {
                 Head(stringResource(R.string.computer_title))
