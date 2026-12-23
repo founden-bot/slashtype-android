@@ -83,7 +83,7 @@ class Walk {
         app.startActivity(Intent(Intent.ACTION_SENDTO, android.net.Uri.parse("smsto:+441632960123")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); pause(6000); shot("m1")
         for (words in listOf("Use Messages without an account", "without an account", "Skip", "Not now", "No thanks", "Continue", "Got it")) phone.findObject(By.textContains(words))?.let { it.click(); pause(3000) }
         shot("m2")
-        val field = phone.findObject(By.clazz("android.widget.EditText")) ?: return android.util.Log.i("TYPED", "no field in Google Messages").let {}
+        val field = phone.findObject(By.clazz("android.widget.EditText")) ?: phone.findObject(By.textContains("Text message")) ?: return android.util.Log.i("TYPED", "no field in Google Messages").let {}
         field.click(); pause(2000); shot("m3")
         type("hi /late"); pause(2500); shot("m4")
         android.util.Log.i("TYPED", "Gboard, Google Messages -> " + phone.findObject(By.clazz("android.widget.EditText"))?.text)
