@@ -2,6 +2,7 @@
 # Starts a phone of the given Android version on GitHub's runner and waits until it is ready: tools/emulator.sh <api> <kind>
 set -e
 export ANDROID_AVD_HOME="$HOME/avd"; mkdir -p "$ANDROID_AVD_HOME"
+export PATH="$ANDROID_HOME/platform-tools:$PATH"; echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
 sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
 S="$ANDROID_HOME/cmdline-tools/latest/bin"

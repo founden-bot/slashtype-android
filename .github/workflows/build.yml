@@ -20,7 +20,7 @@ jobs:
           P
       - uses: actions/upload-artifact@v7
         with: { name: app, path: out }
-      - run: gh release create "build-$BUILD_NUMBER" out/* --prerelease --title "Build $BUILD_NUMBER" --notes "Unsigned build of $GITHUB_SHA, for tests." --target "$GITHUB_SHA"
+      - run: gh release create "build-$BUILD_NUMBER" out/* --prerelease --title "Build $BUILD_NUMBER" --notes "Unsigned build of $GITHUB_SHA, for tests."
         env: { GH_TOKEN: '${{ github.token }}' }
     outputs: { build: '${{ github.run_number }}' }
   try:
