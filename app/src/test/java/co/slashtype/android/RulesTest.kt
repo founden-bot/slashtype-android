@@ -14,6 +14,17 @@ class RulesTest {
     private val keys = setOf("/addr", "/mo", "/monitor", ";sig", "/late", "omw")
     private fun match(text: String) = KeywordRule.match(text, keys)?.keyword
 
+    @Test fun afterALetterWhereWordsHaveNoSpaces() {
+        val own = setOf("/addr", "/地址", "omw")
+        assertEquals(KeywordRule.Match("/addr", 3), KeywordRule.typed("请寄到/add", "请寄到/addr", own))
+        assertEquals(KeywordRule.Match("/地址", 3), KeywordRule.typed("请寄到/", "请寄到/地址", own))
+        assertEquals(KeywordRule.Match("/addr", 8), KeywordRule.typed("ส่งมาที่/add", "ส่งมาที่/addr", own))
+        assertNull(KeywordRule.typed("адрес/add", "адрес/addr", own))
+        assertNull(KeywordRule.typed("地址om", "地址omw", own))
+        assertEquals("/ad", KeywordRule.word("请寄到/ad"))
+        assertEquals("src/ad", KeywordRule.word("src/ad"))
+    }
+
     @Test fun aKeywordExpandsOnItsLastCharacter() {
         assertEquals("/addr", match("/addr")); assertEquals("/addr", match("Send it to /addr")); assertEquals("/addr", match("(/addr"))
         assertEquals("/addr", match("line one\n/addr")); assertEquals(";sig", match("Bye ;sig")); assertEquals("omw", match("omw"))

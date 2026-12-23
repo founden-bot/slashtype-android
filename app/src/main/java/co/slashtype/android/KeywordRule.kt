@@ -4,7 +4,8 @@ package co.slashtype.android
  * When a typed keyword becomes its snippet: the same rules as Slashtype on the Mac, Windows and the iPhone, stated over
  * the text before the cursor.
  *   - A keyword expands the moment its last character is typed, when it starts the text or follows a space or
- *     punctuation, never inside a word or a path ("src/fix", "http://x.com/cc").
+ *     punctuation, never inside a word or a path ("src/fix", "http://x.com/cc"). Where words have no spaces between them
+ *     (Chinese, Japanese, Thai) it may follow a letter.
  *   - A keyword that starts a longer one ("/mo" and "/monitor") waits for a space, Return or punctuation.
  */
 object KeywordRule {
@@ -53,11 +54,18 @@ object KeywordRule {
     private fun startsLonger(keyword: String, all: Set<String>) = all.any { it.length > keyword.length && it.startsWith(keyword) }
 
     private fun longest(text: String, keywords: Set<String>) = keywords.filter { k ->
-        k.isNotEmpty() && text.endsWith(k) && (text.length == k.length || startsAfter(text[text.length - k.length - 1]))
+        k.isNotEmpty() && text.endsWith(k) && (text.length == k.length || text[text.length - k.length - 1].let { startsAfter(it) || spaceless(it) && !k.first().isLetterOrDigit() })
     }.maxByOrNull { it.length }
 
     /** The word being typed at the end of [before], with the "/" it may start with: what the bar offers matches for. */
-    fun word(before: String): String = before.takeLastWhile { !it.isWhitespace() }.takeLast(MAX)
+    fun word(before: String): String {
+        val run = before.takeLastWhile { !it.isWhitespace() }.takeLast(MAX)
+        val slash = maxOf(run.lastIndexOf('/'), run.lastIndexOf(WIDE))
+        return if (slash > 0 && spaceless(run[slash - 1])) run.substring(slash) else run
+    }
+
+    /** Chinese, Japanese and Thai are written without spaces, so there a "/keyword" may follow a letter. */
+    fun spaceless(c: Char) = c in '\u0E00'..'\u0E7F' || c in '\u3040'..'\u30FF' || c in '\u3400'..'\u9FFF' || c in '\uF900'..'\uFAFF'
 
     /** The snippets the word being typed could mean: its keyword, or a word of its name, starts with it. */
     fun offers(word: String, snippets: List<Snippet>): List<Snippet> {
