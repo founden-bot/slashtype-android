@@ -1,5 +1,5 @@
 """Writes res/values*/strings.xml from one table: `python3 tools/strings.py`. A word added here is in every language."""
-import pathlib
+import pathlib, re
 from xml.sax.saxutils import escape
 LANGS = ["", "de", "fr", "es", "pt-rBR", "it", "nl"]
 T = {
@@ -123,6 +123,8 @@ for i, lang in enumerate(LANGS):
         assert len(words) == 7, (key, len(words))
         w = words[i]
         for a, b in fix.get(lang, []): w = w.replace(a, b)
+        # French keeps its question mark on the line of the word before it.
+        if lang == "fr": w = re.sub(r" ([?!:;])", "\u00a0\\1", w)
         if i and key == "app_name": continue
         rows.append(f'    <string name="{key}"' + (' translatable="false"' if key == "app_name" else '') + '>' + escape(w).replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"') + '</string>')
     d = res / ("values" + ("-" + lang if lang else "")); d.mkdir(exist_ok=True)

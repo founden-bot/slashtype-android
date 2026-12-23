@@ -2,9 +2,9 @@
 <!-- Written by tools/strings.py -->
 <resources>
     <string name="starter_late_name">En retard</string>
-    <string name="starter_late">J\'aurai environ 10 minutes de retard, désolé ! À tout de suite.</string>
+    <string name="starter_late">J\'aurai environ 10 minutes de retard, désolé ! À tout de suite.</string>
     <string name="starter_thanks_name">Merci</string>
-    <string name="starter_thanks">Merci beaucoup, ça m\'aide vraiment !</string>
+    <string name="starter_thanks">Merci beaucoup, ça m\'aide vraiment !</string>
     <string name="starter_today_name">Date du jour</string>
     <string name="back">Retour</string>
     <string name="ok">OK</string>
@@ -18,17 +18,17 @@
     <string name="copied">Copié</string>
     <string name="bar_insert">Insérer %1$s</string>
     <string name="service_summary">Change vos mots-clés en vos textes, dans toutes les apps</string>
-    <string name="service_description">Quand vous tapez un de vos mots-clés, par exemple /addr, Slashtype le remplace par le texte enregistré. Pour cela, il lit le champ où vous écrivez. La comparaison se fait sur votre téléphone : ce que vous tapez n\'est jamais enregistré, envoyé ni partagé, et les champs de mot de passe sont ignorés.</string>
+    <string name="service_description">Quand vous tapez un de vos mots-clés, par exemple /addr, Slashtype le remplace par le texte enregistré. Pour cela, il lit le champ où vous écrivez. La comparaison se fait sur votre téléphone : ce que vous tapez n\'est jamais enregistré, envoyé ni partagé, et les champs de mot de passe sont ignorés.</string>
     <string name="turn_on">Activer la saisie</string>
     <string name="turn_on_title">Tapez /late, obtenez toute la phrase</string>
     <string name="turn_on_text">Activez la saisie une fois, et vos mots-clés marchent dans toutes les apps, avec votre clavier habituel.</string>
     <string name="off_title">La saisie est désactivée</string>
-    <string name="off_text">L\'interrupteur Android de Slashtype est désactivé : les mots-clés restent tels quels. Le réactiver prend un instant.</string>
+    <string name="off_text">L\'interrupteur Android de Slashtype est désactivé : les mots-clés restent tels quels. Le réactiver prend un instant.</string>
     <string name="on_title">La saisie est activée</string>
     <string name="on_text">Vos mots-clés marchent dans toutes les apps.</string>
     <string name="try_it">Essayer</string>
-    <string name="try_message">Coucou ! On est là. Tu arrives bientôt ?</string>
-    <string name="try_address">Coucou ! On y est presque. C\'est quoi ton adresse, déjà ?</string>
+    <string name="try_message">Coucou ! On est là. Tu arrives bientôt ?</string>
+    <string name="try_address">Coucou ! On y est presque. C\'est quoi ton adresse, déjà ?</string>
     <string name="try_type">Répondez en tapant</string>
     <string name="try_more">C\'est pareil dans vos messages, e-mails, navigateur et notes. Tapez / seul pour voir vos textes au-dessus du clavier.</string>
     <string name="your_snippets">Vos textes</string>
@@ -38,7 +38,7 @@
     <string name="from_library">De votre bibliothèque Slashtype</string>
     <string name="from_library_text">Les mêmes textes que sur vos ordinateurs. Modifiez-les là ou sur slashtype.co.</string>
     <string name="save_failed">Votre dernière modification n\'a pas pu être enregistrée. Vérifiez l\'espace libre du téléphone.</string>
-    <string name="ask_title">Slashtype peut-il taper pour vous ?</string>
+    <string name="ask_title">Slashtype peut-il taper pour vous ?</string>
     <string name="ask_text">Pour changer un mot-clé en texte dans d\'autres apps, Slashtype utilise l\'API AccessibilityService d\'Android (Accessibilité). Android n\'offre pas d\'autre moyen.</string>
     <string name="ask_reads_title">Ce qu\'il lit</string>
     <string name="ask_reads">Le texte du champ où vous écrivez, pour voir quand vous avez tapé un de vos mots-clés. Jamais les mots de passe.</string>
@@ -48,7 +48,7 @@
     <string name="ask_keeps">Rien. C\'est comparé sur votre téléphone à cet instant, et jamais enregistré, envoyé ni partagé.</string>
     <string name="agree">Accepter et activer</string>
     <string name="not_now">Pas maintenant</string>
-    <string name="ask_without">Sans cela, vos textes restent utilisables : sélectionnez un mot dans une app et choisissez Slashtype, ou ajoutez la tuile Slashtype aux réglages rapides. Vous pouvez désactiver la saisie à tout moment.</string>
+    <string name="ask_without">Sans cela, vos textes restent utilisables : sélectionnez un mot dans une app et choisissez Slashtype, ou ajoutez la tuile Slashtype aux réglages rapides. Vous pouvez désactiver la saisie à tout moment.</string>
     <string name="steps_title">Dans les paramètres Android</string>
     <string name="steps">Trouvez Slashtype parmi les applications téléchargées ou installées, activez-le et revenez ici.</string>
     <string name="open_settings">Ouvrir les paramètres Android</string>
@@ -79,7 +79,7 @@
     <string name="pay_once">Un seul paiement. Pas d\'abonnement, rien ne se renouvelle</string>
     <string name="pay_3">Sur tous les appareils Android de votre compte Google</string>
     <string name="pay_4">Jamais de publicité</string>
-    <string name="yours">C\'est à vous. Merci !</string>
+    <string name="yours">C\'est à vous. Merci !</string>
     <string name="unlock_for">Débloquer pour %1$s</string>
     <string name="unlock">Débloquer</string>
     <string name="restore">Restaurer l\'achat</string>
@@ -87,7 +87,7 @@
     <string name="news_failed">Google Play n\'a pas pu terminer. Rien n\'a été débité. Veuillez réessayer.</string>
     <string name="news_nothing">Aucun achat trouvé sur ce compte Google.</string>
     <string name="computer_title">Slashtype sur votre ordinateur</string>
-    <string name="computer_text">Utilisez-vous Slashtype sur un Mac ou un PC Windows ? Connectez-le, et les mêmes textes marchent ici. Sinon, vos textes restent sur ce téléphone.</string>
+    <string name="computer_text">Utilisez-vous Slashtype sur un Mac ou un PC Windows ? Connectez-le, et les mêmes textes marchent ici. Sinon, vos textes restent sur ce téléphone.</string>
     <string name="computer_connected">Votre bibliothèque est connectée. Les nouveaux textes d\'ici vont aussi sur vos ordinateurs.</string>
     <string name="read_again">Actualiser</string>
     <string name="disconnect">Déconnecter</string>
@@ -96,11 +96,11 @@
     <string name="code_text">Connectez-vous sur slashtype.co et confirmez que vous voyez ce code. Vos textes apparaissent alors ici.</string>
     <string name="go_on">Continuer sur slashtype.co</string>
     <string name="offline">Pas de connexion. Veuillez réessayer.</string>
-    <string name="stops_title">S\'arrête-t-il tout seul ?</string>
-    <string name="stops_text">Certains téléphones ferment des apps pour économiser la batterie. Dans les paramètres Android : Applications, Slashtype, Batterie, puis Sans restriction.</string>
+    <string name="stops_title">S\'arrête-t-il tout seul ?</string>
+    <string name="stops_text">Certains téléphones ferment des apps pour économiser la batterie. Dans les paramètres Android : Applications, Slashtype, Batterie, puis Sans restriction.</string>
     <string name="privacy">Confidentialité</string>
     <string name="terms">Conditions d\'utilisation</string>
     <string name="ask_us">Nous poser une question</string>
-    <string name="pick_insert">Quel texte mettre ici ?</string>
+    <string name="pick_insert">Quel texte mettre ici ?</string>
     <string name="pick_copy">Touchez un texte pour le copier</string>
 </resources>
