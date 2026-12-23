@@ -76,20 +76,17 @@ object KeywordRule {
 
     /**
      * What a person typed from the keyword on, told from what stands there once the snippet is in: [stream] is the
-     * [keyword] and what followed it when its place was cleared, [front] what stands in front of the snippet and [late]
+     * keyword and what followed it when its place was cleared, [front] what stands in front of the snippet and [late]
      * what stands behind what followed. A letter that came between looking and clearing is gone from the field, and in
      * exchange the clearing left the start of the keyword standing: the field had reported that letter ([seen]).
      */
-    fun meant(stream: String, seen: String?, keyword: String, front: String, late: String): String {
+    fun meant(stream: String, seen: String?, front: String, late: String): String {
         val all = if (seen != null && seen.length > stream.length && seen.startsWith(stream)) seen else stream
-        val left = stream.take(all.length - stream.length)
-        val since = when {
-            stream.startsWith(front) -> ""
-            left.isNotEmpty() && front.startsWith(left) -> front.substring(left.length)
-            else -> front.removePrefix(keyword)
-        }
-        return goOn(goOn(all, since), late)
+        return goOn(goOn(all, front.substring(left(stream, front))), late)
     }
+
+    /** How many signs of the keyword the clearing left standing in [front]: as many letters typed meanwhile went instead. */
+    fun left(stream: String, front: String) = front.commonPrefixWith(stream).length
 
     private val joiners = setOf('/', '\\', '.', ':', '_', '-', '~', '@', '$', '%', '#', '&', '=', '+')
 

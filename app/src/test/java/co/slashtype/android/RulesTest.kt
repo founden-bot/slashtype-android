@@ -89,10 +89,11 @@ class RulesTest {
     }
 
     @Test fun aLetterLostWhileClearingComesBack() {
-        fun meant(stream: String, seen: String?, front: String, late: String) = KeywordRule.meant(stream, seen, "/late", front, late)
+        fun meant(stream: String, seen: String?, front: String, late: String) = KeywordRule.meant(stream, seen, front, late)
         assertEquals("/late bye /", meant("/late by", "/late bye", "/", " /"))     // "e" went, the slash stayed
         assertEquals("/late bye /", meant("/late by", "/late bye", "/ ", "/"))     // and the space came in front
         assertEquals("/late bye", meant("/late", "/late by", "/la", "e"))
+        assertEquals("/late by /", meant("/late by", null, "/ ", "/"))              // no report of it at all
         assertEquals("/late t", meant("/late", "/late t", "", ""))                  // a field given a whole new text
         assertEquals("/late by /", meant("/late by", null, "/", " /"))              // never a slash nobody typed
         assertEquals("/late by", meant("/late", null, " ", "by"))                   // typed in front of the snippet

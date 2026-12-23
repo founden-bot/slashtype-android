@@ -179,7 +179,7 @@ class TypeService : AccessibilityService() {
         // The person types on meanwhile: letters can land in front of the snippet, and the keyboard can write its last word
         // once more. So look at what stands there, and put it right; twice at most, since that takes time as well.
         var again = 0
-        if (Placeholders.CLIPBOARD !in before) for (look in 0..4) {
+        if (Placeholders.CLIPBOARD !in before) for (look in 0..8) {
             if (look > 0) Thread.sleep(40)
             val now = extra(read() ?: break, ahead) ?: break
             val at = now.indexOf(before).takeIf { it >= 0 } ?: break
@@ -188,9 +188,11 @@ class TypeService : AccessibilityService() {
             val rest = now.substring(at + before.length)
             if (!rest.startsWith(whole)) break
             val late = rest.substring(whole.length)
-            val meant = KeywordRule.meant(stream, seen(ahead, before), typed, front, late)
-            // Nothing to put right, or a letter was lost and the field's report of it is still on its way.
-            if (meant == stream + late && (front.isEmpty() || look < 2 && stream.startsWith(front))) continue
+            val seen = seen(ahead, before)
+            val meant = KeywordRule.meant(stream, seen, front, late)
+            if (front.isEmpty() && meant == stream + late) continue
+            // A letter was lost, and the field's report of it is still on its way.
+            if (look < 4 && front.isNotEmpty() && (seen?.length ?: 0) < stream.length + KeywordRule.left(stream, front)) continue
             if (++again > 2 || !meant.startsWith(typed)) break
             stream = meant
             write(clear(now) ?: break)
@@ -242,13 +244,13 @@ class TypeService : AccessibilityService() {
             val head = text.substring(0, at) + plain
             val rest = text.substring(cursor)
             var stream = typed + text.substring(end, cursor)
-            for (look in 0..2) {
+            for (look in 0..4) {
                 Thread.sleep(80); node.refresh()
                 val now = node.text?.toString() ?: break
                 val behind = stream.substring(typed.length)
                 if (!now.startsWith(head + behind) || !now.endsWith(rest) || now.length < head.length + behind.length + rest.length) continue
                 val late = now.substring(head.length + behind.length, now.length - rest.length)
-                val meant = KeywordRule.meant(stream, seen(ahead, plain), typed, "", late)
+                val meant = KeywordRule.meant(stream, seen(ahead, plain), "", late)
                 if (meant == stream + late || !meant.startsWith(typed)) continue
                 stream = meant
                 val good = head + meant.substring(typed.length)
