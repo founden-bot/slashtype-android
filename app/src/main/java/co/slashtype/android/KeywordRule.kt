@@ -74,6 +74,17 @@ object KeywordRule {
         return (if (again) stream.dropLast(word.length) else stream) + more
     }
 
+    /**
+     * What a person typed from the keyword on, told from what stands there once the snippet is in: [stream] is the
+     * [keyword] and what followed it when its place was cleared, [front] what stands in front of the snippet and [late]
+     * what stands behind what followed. A letter that came between looking and clearing is gone from the field, and in
+     * exchange the clearing left the start of the keyword standing: the field had reported that letter ([seen]).
+     */
+    fun meant(stream: String, seen: String?, keyword: String, front: String, late: String): String {
+        val all = if (seen != null && seen.length > stream.length && seen.startsWith(stream)) seen else stream
+        return goOn(goOn(all, if (stream.startsWith(front)) "" else front.removePrefix(keyword)), late)
+    }
+
     private val joiners = setOf('/', '\\', '.', ':', '_', '-', '~', '@', '$', '%', '#', '&', '=', '+')
 
     fun startsAfter(previous: Char) = previous.isWhitespace() || !previous.isLetterOrDigit() && previous !in joiners

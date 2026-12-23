@@ -87,4 +87,15 @@ class RulesTest {
     @Test fun anotherAppsPlaceholderIsTypedAsWritten() {
         for (t in listOf("{name}", "{{date}}", "{clipboard offset=1}", "{date x=1}", "{ }", "a { b", "{argument name=\"x\"}")) assertEquals(t, fill(t).text)
     }
+
+    @Test fun aLetterLostWhileClearingComesBack() {
+        fun meant(stream: String, seen: String?, front: String, late: String) = KeywordRule.meant(stream, seen, "/late", front, late)
+        assertEquals("/late bye /", meant("/late by", "/late bye", "/", " /"))     // "e" went, the slash stayed
+        assertEquals("/late bye", meant("/late", "/late b", "/l", "ye"))
+        assertEquals("/late t", meant("/late", "/late t", "", ""))                  // a field given a whole new text
+        assertEquals("/late by /", meant("/late by", null, "/", " /"))              // never a slash nobody typed
+        assertEquals("/late by", meant("/late", null, " ", "by"))                   // typed in front of the snippet
+        assertEquals("/late bye", meant("/late by", "/late by", "", "bye"))         // the keyboard's word once more
+        assertEquals("/late bye", meant("/late bye", "/late b", "", ""))
+    }
 }

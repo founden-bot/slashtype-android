@@ -42,6 +42,9 @@ class TypeService : AccessibilityService() {
     @Volatile private var busy = false
     /** The text before the cursor as last seen while a snippet was going in. */
     private var meanwhile: Pair<String, AccessibilityNodeInfo>? = null
+    /** The text up to the keyword's end, and the most typed behind it that the field reported before the snippet took its place. */
+    @Volatile private var ready = ""
+    @Volatile private var reported: String? = null
 
     override fun onServiceConnected() {
         running = this
@@ -78,7 +81,11 @@ class TypeService : AccessibilityService() {
         if (node == null) return bar.hide()
         if (node.isPassword || !node.isEditable) return bar.hide()
         field = node
-        if (busy) { meanwhile = now to node; return bar.hide() }
+        if (busy) {
+            if (now.startsWith(ready) && now.length > (reported?.length ?: 0)) reported = now
+            meanwhile = now to node
+            return bar.hide()
+        }
         val match = KeywordRule.typed(was, now, shelf.keywords)
         val snippet = match?.let { m -> shelf.all.firstOrNull { it.keyword == m.keyword } }
         if (snippet != null) { bar.hide(); insert(snippet, match.keyword, now.substring(0, match.start), node); return }
@@ -107,6 +114,7 @@ class TypeService : AccessibilityService() {
     }
 
     private fun insert(snippet: Snippet, typed: String, ahead: String, node: AccessibilityNodeInfo) {
+        ready = ahead + typed; reported = null
         busy = true; meanwhile = null
         typing.post {
             val filled = Placeholders.fill(snippet.text, PhoneClock)
@@ -131,6 +139,9 @@ class TypeService : AccessibilityService() {
             }, 60)
         }
     }
+
+    /** The keyword and what was typed behind it, as the field last reported them before [snippet] took their place. */
+    private fun seen(ahead: String, snippet: String) = reported?.substring(ahead.length)?.takeIf { !it.startsWith(snippet) }
 
     /** Android 13 and later: erase and write like a keyboard, through the connection the field gives input methods. */
     @RequiresApi(33)
@@ -172,13 +183,14 @@ class TypeService : AccessibilityService() {
             if (look > 0) Thread.sleep(40)
             val now = extra(read() ?: break, ahead) ?: break
             val at = now.indexOf(before).takeIf { it >= 0 } ?: break
-            val early = now.substring(0, at)
+            val front = now.substring(0, at)
             val whole = stream.substring(typed.length)
             val rest = now.substring(at + before.length)
             if (!rest.startsWith(whole)) break
             val late = rest.substring(whole.length)
-            val meant = KeywordRule.goOn(KeywordRule.goOn(stream, early.removePrefix(typed)), late)
-            if (early.isEmpty() && meant == stream + late) continue
+            val meant = KeywordRule.meant(stream, seen(ahead, before), typed, front, late)
+            // Nothing to put right, or a letter was lost and the field's report of it is still on its way.
+            if (meant == stream + late && (front.isEmpty() || look < 2 && stream.startsWith(front))) continue
             if (++again > 2 || !meant.startsWith(typed)) break
             stream = meant
             write(clear(now) ?: break)
@@ -225,7 +237,7 @@ class TypeService : AccessibilityService() {
         val set = Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text.replaceRange(at, end, plain)) }
         if (!node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, set)) return false
         select(at + plain.length - (if (cursor == end) filled.cursorBack else 0) + (cursor - end))
-        // As above: the keyboard can write its last word once more, behind the snippet.
+        // As above: a letter typed a moment before is lost, or the keyboard writes its last word once more behind the snippet.
         if (plain == filled.text && filled.cursorBack == 0) {
             val head = text.substring(0, at) + plain
             val rest = text.substring(cursor)
@@ -236,7 +248,7 @@ class TypeService : AccessibilityService() {
                 val behind = stream.substring(typed.length)
                 if (!now.startsWith(head + behind) || !now.endsWith(rest) || now.length < head.length + behind.length + rest.length) continue
                 val late = now.substring(head.length + behind.length, now.length - rest.length)
-                val meant = KeywordRule.goOn(stream, late)
+                val meant = KeywordRule.meant(stream, seen(ahead, plain), typed, "", late)
                 if (meant == stream + late || !meant.startsWith(typed)) continue
                 stream = meant
                 val good = head + meant.substring(typed.length)
