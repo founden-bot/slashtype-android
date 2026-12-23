@@ -6,6 +6,7 @@ import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Context
 import android.graphics.Rect
+import android.graphics.RectF
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -95,7 +96,7 @@ class TypeService : AccessibilityService() {
 
     private fun offer(now: String, shelf: Library.Shelf) {
         val offers = if (shelf.bar) KeywordRule.offers(KeywordRule.word(now), shelf.all) else emptyList()
-        if (offers.isEmpty()) bar.hide() else bar.show(offers.take(12), keyboardTop())
+        if (offers.isEmpty()) bar.hide() else bar.show(offers.take(12), barFloor())
     }
 
     /** A snippet tapped in the bar takes the place of the word typed so far. */
@@ -266,6 +267,33 @@ class TypeService : AccessibilityService() {
 
     /** How far from the top of the screen the keyboard starts; null when no keyboard is on the screen. */
     private fun keyboardTop(): Int? = keyboard()?.top?.takeIf { it > 0 }
+
+    /**
+     * What the bar stands on: the keyboard, or, where the text being typed would be under it, that text. A message field
+     * right above the keyboard is stepped over whole, a long page only from the line with the cursor up.
+     */
+    private fun barFloor(): Int? {
+        val top = keyboardTop() ?: return null
+        val node = field ?: return top
+        val density = resources.displayMetrics.density
+        val bar = (68 * density).toInt()
+        fun covered(box: Rect) = !box.isEmpty && box.bottom > top - bar && box.top < top
+        val box = Rect().also { node.getBoundsInScreen(it) }
+        if (!covered(box)) return top
+        val floor = if (box.height() < top / 3) box.top else line(node)?.takeIf { covered(it) }?.top ?: return top
+        return floor.takeIf { it > bar + 32 * density } ?: top
+    }
+
+    /** Where on the screen the character before the cursor stands, when the app can say. */
+    @Suppress("DEPRECATION")
+    private fun line(node: AccessibilityNodeInfo): Rect? = runCatching {
+        val key = AccessibilityNodeInfo.EXTRA_DATA_TEXT_CHARACTER_LOCATION_KEY
+        node.refreshWithExtraData(key, Bundle().apply {
+            putInt(AccessibilityNodeInfo.EXTRA_DATA_TEXT_CHARACTER_LOCATION_ARG_START_INDEX, before.length - 1)
+            putInt(AccessibilityNodeInfo.EXTRA_DATA_TEXT_CHARACTER_LOCATION_ARG_LENGTH, 1)
+        })
+        (node.extras.getParcelableArray(key)?.firstOrNull() as? RectF)?.let { r -> Rect().also { r.round(it) } }
+    }.getOrNull()
 
     companion object {
         /** How much text before the cursor is looked at when a snippet goes in. */

@@ -18,7 +18,7 @@ import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
 
-/** The row of fitting snippets that stands on top of the keyboard while a keyword is being typed. */
+/** The row of fitting snippets above the keyboard (or above the text being typed there) while a keyword is being typed. */
 @SuppressLint("ViewConstructor")
 class SnippetBar(private val service: TypeService, private val onChoose: (Snippet) -> Unit) {
     private val manager = service.getSystemService(WindowManager::class.java)
@@ -31,7 +31,7 @@ class SnippetBar(private val service: TypeService, private val onChoose: (Snippe
 
     private fun dp(v: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, service.resources.displayMetrics).toInt()
 
-    /** [top]: where the keyboard starts, in pixels from the top of the screen; null puts the bar at the bottom. */
+    /** [top]: what the bar stands on, in pixels from the top of the screen; null puts it at the bottom. */
     fun show(snippets: List<Snippet>, top: Int?) {
         val height = manager.maximumWindowMetricsHeight()
         val y = if (top == null) dp(12f) else (height - top + dp(6f)).coerceAtLeast(0)
