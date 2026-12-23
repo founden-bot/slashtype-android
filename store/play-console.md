@@ -34,7 +34,7 @@ description per language: `product` in `listing.json`. The app reads this id; it
 - Disclosure: a screen of its own inside the app, before Android's settings are opened, says what is read, what it does and
   what happens to it, with "Agree and turn on" and "Not now". Until the person agrees the service does nothing, and
   "Typing in every app" in Settings takes the agreement back.
-- **Video** https://slashtype.co/download/android/accessibility.mp4 (the app opens, the disclosure, Not now and what
+- **Video** https://founden-bot.github.io/slashtype-android/store/accessibility.mp4 (the app opens, the disclosure, Not now and what
   happens then, asked again, Agree, Android's own switch, a keyword becoming its text, the bar).
 
 ## Note for the reviewer
