@@ -157,23 +157,28 @@ class TypeService : AccessibilityService() {
             if (part.isNotEmpty()) line.commitText(part, 1, null)
         }
         write(clear() ?: return false)
+        if (filled.cursorBack > 0) {
+            line.getSurroundingText(NEAR, 0, 0)?.let { val end = it.offset + it.selectionEnd; if (it.offset >= 0) line.setSelection(end - filled.cursorBack, end - filled.cursorBack) }
+            return true
+        }
         // The person types on meanwhile: letters can land in front of the snippet, and the keyboard can write its last word
-        // once more. So look at what stands there, and put it right.
-        if (Placeholders.CLIPBOARD !in filled.text) for (look in 0..5) {
+        // once more. So look at what stands there, and put it right; twice at most, since that takes time as well.
+        var again = 0
+        if (Placeholders.CLIPBOARD !in before) for (look in 0..4) {
             if (look > 0) Thread.sleep(40)
             val now = extra(read() ?: break, ahead) ?: break
             val at = now.indexOf(before).takeIf { it >= 0 } ?: break
             val early = now.substring(0, at)
-            val whole = stream.substring(typed.length) + after
+            val whole = stream.substring(typed.length)
             val rest = now.substring(at + before.length)
             if (!rest.startsWith(whole)) break
             val late = rest.substring(whole.length)
             val meant = KeywordRule.goOn(KeywordRule.goOn(stream, early), late)
-            if (early.isEmpty() && (late.isEmpty() || after.isEmpty() && meant == stream + late)) { if (look >= 3) break else continue }
-            stream = if (meant.startsWith(typed)) meant else typed
+            if (early.isEmpty() && meant == stream + late) continue
+            if (++again > 2 || !meant.startsWith(typed)) break
+            stream = meant
             write(clear() ?: break)
         }
-        if (filled.cursorBack > 0) line.getSurroundingText(NEAR, 0, 0)?.let { val end = it.offset + it.selectionEnd; if (it.offset >= 0) line.setSelection(end - filled.cursorBack, end - filled.cursorBack) }
         return true
     }
 
@@ -215,9 +220,7 @@ class TypeService : AccessibilityService() {
         }
         val set = Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text.replaceRange(at, end, plain)) }
         if (!node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, set)) return false
-        // A field puts its cursor behind a new text. Where that is the place, it is left alone: a letter may have come since.
-        val back = if (cursor == end) filled.cursorBack else 0
-        if (back > 0 || cursor < text.length) select(at + plain.length - back + (cursor - end))
+        select(at + plain.length - (if (cursor == end) filled.cursorBack else 0) + (cursor - end))
         // As above: the keyboard can write its last word once more, behind the snippet.
         if (plain == filled.text && filled.cursorBack == 0) {
             val head = text.substring(0, at) + plain
@@ -234,7 +237,7 @@ class TypeService : AccessibilityService() {
                 stream = meant
                 val good = head + meant.substring(typed.length)
                 set.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, good + rest)
-                node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, set); if (rest.isNotEmpty()) select(good.length)
+                node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, set); select(good.length)
             }
         }
         // The clipboard's text goes in last place first, so the places before it stay where they are.

@@ -87,7 +87,7 @@ class TypingTest {
         return out
     }
 
-    private fun types(kind: String, typed: String, becomes: String, gap: Long = 90, start: String = "") {
+    private fun types(kind: String, typed: String, becomes: String, gap: Long = PACE, start: String = "") {
         field(kind, start); send(typed, gap)
         // A slow phone can still be on its way: it gets some more time.
         var got = read()
@@ -97,7 +97,7 @@ class TypingTest {
     }
 
     @Test fun plainField() = types("plain", "Come to /addr please", "Come to $address please")
-    @Test fun plainFieldFast() = types("plain", "Come to /addr please", "Come to $address please", 60)
+    @Test fun plainFieldFast() = types("plain", "Come to /addr please", "Come to $address please", FAST)
     @Test fun plainTwice() = types("plain", "/late /late ok", "Running about 10 minutes late, sorry! Running about 10 minutes late, sorry! ok")
     @Test fun oneThatStartsALonger() = types("plain", "/mo /monitor.", "Monday to Friday The screen on the left.")
     @Test fun cursor() = types("plain", "/dearAnna", "Dear Anna,\nThank you for your order.")
@@ -106,10 +106,10 @@ class TypingTest {
     @Test fun notInAPath() = types("plain", "see src/late ok", "see src/late ok")
     @Test fun notAPassword() = types("password", "/late", "/late")
     @Test fun webTextBox() = types("web-text", "Come to /addr please", "Come to $address please")
-    @Test fun webTextBoxFast() = types("web-text", "ok /late thanks", "ok Running about 10 minutes late, sorry! thanks", 80)
+    @Test fun webTextBoxFast() = types("web-text", "ok /late thanks", "ok Running about 10 minutes late, sorry! thanks", FAST)
 
     @Test fun webFormattedTextKeepsItsFormat() {
-        field("web-rich", "<b>Hello</b> Anna,&nbsp;"); send("/late bye", 90)
+        field("web-rich", "<b>Hello</b> Anna,&nbsp;"); send("/late bye", PACE)
         val got = read().replace("&nbsp;", " ")
         Log.i("TYPED", "web-rich -> $got")
         assertEquals("<b>Hello</b> Anna, Running about 10 minutes late, sorry! bye", got)
@@ -128,12 +128,12 @@ class TypingTest {
     }
 
     @Test fun theBarAboveTheKeyboard() {
-        field("plain"); send("Hi /", 90)
+        field("plain"); send("Hi /", PACE)
         val chip = phone.wait(Until.findObject(By.descContains("Home address")), 4000)
         assertNotNull("the bar shows the snippets", chip)
         chip.click(); Thread.sleep(900)
         assertEquals("Hi $address", read())
-        send(" ok", 90)
+        send(" ok", PACE)
         assertEquals("Hi $address ok", read())
         assertTrue("the bar is gone", phone.findObject(By.descContains("Running late")) == null)
     }
@@ -142,7 +142,7 @@ class TypingTest {
         app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         phone.wait(Until.findObject(By.res("try")), 8000)!!.click()
         assertNotNull(phone.wait(Until.findObject(By.res("field")), 4000)); Thread.sleep(1200)
-        send("ok /late bye", 90)
+        send("ok /late bye", PACE)
         assertEquals("ok Running about 10 minutes late, sorry! bye", phone.findObject(By.res("field")).text)
     }
 
@@ -155,3 +155,10 @@ class TypingTest {
         types("plain", "/wifi!", "Network: Harbour, password on the fridge!")
     }
 }
+
+/**
+ * Milliseconds a key. On a phone people type about 36 words a minute on average (330 ms a key), fast ones 80 (150 ms). A
+ * runner's Android is several times slower than a phone, so what comes out right here has room to spare there.
+ */
+private const val PACE = 150L
+private const val FAST = 100L
