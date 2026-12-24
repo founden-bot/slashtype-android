@@ -97,7 +97,7 @@
     <string name="disconnect">Leválasztás</string>
     <string name="account">A fiókja, és hogyan törölheti</string>
     <string name="connect">Csatlakoztatás</string>
-    <string name="code_text">Jelentkezzen be a slashtype.co oldalon, és erősítse meg, hogy ezt a kódot látja. Ezután a sablonjai megjelennek itt.</string>
+    <string name="code_text">Jelentkezzen be a slashtype.co oldalon, és írja be ott ezt a kódot. Ezután a sablonjai megjelennek itt.</string>
     <string name="go_on">Folytatás a slashtype.co oldalon</string>
     <string name="offline">Nincs kapcsolat. Próbálja újra.</string>
     <string name="stops_title">Magától leáll?</string>

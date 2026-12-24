@@ -97,7 +97,7 @@
     <string name="disconnect">Trennen</string>
     <string name="account">Dein Konto, und wie du es löschst</string>
     <string name="connect">Verbinden</string>
-    <string name="code_text">Melde dich auf slashtype.co an und bestätige, dass du diesen Code siehst. Dann erscheinen deine Texte hier.</string>
+    <string name="code_text">Melde dich auf slashtype.co an und gib dort diesen Code ein. Dann erscheinen deine Texte hier.</string>
     <string name="go_on">Weiter auf slashtype.co</string>
     <string name="offline">Keine Verbindung. Bitte versuche es noch einmal.</string>
     <string name="stops_title">Hört es von selbst auf?</string>

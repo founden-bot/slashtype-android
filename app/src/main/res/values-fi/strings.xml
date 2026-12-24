@@ -97,7 +97,7 @@
     <string name="disconnect">Katkaise yhteys</string>
     <string name="account">Tilisi ja sen poistaminen</string>
     <string name="connect">Yhdistä</string>
-    <string name="code_text">Kirjaudu osoitteessa slashtype.co ja vahvista, että näet tämän koodin. Sitten tekstipohjasi ilmestyvät tänne.</string>
+    <string name="code_text">Kirjaudu osoitteessa slashtype.co ja kirjoita tämä koodi siellä. Sitten tekstipohjasi ilmestyvät tänne.</string>
     <string name="go_on">Jatka osoitteessa slashtype.co</string>
     <string name="offline">Ei yhteyttä. Yritä uudelleen.</string>
     <string name="stops_title">Lakkaako se toimimasta itsestään?</string>

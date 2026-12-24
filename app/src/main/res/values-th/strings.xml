@@ -97,7 +97,7 @@
     <string name="disconnect">ยกเลิกการเชื่อมต่อ</string>
     <string name="account">บัญชีของคุณและวิธีลบบัญชี</string>
     <string name="connect">เชื่อมต่อ</string>
-    <string name="code_text">เข้าสู่ระบบที่ slashtype.co แล้วยืนยันว่าคุณเห็นรหัสนี้ จากนั้นข้อความสำเร็จรูปของคุณจะปรากฏที่นี่</string>
+    <string name="code_text">เข้าสู่ระบบที่ slashtype.co แล้วพิมพ์รหัสนี้ที่นั่น จากนั้นข้อความสำเร็จรูปของคุณจะปรากฏที่นี่</string>
     <string name="go_on">ไปต่อที่ slashtype.co</string>
     <string name="offline">ไม่มีการเชื่อมต่ออินเทอร์เน็ต กรุณาลองอีกครั้ง</string>
     <string name="stops_title">แอปหยุดทำงานเองหรือเปล่า</string>

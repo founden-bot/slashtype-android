@@ -91,7 +91,7 @@
  "disconnect": "Disconnect",
  "account": "Your account, and how to delete it",
  "connect": "Connect",
- "code_text": "Sign in on slashtype.co and confirm that you see this code. Then your snippets appear here.",
+ "code_text": "Sign in on slashtype.co and type this code there. Then your snippets appear here.",
  "go_on": "Continue on slashtype.co",
  "offline": "There is no connection. Please try again.",
  "stops_title": "Does it stop by itself?",

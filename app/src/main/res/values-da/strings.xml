@@ -97,7 +97,7 @@
     <string name="disconnect">Frakobl</string>
     <string name="account">Din konto, og hvordan du sletter den</string>
     <string name="connect">Tilslut</string>
-    <string name="code_text">Log ind på slashtype.co, og bekræft, at du ser denne kode. Så dukker dine standardtekster op her.</string>
+    <string name="code_text">Log ind på slashtype.co, og skriv denne kode der. Så dukker dine standardtekster op her.</string>
     <string name="go_on">Fortsæt på slashtype.co</string>
     <string name="offline">Der er ingen forbindelse. Prøv igen.</string>
     <string name="stops_title">Stopper det af sig selv?</string>

@@ -97,7 +97,7 @@
     <string name="disconnect">断开连接</string>
     <string name="account">你的账号以及如何删除账号</string>
     <string name="connect">连接</string>
-    <string name="code_text">请登录 slashtype.co，并确认你看到的是这个代码。之后你的快捷短语就会出现在这里。</string>
+    <string name="code_text">请登录 slashtype.co，并在页面上输入这个代码。之后你的快捷短语就会出现在这里。</string>
     <string name="go_on">前往 slashtype.co 继续</string>
     <string name="offline">没有网络连接，请重试。</string>
     <string name="stops_title">它会自己停止吗？</string>

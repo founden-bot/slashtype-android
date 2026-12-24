@@ -97,7 +97,7 @@
     <string name="disconnect">Deconectează</string>
     <string name="account">Contul tău și cum îl ștergi</string>
     <string name="connect">Conectează</string>
-    <string name="code_text">Conectează-te la contul tău pe slashtype.co și confirmă că vezi acest cod. Apoi șabloanele tale apar aici.</string>
+    <string name="code_text">Conectează-te la contul tău pe slashtype.co și introdu acolo acest cod. Apoi șabloanele tale apar aici.</string>
     <string name="go_on">Continuă pe slashtype.co</string>
     <string name="offline">Nu există conexiune. Încearcă din nou.</string>
     <string name="stops_title">Se oprește singur?</string>

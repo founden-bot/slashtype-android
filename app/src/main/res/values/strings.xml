@@ -98,7 +98,7 @@
     <string name="disconnect">Disconnect</string>
     <string name="account">Your account, and how to delete it</string>
     <string name="connect">Connect</string>
-    <string name="code_text">Sign in on slashtype.co and confirm that you see this code. Then your snippets appear here.</string>
+    <string name="code_text">Sign in on slashtype.co and type this code there. Then your snippets appear here.</string>
     <string name="go_on">Continue on slashtype.co</string>
     <string name="offline">There is no connection. Please try again.</string>
     <string name="stops_title">Does it stop by itself?</string>

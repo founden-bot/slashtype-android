@@ -97,7 +97,7 @@
     <string name="disconnect">ניתוק</string>
     <string name="account">החשבון שלכם, ואיך מוחקים אותו</string>
     <string name="connect">חיבור</string>
-    <string name="code_text">היכנסו לחשבון באתר slashtype.co ואשרו שאתם רואים את הקוד הזה. אחר כך התבניות שלכם יופיעו כאן.</string>
+    <string name="code_text">היכנסו לחשבון באתר slashtype.co והקלידו שם את הקוד הזה. אחר כך התבניות שלכם יופיעו כאן.</string>
     <string name="go_on">להמשיך באתר slashtype.co</string>
     <string name="offline">אין חיבור לאינטרנט. נסו שוב.</string>
     <string name="stops_title">זה מפסיק לעבוד לבד?</string>

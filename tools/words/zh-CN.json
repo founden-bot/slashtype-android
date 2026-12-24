@@ -95,7 +95,7 @@
  "disconnect": "断开连接",
  "account": "你的账号以及如何删除账号",
  "connect": "连接",
- "code_text": "请登录 slashtype.co，并确认你看到的是这个代码。之后你的快捷短语就会出现在这里。",
+ "code_text": "请登录 slashtype.co，并在页面上输入这个代码。之后你的快捷短语就会出现在这里。",
  "go_on": "前往 slashtype.co 继续",
  "offline": "没有网络连接，请重试。",
  "stops_title": "它会自己停止吗？",

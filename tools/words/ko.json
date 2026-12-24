@@ -95,7 +95,7 @@
  "disconnect": "연결 해제",
  "account": "내 계정과 계정 삭제 방법",
  "connect": "연결",
- "code_text": "slashtype.co에 로그인하고 이 코드가 보이는지 확인해 주세요. 그러면 상용구가 여기에 나타나요.",
+ "code_text": "slashtype.co에 로그인하고 그 페이지에 이 코드를 입력해 주세요. 그러면 상용구가 여기에 나타나요.",
  "go_on": "slashtype.co에서 계속하기",
  "offline": "인터넷에 연결돼 있지 않아요. 다시 시도해 주세요.",
  "stops_title": "저절로 꺼지나요?",

@@ -97,7 +97,7 @@
     <string name="disconnect">Ngắt kết nối</string>
     <string name="account">Tài khoản của bạn và cách xóa</string>
     <string name="connect">Kết nối</string>
-    <string name="code_text">Đăng nhập trên slashtype.co và xác nhận rằng bạn thấy mã này. Sau đó văn bản mẫu của bạn sẽ hiện ở đây.</string>
+    <string name="code_text">Đăng nhập trên slashtype.co và nhập mã này vào đó. Sau đó văn bản mẫu của bạn sẽ hiện ở đây.</string>
     <string name="go_on">Tiếp tục trên slashtype.co</string>
     <string name="offline">Không có kết nối mạng. Vui lòng thử lại.</string>
     <string name="stops_title">Slashtype tự ngừng hoạt động?</string>

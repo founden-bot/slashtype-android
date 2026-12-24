@@ -97,7 +97,7 @@
     <string name="disconnect">Koble fra</string>
     <string name="account">Kontoen din, og hvordan du sletter den</string>
     <string name="connect">Koble til</string>
-    <string name="code_text">Logg på slashtype.co og bekreft at du ser denne koden. Da dukker tekstsnuttene dine opp her.</string>
+    <string name="code_text">Logg på slashtype.co og skriv inn denne koden der. Da dukker tekstsnuttene dine opp her.</string>
     <string name="go_on">Fortsett på slashtype.co</string>
     <string name="offline">Det er ingen forbindelse. Prøv igjen.</string>
     <string name="stops_title">Stopper det av seg selv?</string>

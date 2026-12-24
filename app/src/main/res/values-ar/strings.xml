@@ -97,7 +97,7 @@
     <string name="disconnect">إلغاء الربط</string>
     <string name="account">حسابك وكيفية حذفه</string>
     <string name="connect">ربط</string>
-    <string name="code_text">سجّل الدخول على slashtype.co وأكّد أنك ترى هذا الرمز. بعد ذلك تظهر نصوصك الجاهزة هنا.</string>
+    <string name="code_text">سجّل الدخول على slashtype.co واكتب هذا الرمز هناك. بعد ذلك تظهر نصوصك الجاهزة هنا.</string>
     <string name="go_on">المتابعة على slashtype.co</string>
     <string name="offline">لا يوجد اتصال بالإنترنت. حاول مرة أخرى.</string>
     <string name="stops_title">هل يتوقف من تلقاء نفسه؟</string>

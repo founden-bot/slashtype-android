@@ -97,7 +97,7 @@
     <string name="disconnect">Odpojit</string>
     <string name="account">Váš účet a jak ho smazat</string>
     <string name="connect">Připojit</string>
-    <string name="code_text">Přihlaste se na slashtype.co a potvrďte, že vidíte tento kód. Pak se vaše šablony objeví tady.</string>
+    <string name="code_text">Přihlaste se na slashtype.co a zadejte tam tento kód. Pak se vaše šablony objeví tady.</string>
     <string name="go_on">Pokračovat na slashtype.co</string>
     <string name="offline">Chybí připojení. Zkuste to prosím znovu.</string>
     <string name="stops_title">Vypíná se to samo?</string>

@@ -95,7 +95,7 @@
  "disconnect": "Koppla från",
  "account": "Ditt konto, och hur du raderar det",
  "connect": "Anslut",
- "code_text": "Logga in på slashtype.co och bekräfta att du ser den här koden. Sedan visas dina textsnuttar här.",
+ "code_text": "Logga in på slashtype.co och skriv in den här koden där. Sedan visas dina textsnuttar här.",
  "go_on": "Fortsätt på slashtype.co",
  "offline": "Det finns ingen anslutning. Försök igen.",
  "stops_title": "Slutar det av sig självt?",

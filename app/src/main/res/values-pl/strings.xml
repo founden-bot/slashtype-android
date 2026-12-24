@@ -97,7 +97,7 @@
     <string name="disconnect">Odłącz</string>
     <string name="account">Twoje konto i jak je usunąć</string>
     <string name="connect">Połącz</string>
-    <string name="code_text">Zaloguj się na slashtype.co i potwierdź, że widzisz ten kod. Potem Twoje szablony pojawią się tutaj.</string>
+    <string name="code_text">Zaloguj się na slashtype.co i wpisz tam ten kod. Potem Twoje szablony pojawią się tutaj.</string>
     <string name="go_on">Kontynuuj na slashtype.co</string>
     <string name="offline">Brak połączenia. Spróbuj ponownie.</string>
     <string name="stops_title">Samo przestaje działać?</string>

@@ -95,7 +95,7 @@
  "disconnect": "Ngắt kết nối",
  "account": "Tài khoản của bạn và cách xóa",
  "connect": "Kết nối",
- "code_text": "Đăng nhập trên slashtype.co và xác nhận rằng bạn thấy mã này. Sau đó văn bản mẫu của bạn sẽ hiện ở đây.",
+ "code_text": "Đăng nhập trên slashtype.co và nhập mã này vào đó. Sau đó văn bản mẫu của bạn sẽ hiện ở đây.",
  "go_on": "Tiếp tục trên slashtype.co",
  "offline": "Không có kết nối mạng. Vui lòng thử lại.",
  "stops_title": "Slashtype tự ngừng hoạt động?",

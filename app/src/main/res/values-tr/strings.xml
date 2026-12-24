@@ -97,7 +97,7 @@
     <string name="disconnect">Bağlantıyı kes</string>
     <string name="account">Hesabınız ve onu silme</string>
     <string name="connect">Bağla</string>
-    <string name="code_text">slashtype.co üzerinde oturum açın ve bu kodu gördüğünüzü onaylayın. Ardından hazır metinleriniz burada görünür.</string>
+    <string name="code_text">slashtype.co üzerinde oturum açın ve bu kodu oraya yazın. Ardından hazır metinleriniz burada görünür.</string>
     <string name="go_on">slashtype.co üzerinde devam et</string>
     <string name="offline">Bağlantı yok. Lütfen yeniden deneyin.</string>
     <string name="stops_title">Kendi kendine duruyor mu?</string>

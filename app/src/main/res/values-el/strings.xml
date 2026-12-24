@@ -97,7 +97,7 @@
     <string name="disconnect">Αποσύνδεση</string>
     <string name="account">Ο λογαριασμός σας και πώς να τον διαγράψετε</string>
     <string name="connect">Σύνδεση</string>
-    <string name="code_text">Συνδεθείτε στο slashtype.co και επιβεβαιώστε ότι βλέπετε αυτόν τον κωδικό. Τότε τα πρότυπά σας θα εμφανιστούν εδώ.</string>
+    <string name="code_text">Συνδεθείτε στο slashtype.co και πληκτρολογήστε εκεί αυτόν τον κωδικό. Τότε τα πρότυπά σας θα εμφανιστούν εδώ.</string>
     <string name="go_on">Συνέχεια στο slashtype.co</string>
     <string name="offline">Δεν υπάρχει σύνδεση. Δοκιμάστε ξανά.</string>
     <string name="stops_title">Σταματά μόνο του;</string>

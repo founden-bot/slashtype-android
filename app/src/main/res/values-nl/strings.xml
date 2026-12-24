@@ -97,7 +97,7 @@
     <string name="disconnect">Ontkoppelen</string>
     <string name="account">Je account, en hoe je het verwijdert</string>
     <string name="connect">Koppelen</string>
-    <string name="code_text">Log in op slashtype.co en bevestig dat je deze code ziet. Dan staan je teksten hier.</string>
+    <string name="code_text">Log in op slashtype.co en typ deze code daar. Dan staan je teksten hier.</string>
     <string name="go_on">Verder op slashtype.co</string>
     <string name="offline">Geen verbinding. Probeer het nog eens.</string>
     <string name="stops_title">Stopt het vanzelf?</string>

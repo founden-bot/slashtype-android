@@ -97,7 +97,7 @@
     <string name="disconnect">Отключить</string>
     <string name="account">Ваш аккаунт и как его удалить</string>
     <string name="connect">Подключить</string>
-    <string name="code_text">Войдите на slashtype.co и подтвердите, что видите этот код. После этого ваши шаблоны появятся здесь.</string>
+    <string name="code_text">Войдите на slashtype.co и введите там этот код. После этого ваши шаблоны появятся здесь.</string>
     <string name="go_on">Продолжить на slashtype.co</string>
     <string name="offline">Нет подключения к интернету. Попробуйте ещё раз.</string>
     <string name="stops_title">Автозамена сама перестаёт работать?</string>

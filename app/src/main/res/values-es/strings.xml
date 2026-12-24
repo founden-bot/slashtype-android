@@ -97,7 +97,7 @@
     <string name="disconnect">Desconectar</string>
     <string name="account">Tu cuenta y cómo eliminarla</string>
     <string name="connect">Conectar</string>
-    <string name="code_text">Inicia sesión en slashtype.co y confirma que ves este código. Tus textos aparecerán aquí.</string>
+    <string name="code_text">Inicia sesión en slashtype.co y escribe allí este código. Tus textos aparecerán aquí.</string>
     <string name="go_on">Continuar en slashtype.co</string>
     <string name="offline">No hay conexión. Inténtalo de nuevo.</string>
     <string name="stops_title">¿Se detiene solo?</string>
