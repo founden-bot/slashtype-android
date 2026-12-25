@@ -107,4 +107,8 @@
     <string name="ask_us">Spørg os om noget</string>
     <string name="pick_insert">Hvilken standardtekst skal ind her?</string>
     <string name="pick_copy">Tryk på en standardtekst for at kopiere den</string>
+    <string name="folder">Mappe (valgfrit)</string>
+    <string name="folder_all">Alle</string>
+    <string name="save_copied">Gem det kopierede</string>
+    <string name="clipboard_empty">Der er ikke kopieret noget nu.</string>
 </resources>

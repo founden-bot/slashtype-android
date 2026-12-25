@@ -108,4 +108,8 @@
     <string name="ask_us">Ask us something</string>
     <string name="pick_insert">Which snippet goes here?</string>
     <string name="pick_copy">Tap a snippet to copy it</string>
+    <string name="folder">Folder (optional)</string>
+    <string name="folder_all">All</string>
+    <string name="save_copied">Save what you copied</string>
+    <string name="clipboard_empty">Nothing copied right now.</string>
 </resources>

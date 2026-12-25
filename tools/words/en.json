@@ -100,5 +100,9 @@
  "terms": "Terms of use",
  "ask_us": "Ask us something",
  "pick_insert": "Which snippet goes here?",
- "pick_copy": "Tap a snippet to copy it"
+ "pick_copy": "Tap a snippet to copy it",
+ "folder": "Folder (optional)",
+ "folder_all": "All",
+ "save_copied": "Save what you copied",
+ "clipboard_empty": "Nothing copied right now."
 }

@@ -119,6 +119,10 @@ T = {
 "ask_us": ["Ask us something", "Frag uns etwas", "Nous poser une question", "Pregúntanos", "Fale conosco", "Scrivici", "Stel ons een vraag"],
 "pick_insert": ["Which snippet goes here?", "Welcher Text kommt hierhin?", "Quel texte mettre ici ?", "¿Qué texto va aquí?", "Qual texto vai aqui?", "Quale testo va qui?", "Welke tekst komt hier?"],
 "pick_copy": ["Tap a snippet to copy it", "Tippe auf einen Text, um ihn zu kopieren", "Touchez un texte pour le copier", "Toca un texto para copiarlo", "Toque em um texto para copiar", "Tocca un testo per copiarlo", "Tik op een tekst om hem te kopiëren"],
+"folder": ["Folder (optional)", "Ordner (optional)", "Dossier (facultatif)", "Carpeta (opcional)", "Pasta (opcional)", "Cartella (facoltativa)", "Map (hoeft niet)"],
+"folder_all": ["All", "Alle", "Tous", "Todos", "Todos", "Tutti", "Alle"],
+"save_copied": ["Save what you copied", "Kopierten Text speichern", "Enregistrer le texte copié", "Guardar lo que copiaste", "Salvar o que você copiou", "Salva ciò che hai copiato", "Bewaar wat je hebt gekopieerd"],
+"clipboard_empty": ["Nothing copied right now.", "Gerade ist nichts kopiert.", "Rien n'est copié pour l'instant.", "No hay nada copiado ahora.", "Nada copiado agora.", "Niente copiato al momento.", "Er is nu niets gekopieerd."],
 }
 # One word for one thing in Dutch, whatever the row says.
 fix = {"nl": [("sneltoetswoorden", "snelteksten")]}

@@ -104,5 +104,9 @@
  "terms": "Kullanım koşulları",
  "ask_us": "Bize soru sorun",
  "pick_insert": "Buraya hangi hazır metin gelsin?",
- "pick_copy": "Kopyalamak için bir hazır metne dokunun"
+ "pick_copy": "Kopyalamak için bir hazır metne dokunun",
+ "folder": "Klasör (isteğe bağlı)",
+ "folder_all": "Tümü",
+ "save_copied": "Kopyalananı kaydet",
+ "clipboard_empty": "Şu an kopyalanmış metin yok."
 }

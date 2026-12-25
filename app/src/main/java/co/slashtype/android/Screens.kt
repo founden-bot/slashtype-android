@@ -1,5 +1,7 @@
 package co.slashtype.android
 
+import android.content.ClipboardManager
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -58,12 +60,14 @@ fun SlashtypeTheme(content: @Composable () -> Unit) = MaterialTheme(if (isSystem
 
 private const val HOME = "home"; private const val SETUP = "setup"; private const val TRY = "try"
 private const val EDIT = "edit"; private const val SETTINGS = "settings"; private const val PAY = "pay"
+private const val ANSWERS = "answers"
 
 @Composable
 fun App(activity: MainActivity) {
     val library = remember { Library.of(activity) }
     val cloud = remember { Cloud.of(activity) }
     val shop = remember { Shop.of(activity) }
+    val pack = remember { ReadyAnswers.load(activity) }
     val scope = rememberCoroutineScope()
     var trail by rememberSaveable { mutableStateOf(listOf(HOME)) }
     var editing by rememberSaveable { mutableStateOf<String?>(null) }
@@ -72,6 +76,12 @@ fun App(activity: MainActivity) {
     fun back() { trail = if (trail.size > 1) trail.dropLast(1) else listOf(HOME) }
     val shelf = library.shelf
     fun edit(s: Snippet?, text: String = "") { if (s == null && shelf.full) go(PAY) else { editing = s?.id; draft = text; go(EDIT) } }
+    fun saveCopied() {
+        val clip = activity.getSystemService(ClipboardManager::class.java)
+        val copied = runCatching { clip.primaryClip?.getItemAt(0)?.coerceToText(activity)?.toString() }.getOrNull()?.trim().orEmpty()
+        if (copied.isEmpty()) Toast.makeText(activity, R.string.clipboard_empty, Toast.LENGTH_SHORT).show()
+        else edit(null, copied)
+    }
 
     LaunchedEffect(Unit) { cloud.read(); activity.askToRate() }
     LaunchedEffect(activity.shared) { activity.shared?.let { activity.shared = null; trail = listOf(HOME); edit(null, it) } }
@@ -83,13 +93,17 @@ fun App(activity: MainActivity) {
 
     Surface(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }, color = MaterialTheme.colorScheme.background) {
         when (trail.last()) {
-            HOME -> Home(library, activity.typingOn, onSetup = { go(SETUP) }, onTry = { go(TRY) }, onEdit = { edit(it) }, onSettings = { go(SETTINGS) }, onPay = { go(PAY) })
+            HOME -> Home(library, activity.typingOn, pack, onSetup = { go(SETUP) }, onTry = { go(TRY) }, onEdit = { edit(it) }, onSaveCopied = ::saveCopied, onAnswers = { go(ANSWERS) }, onSettings = { go(SETTINGS) }, onPay = { go(PAY) })
             SETUP -> Setup(shelf.agreed, onAgree = { library.change { it.copy(agreed = true) }; activity.openAccessibilitySettings() }, onPrivacy = { activity.web("${Cloud.SITE}/legal/privacy") }, onBack = ::back)
             TRY -> TryIt(shelf, ::back)
             EDIT -> Editor(library, shelf.snippets.firstOrNull { it.id == editing }, draft, onBack = ::back, onSave = { s, isNew ->
                 library.put(s); back()
                 if (isNew && cloud.connected) scope.launch { cloud.add(s) }
             }, onDelete = { library.delete(it); back() })
+            ANSWERS -> if (pack != null) AnswersScreen(pack, shelf, onBack = ::back, onPay = { go(PAY) }, onAdd = { chosen ->
+                library.addAnswers(chosen); back()
+                if (cloud.connected) scope.launch { chosen.forEach { cloud.add(it) } }
+            }) else back()
             SETTINGS -> SettingsScreen(activity, library, cloud, shop, onSetup = { go(SETUP) }, onPay = { go(PAY) }, onBack = ::back)
             PAY -> Paywall(shelf, shop, onBuy = { shop.buy(activity) }, onTerms = { activity.web("${Cloud.SITE}/legal/terms") }, onBack = ::back)
         }
@@ -159,11 +173,34 @@ private fun SnippetRow(s: Snippet, onClick: () -> Unit) = Column(
 /* Screens */
 
 @Composable
-private fun Home(library: Library, serviceOn: Boolean, onSetup: () -> Unit, onTry: () -> Unit, onEdit: (Snippet?) -> Unit, onSettings: () -> Unit, onPay: () -> Unit) {
+private fun FolderRow(folders: List<String>, active: String, onSelect: (String) -> Unit) {
+    if (folders.isEmpty()) return
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
+        FilterChip(active.isEmpty(), { onSelect("") }, { Text(stringResource(R.string.folder_all)) })
+        folders.forEach { f -> FilterChip(active == f, { onSelect(if (active == f) "" else f) }, { Text(f) }) }
+    }
+}
+
+@Composable
+private fun Home(
+    library: Library,
+    serviceOn: Boolean,
+    pack: ReadyPack?,
+    onSetup: () -> Unit,
+    onTry: () -> Unit,
+    onEdit: (Snippet?) -> Unit,
+    onSaveCopied: () -> Unit,
+    onAnswers: () -> Unit,
+    onSettings: () -> Unit,
+    onPay: () -> Unit,
+) {
     val shelf = library.shelf
     var query by rememberSaveable { mutableStateOf("") }
-    val mine = shelf.snippets.filter { it.matches(query) }
-    val synced = shelf.synced.filter { s -> s.matches(query) && shelf.snippets.none { it.keyword == s.keyword } }
+    var folder by rememberSaveable { mutableStateOf("") }
+    val activeFolder = if (folder in shelf.folders) folder else ""
+    fun keep(s: Snippet) = s.matches(query) && (activeFolder.isEmpty() || s.folder == activeFolder)
+    val mine = shelf.snippets.filter(::keep)
+    val synced = shelf.synced.filter { s -> keep(s) && shelf.snippets.none { it.keyword == s.keyword } }
     Page(stringResource(R.string.app_name), null, actions = {
         IconButton(onSettings, Modifier.testTag("settings")) { Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings)) }
     }, fab = {
@@ -184,6 +221,7 @@ private fun Home(library: Library, serviceOn: Boolean, onSetup: () -> Unit, onTr
                     }
                     if (library.saveFailed) Text(stringResource(R.string.save_failed), color = MaterialTheme.colorScheme.error)
                     if (shelf.all.size > 6) OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().testTag("search"), placeholder = { Text(stringResource(R.string.search)) }, singleLine = true, shape = RoundedCornerShape(16.dp))
+                    FolderRow(shelf.folders, activeFolder) { folder = it }
                     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                         Head(stringResource(R.string.your_snippets))
                         if (!shelf.unlimited) Text(
@@ -191,13 +229,78 @@ private fun Home(library: Library, serviceOn: Boolean, onSetup: () -> Unit, onTr
                             Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onPay).padding(8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
                         )
                     }
+                    OutlinedButton(onSaveCopied, Modifier.fillMaxWidth().testTag("save_copied"), shape = RoundedCornerShape(14.dp)) {
+                        Text(stringResource(R.string.save_copied))
+                    }
                 }
             }
             items(mine, key = { it.id }) { s -> SnippetRow(s) { onEdit(s) }; HorizontalDivider(Modifier.padding(horizontal = 14.dp), color = MaterialTheme.colorScheme.outlineVariant) }
             if (mine.isEmpty() && synced.isEmpty()) item(key = "none") { Centered { Soft(stringResource(if (query.isBlank()) R.string.none_yet else R.string.none_found)) } }
+            if (!shelf.answersAdded && pack != null && query.isBlank() && activeFolder.isEmpty()) {
+                item(key = "ready_answers") {
+                    Panel(Modifier.padding(horizontal = 8.dp, vertical = 12.dp).clip(RoundedCornerShape(20.dp)).clickable(onClick = onAnswers).testTag("ready_answers")) {
+                        Head(pack.title)
+                        Soft(pack.row)
+                    }
+                }
+            }
             if (synced.isNotEmpty()) {
                 item(key = "library") { Column(Modifier.padding(horizontal = 8.dp, vertical = 14.dp)) { Head(stringResource(R.string.from_library)); Soft(stringResource(R.string.from_library_text)) } }
                 items(synced, key = { "s" + it.id }) { s -> SnippetRow(s) { }; HorizontalDivider(Modifier.padding(horizontal = 14.dp), color = MaterialTheme.colorScheme.outlineVariant) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AnswersScreen(
+    pack: ReadyPack,
+    shelf: Library.Shelf,
+    onBack: () -> Unit,
+    onPay: () -> Unit,
+    onAdd: (List<Snippet>) -> Unit,
+) {
+    val existing = remember(shelf.snippets) { shelf.snippets.mapTo(HashSet()) { it.keyword } }
+    val available = remember(pack, existing) { pack.answers.filter { it.keyword !in existing } }
+    val limit = ReadyAnswers.maxSelectable(shelf.unlimited, shelf.snippets.size, available.size)
+    var selected by rememberSaveable(pack.title, shelf.unlimited, shelf.snippets.size) {
+        mutableStateOf(available.take(limit).map { it.keyword }.toSet())
+    }
+    fun toggle(keyword: String) {
+        if (keyword in selected) selected = selected - keyword
+        else if (shelf.unlimited || selected.size < limit) selected = selected + keyword
+        else onPay()
+    }
+    Page(pack.title, onBack) { p ->
+        Column(Modifier.fillMaxSize().padding(p)) {
+            LazyColumn(Modifier.weight(1f).padding(horizontal = 16.dp), contentPadding = PaddingValues(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                item(key = "lead") { Soft(pack.lead) }
+                items(available, key = { it.keyword }) { item ->
+                    val checked = item.keyword in selected
+                    Surface(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable { toggle(item.keyword) },
+                        RoundedCornerShape(18.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, if (checked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
+                    ) {
+                        Row(Modifier.padding(14.dp), Arrangement.spacedBy(12.dp), Alignment.Top) {
+                            Checkbox(checked, { toggle(item.keyword) })
+                            Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Text(item.name, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Key(item.keyword)
+                                }
+                                Soft(ReadyAnswers.cleanPreview(item.text))
+                            }
+                        }
+                    }
+                }
+            }
+            Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp)) {
+                Big(pack.add, {
+                    val chosen = available.filter { it.keyword in selected }.map { Snippet(it.keyword, it.text, it.name, folder = pack.folder) }
+                    if (chosen.isNotEmpty()) onAdd(chosen)
+                }, tag = "add_answers", enabled = selected.isNotEmpty())
             }
         }
     }
@@ -242,10 +345,11 @@ private fun TryIt(shelf: Library.Shelf, onBack: () -> Unit) = Page(stringResourc
 private fun Editor(library: Library, old: Snippet?, draft: String, onBack: () -> Unit, onSave: (Snippet, Boolean) -> Unit, onDelete: (Snippet) -> Unit) {
     var keyword by rememberSaveable { mutableStateOf(old?.keyword ?: "/") }
     var name by rememberSaveable { mutableStateOf(old?.name ?: "") }
+    var folder by rememberSaveable { mutableStateOf(old?.folder ?: "") }
     var text by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(old?.text ?: draft)) }
     var tried by rememberSaveable { mutableStateOf(false) }
     val problem = Snippet.problem(keyword.trim(), text.text, library.shelf.snippets.filter { it.id != old?.id })
-    fun save() { tried = true; if (problem == null) onSave(Snippet(keyword.trim(), text.text, name.trim(), old?.id ?: java.util.UUID.randomUUID().toString()), old == null) }
+    fun save() { tried = true; if (problem == null) onSave(Snippet(keyword.trim(), text.text, name.trim(), old?.id ?: java.util.UUID.randomUUID().toString(), folder.trim()), old == null) }
     Page(stringResource(if (old == null) R.string.new_snippet else R.string.snippet), onBack, actions = {
         TextButton(::save, Modifier.testTag("save")) { Text(stringResource(R.string.save), fontWeight = FontWeight.SemiBold) }
     }) { p ->
@@ -269,6 +373,10 @@ private fun Editor(library: Library, old: Snippet?, draft: String, onBack: () ->
                 }
             }
             OutlinedTextField(name, { name = it.take(200) }, Modifier.fillMaxWidth().testTag("name"), label = { Text(stringResource(R.string.name)) }, singleLine = true, shape = RoundedCornerShape(16.dp), keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences))
+            OutlinedTextField(folder, { folder = it.take(60) }, Modifier.fillMaxWidth().testTag("folder"), label = { Text(stringResource(R.string.folder)) }, singleLine = true, shape = RoundedCornerShape(16.dp), keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences))
+            if (library.shelf.folders.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
+                library.shelf.folders.forEach { f -> AssistChip({ folder = f }, { Text(f) }) }
+            }
             Big(stringResource(R.string.save), ::save)
             if (old != null) TextButton({ onDelete(old) }, Modifier.fillMaxWidth().testTag("delete")) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
         }
@@ -370,13 +478,17 @@ private fun News(shop: Shop) {
 @Composable
 fun PickSheet(snippets: List<Snippet>, start: String, replaces: Boolean, onPick: (Snippet) -> Unit, onClose: () -> Unit) {
     var query by rememberSaveable { mutableStateOf(start) }
+    var folder by rememberSaveable { mutableStateOf("") }
+    val folders = remember(snippets) { snippets.map { it.folder.trim() }.filter { it.isNotEmpty() }.distinct().sorted() }
+    val activeFolder = if (folder in folders) folder else ""
     ModalBottomSheet(onClose, containerColor = MaterialTheme.colorScheme.background) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp), Arrangement.spacedBy(10.dp)) {
             Column(Modifier.padding(horizontal = 8.dp), Arrangement.spacedBy(10.dp)) {
                 Head(stringResource(if (replaces) R.string.pick_insert else R.string.pick_copy))
                 OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().testTag("search"), placeholder = { Text(stringResource(R.string.search)) }, singleLine = true, shape = RoundedCornerShape(16.dp))
+                FolderRow(folders, activeFolder) { folder = it }
             }
-            val found = snippets.filter { it.matches(query) }
+            val found = snippets.filter { it.matches(query) && (activeFolder.isEmpty() || it.folder == activeFolder) }
             if (found.isEmpty()) Centered { Soft(stringResource(R.string.none_found)) }
             LazyColumn(Modifier.heightIn(max = 460.dp), contentPadding = PaddingValues(bottom = 24.dp)) { items(found, key = { it.id }) { s -> SnippetRow(s) { onPick(s) } } }
         }

@@ -104,5 +104,9 @@
  "terms": "Användarvillkor",
  "ask_us": "Fråga oss något",
  "pick_insert": "Vilken textsnutt ska in här?",
- "pick_copy": "Tryck på en textsnutt för att kopiera den"
+ "pick_copy": "Tryck på en textsnutt för att kopiera den",
+ "folder": "Mapp (valfritt)",
+ "folder_all": "Alla",
+ "save_copied": "Spara det du kopierade",
+ "clipboard_empty": "Inget är kopierat just nu."
 }

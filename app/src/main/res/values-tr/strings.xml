@@ -107,4 +107,8 @@
     <string name="ask_us">Bize soru sorun</string>
     <string name="pick_insert">Buraya hangi hazır metin gelsin?</string>
     <string name="pick_copy">Kopyalamak için bir hazır metne dokunun</string>
+    <string name="folder">Klasör (isteğe bağlı)</string>
+    <string name="folder_all">Tümü</string>
+    <string name="save_copied">Kopyalananı kaydet</string>
+    <string name="clipboard_empty">Şu an kopyalanmış metin yok.</string>
 </resources>

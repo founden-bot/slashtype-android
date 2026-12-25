@@ -107,4 +107,8 @@
     <string name="ask_us">สอบถามเรา</string>
     <string name="pick_insert">จะใส่ข้อความไหนตรงนี้</string>
     <string name="pick_copy">แตะข้อความสำเร็จรูปเพื่อคัดลอก</string>
+    <string name="folder">โฟลเดอร์ (ไม่บังคับ)</string>
+    <string name="folder_all">ทั้งหมด</string>
+    <string name="save_copied">บันทึกข้อความที่คัดลอก</string>
+    <string name="clipboard_empty">ยังไม่มีข้อความที่คัดลอกไว้</string>
 </resources>

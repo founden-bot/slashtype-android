@@ -104,5 +104,9 @@
  "terms": "使用條款",
  "ask_us": "聯絡我們",
  "pick_insert": "要放入哪一則常用文字？",
- "pick_copy": "點一下常用文字即可複製"
+ "pick_copy": "點一下常用文字即可複製",
+ "folder": "資料夾（選填）",
+ "folder_all": "全部",
+ "save_copied": "儲存已複製的內容",
+ "clipboard_empty": "目前沒有已複製的內容。"
 }

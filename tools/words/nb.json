@@ -104,5 +104,9 @@
  "terms": "Vilkår for bruk",
  "ask_us": "Spør oss om noe",
  "pick_insert": "Hvilken tekstsnutt skal inn her?",
- "pick_copy": "Trykk på en tekstsnutt for å kopiere den"
+ "pick_copy": "Trykk på en tekstsnutt for å kopiere den",
+ "folder": "Mappe (valgfritt)",
+ "folder_all": "Alle",
+ "save_copied": "Lagre det du kopierte",
+ "clipboard_empty": "Ingenting er kopiert akkurat nå."
 }

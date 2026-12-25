@@ -104,5 +104,9 @@
  "terms": "Podmínky použití",
  "ask_us": "Zeptejte se nás",
  "pick_insert": "Kterou šablonu sem vložit?",
- "pick_copy": "Klepnutím šablonu zkopírujete"
+ "pick_copy": "Klepnutím šablonu zkopírujete",
+ "folder": "Složka (volitelné)",
+ "folder_all": "Vše",
+ "save_copied": "Uložit zkopírovaný text",
+ "clipboard_empty": "Teď není nic zkopírováno."
 }

@@ -104,5 +104,9 @@
  "terms": "Felhasználási feltételek",
  "ask_us": "Kérdezzen tőlünk",
  "pick_insert": "Melyik sablon kerüljön ide?",
- "pick_copy": "Koppintson egy sablonra a másoláshoz"
+ "pick_copy": "Koppintson egy sablonra a másoláshoz",
+ "folder": "Mappa (opcionális)",
+ "folder_all": "Mind",
+ "save_copied": "Másolt szöveg mentése",
+ "clipboard_empty": "Most nincs semmi a vágólapon."
 }

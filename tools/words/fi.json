@@ -104,5 +104,9 @@
  "terms": "Käyttöehdot",
  "ask_us": "Kysy meiltä",
  "pick_insert": "Mikä tekstipohja tähän tulee?",
- "pick_copy": "Kopioi tekstipohja napauttamalla sitä"
+ "pick_copy": "Kopioi tekstipohja napauttamalla sitä",
+ "folder": "Kansio (valinnainen)",
+ "folder_all": "Kaikki",
+ "save_copied": "Tallenna kopioitu teksti",
+ "clipboard_empty": "Mitään ei ole kopioitu juuri nyt."
 }

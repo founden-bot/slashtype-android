@@ -107,4 +107,8 @@
     <string name="ask_us">お問い合わせ</string>
     <string name="pick_insert">どの定型文を入れますか？</string>
     <string name="pick_copy">コピーする定型文をタップ</string>
+    <string name="folder">フォルダ（任意）</string>
+    <string name="folder_all">すべて</string>
+    <string name="save_copied">コピーした文を保存</string>
+    <string name="clipboard_empty">いまコピーされている文はありません。</string>
 </resources>

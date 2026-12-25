@@ -107,4 +107,8 @@
     <string name="ask_us">Stel ons een vraag</string>
     <string name="pick_insert">Welke tekst komt hier?</string>
     <string name="pick_copy">Tik op een tekst om hem te kopiëren</string>
+    <string name="folder">Map (hoeft niet)</string>
+    <string name="folder_all">Alle</string>
+    <string name="save_copied">Bewaar wat je hebt gekopieerd</string>
+    <string name="clipboard_empty">Er is nu niets gekopieerd.</string>
 </resources>

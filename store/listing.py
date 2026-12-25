@@ -31,7 +31,7 @@ DO YOU USE SLASHTYPE ON A MAC OR A WINDOWS PC?
 Connect your library in the settings and the same snippets work on your phone. This is optional.
 
 Questions? hello@slashtype.co"""),
-"de-DE": ("Textbausteine: Slashtype", "Tippe /addr und deine ganze Adresse steht da, in jeder App, mit deiner Tastatur.",
+"de-DE": ("Textbausteine & Auto-Einfügen", "Slashtype fügt deine Texte ein: /addr tippen, und die ganze Adresse steht da.",
 """Tippe nicht immer dasselbe. Speichere einen Text einmal, gib ihm ein Kürzel wie /addr und tippe das Kürzel in einer beliebigen App: Sofort steht der ganze Text da.
 
 MIT DER TASTATUR, DIE DU SCHON NUTZT
@@ -58,7 +58,7 @@ NUTZT DU SLASHTYPE AUF EINEM MAC ODER WINDOWS-PC?
 Verbinde deine Sammlung in den Einstellungen, und dieselben Texte funktionieren auf dem Handy. Das ist freiwillig.
 
 Fragen? hello@slashtype.co"""),
-"fr-FR": ("Raccourcis texte : Slashtype", "Tapez /addr : votre adresse complète est là, dans toute app, sur votre clavier.",
+"fr-FR": ("Raccourcis texte & Auto-coller", "Slashtype colle vos textes : tapez /addr et votre adresse complète apparaît.",
 """Ne tapez plus toujours la même chose. Enregistrez un texte une fois, donnez-lui un mot-clé comme /addr, et tapez ce mot-clé dans n'importe quelle app : le texte entier apparaît aussitôt.
 
 SUR LE CLAVIER QUE VOUS UTILISEZ DÉJÀ
@@ -85,7 +85,7 @@ VOUS UTILISEZ SLASHTYPE SUR UN MAC OU UN PC WINDOWS ?
 Connectez votre bibliothèque dans les réglages, et les mêmes textes marchent sur votre téléphone. C'est facultatif.
 
 Une question ? hello@slashtype.co"""),
-"es-ES": ("Atajos de texto: Slashtype", "Escribe /addr y sale tu dirección entera, en cualquier app y con tu teclado.",
+"es-ES": ("Atajos de texto y Auto Pegar", "Slashtype pega tus textos: escribe /addr y sale tu dirección entera al momento.",
 """Deja de escribir siempre lo mismo. Guarda un texto una vez, dale una palabra clave como /addr y escríbela en cualquier app: al momento se convierte en el texto entero.
 
 CON EL TECLADO QUE YA USAS
@@ -112,7 +112,7 @@ GRATIS, O ILIMITADO CON UN SOLO PAGO
 Conecta tu biblioteca en los ajustes y los mismos textos funcionan en el teléfono. Es opcional.
 
 ¿Preguntas? hello@slashtype.co"""),
-"pt-BR": ("Atalhos de texto: Slashtype", "Digite /addr e seu endereço completo aparece, em qualquer app, no seu teclado.",
+"pt-BR": ("Atalhos de texto e Auto Colar", "Slashtype cola seus textos: digite /addr e seu endereço completo aparece já.",
 """Pare de digitar sempre a mesma coisa. Salve um texto uma vez, dê a ele uma palavra-chave como /addr e digite-a em qualquer app: na hora ela vira o texto inteiro.
 
 NO TECLADO QUE VOCÊ JÁ USA
@@ -139,7 +139,7 @@ VOCÊ USA O SLASHTYPE EM UM MAC OU PC COM WINDOWS?
 Conecte sua biblioteca nas configurações e os mesmos textos funcionam no celular. É opcional.
 
 Dúvidas? hello@slashtype.co"""),
-"it-IT": ("Scorciatoie testo: Slashtype", "Scrivi /addr e appare tutto il tuo indirizzo, in ogni app, con la tua tastiera.",
+"it-IT": ("Scorciatoie testo & Incolla", "Slashtype incolla i tuoi testi: scrivi /addr e appare tutto il tuo indirizzo.",
 """Smetti di scrivere sempre le stesse cose. Salva un testo una volta, dagli una parola chiave come /addr e scrivila in qualsiasi app: diventa subito il testo intero.
 
 CON LA TASTIERA CHE GIÀ USI
@@ -166,7 +166,7 @@ USI SLASHTYPE SU UN MAC O UN PC WINDOWS?
 Collega la tua raccolta nelle impostazioni e gli stessi testi funzionano sul telefono. È facoltativo.
 
 Domande? hello@slashtype.co"""),
-"nl-NL": ("Sneltekst: Slashtype", "Typ /addr en je hele adres staat er, in elke app, met je eigen toetsenbord.",
+"nl-NL": ("Sneltekst & Auto Plakken", "Slashtype plakt je eigen teksten: typ /addr en je hele adres staat er meteen.",
 """Typ niet steeds hetzelfde. Bewaar een tekst één keer, geef hem een korte sneltekst zoals /addr en typ die in een willekeurige app: meteen staat je hele tekst er.
 
 MET HET TOETSENBORD DAT JE AL GEBRUIKT
@@ -197,7 +197,15 @@ Vragen? hello@slashtype.co"""),
 SAME = {"en-GB": "en-US", "en-CA": "en-US", "en-AU": "en-US", "es-419": "es-ES", "es-US": "es-ES", "fr-CA": "fr-FR"}
 PRODUCT = {"en-US": ("Unlimited snippets", "No limit on snippets, paid once"), "de-DE": ("Unbegrenzt viele Texte", "Keine Grenze für Texte, einmal bezahlt"), "fr-FR": ("Textes illimités", "Aucune limite de textes, un seul paiement"),
  "es-ES": ("Textos ilimitados", "Sin límite de textos, un solo pago"), "pt-BR": ("Textos ilimitados", "Sem limite de textos, um só pagamento"), "it-IT": ("Testi illimitati", "Nessun limite ai testi, un solo pagamento"), "nl-NL": ("Onbeperkt teksten", "Geen limiet op teksten, één keer betalen")}
-NEWS = {"en-US": "The first version of Slashtype for Android.", "de-DE": "Die erste Version von Slashtype für Android.", "fr-FR": "La première version de Slashtype pour Android.", "es-ES": "La primera versión de Slashtype para Android.", "pt-BR": "A primeira versão do Slashtype para Android.", "it-IT": "La prima versione di Slashtype per Android.", "nl-NL": "De eerste versie van Slashtype voor Android."}
+NEWS = {
+ "en-US": "New in 1.1: folders to group your snippets (also in Quick Settings), one-tap Save what you copied, and eight ready buyer replies for people who sell online.",
+ "de-DE": "Neu in 1.1: Ordner für deine Textbausteine, Kopiertes mit einem Tipp speichern und acht fertige Antworten für alle, die online verkaufen.",
+ "fr-FR": "Nouveau en 1.1 : dossiers pour ranger vos textes, enregistrer un texte copié en un geste et huit réponses prêtes pour ceux qui vendent en ligne.",
+ "es-ES": "Nuevo en 1.1: carpetas para ordenar tus textos, guardar lo copiado con un toque y ocho respuestas listas para quienes venden por internet.",
+ "pt-BR": "Novo na 1.1: pastas para organizar seus textos e salvar o que você copiou com um toque.",
+ "it-IT": "Novità in 1.1: cartelle per ordinare i tuoi testi, salva ciò che hai copiato con un tocco e otto risposte pronte per chi vende online.",
+ "nl-NL": "Nieuw in 1.1: mappen voor je teksten, gekopieerde tekst met één tik bewaren en acht kant-en-klare antwoorden voor wie online verkoopt.",
+}
 CAPTIONED = list(L)
 # Every other language is a file of its own, store/words/<Play's code>.json, with what the store's pictures say beside it.
 for f in sorted(pathlib.Path(__file__).with_name("words").glob("*.json")):

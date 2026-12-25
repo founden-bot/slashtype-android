@@ -107,4 +107,8 @@
     <string name="ask_us">Kérdezzen tőlünk</string>
     <string name="pick_insert">Melyik sablon kerüljön ide?</string>
     <string name="pick_copy">Koppintson egy sablonra a másoláshoz</string>
+    <string name="folder">Mappa (opcionális)</string>
+    <string name="folder_all">Mind</string>
+    <string name="save_copied">Másolt szöveg mentése</string>
+    <string name="clipboard_empty">Most nincs semmi a vágólapon.</string>
 </resources>

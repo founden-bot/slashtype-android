@@ -107,4 +107,8 @@
     <string name="ask_us">Faça-nos uma pergunta</string>
     <string name="pick_insert">Que modelo quer inserir aqui?</string>
     <string name="pick_copy">Toque num modelo para o copiar</string>
+    <string name="folder">Pasta (opcional)</string>
+    <string name="folder_all">Todos</string>
+    <string name="save_copied">Guardar o que copiou</string>
+    <string name="clipboard_empty">Não há nada copiado agora.</string>
 </resources>

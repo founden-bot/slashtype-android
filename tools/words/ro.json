@@ -104,5 +104,9 @@
  "terms": "Termeni de utilizare",
  "ask_us": "Întreabă-ne ceva",
  "pick_insert": "Ce șablon vine aici?",
- "pick_copy": "Atinge un șablon ca să îl copiezi"
+ "pick_copy": "Atinge un șablon ca să îl copiezi",
+ "folder": "Dosar (opțional)",
+ "folder_all": "Toate",
+ "save_copied": "Salvează ce ai copiat",
+ "clipboard_empty": "Nu este nimic copiat acum."
 }

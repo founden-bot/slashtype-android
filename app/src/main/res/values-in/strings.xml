@@ -107,4 +107,8 @@
     <string name="ask_us">Tanyakan sesuatu</string>
     <string name="pick_insert">Template mana untuk di sini?</string>
     <string name="pick_copy">Ketuk template untuk menyalinnya</string>
+    <string name="folder">Folder (opsional)</string>
+    <string name="folder_all">Semua</string>
+    <string name="save_copied">Simpan yang disalin</string>
+    <string name="clipboard_empty">Belum ada teks yang disalin.</string>
 </resources>

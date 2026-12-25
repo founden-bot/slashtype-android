@@ -53,8 +53,11 @@ class Cloud private constructor(context: Context) {
         reading = true
         try {
             val a = send("/api/v1/snippets", withKey = true)
-            val known = library.shelf.synced.associate { it.keyword to it.id }
-            library.change { l -> l.copy(synced = Snippet.list(a.optJSONArray("snippets")).map { s -> s.copy(id = known[s.keyword] ?: s.id) }) }
+            val known = library.shelf.synced.associateBy { it.keyword }
+            library.change { l -> l.copy(synced = Snippet.list(a.optJSONArray("snippets")).map { s ->
+                val old = known[s.keyword]
+                if (old != null) s.copy(id = old.id, folder = old.folder) else s
+            }) }
         } catch (_: Exception) {
             // Offline, or the site does not answer: the snippets stay as they were last time.
         } finally { reading = false }

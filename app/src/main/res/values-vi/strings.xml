@@ -107,4 +107,8 @@
     <string name="ask_us">Hỏi chúng tôi</string>
     <string name="pick_insert">Chèn văn bản mẫu nào vào đây?</string>
     <string name="pick_copy">Chạm vào văn bản mẫu để sao chép</string>
+    <string name="folder">Thư mục (không bắt buộc)</string>
+    <string name="folder_all">Tất cả</string>
+    <string name="save_copied">Lưu nội dung vừa sao chép</string>
+    <string name="clipboard_empty">Hiện chưa có nội dung nào được sao chép.</string>
 </resources>

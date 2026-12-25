@@ -107,4 +107,8 @@
     <string name="ask_us">Nous poser une question</string>
     <string name="pick_insert">Quel texte mettre ici ?</string>
     <string name="pick_copy">Touchez un texte pour le copier</string>
+    <string name="folder">Dossier (facultatif)</string>
+    <string name="folder_all">Tous</string>
+    <string name="save_copied">Enregistrer le texte copié</string>
+    <string name="clipboard_empty">Rien n\'est copié pour l\'instant.</string>
 </resources>

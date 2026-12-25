@@ -107,4 +107,8 @@
     <string name="ask_us">Întreabă-ne ceva</string>
     <string name="pick_insert">Ce șablon vine aici?</string>
     <string name="pick_copy">Atinge un șablon ca să îl copiezi</string>
+    <string name="folder">Dosar (opțional)</string>
+    <string name="folder_all">Toate</string>
+    <string name="save_copied">Salvează ce ai copiat</string>
+    <string name="clipboard_empty">Nu este nimic copiat acum.</string>
 </resources>

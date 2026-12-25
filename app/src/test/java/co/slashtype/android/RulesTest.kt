@@ -117,4 +117,32 @@ class RulesTest {
         assertEquals("/late bye", meant("/late by", "/late by", "", "bye"))         // the keyboard's word once more
         assertEquals("/late bye", meant("/late bye", "/late b", "", ""))
     }
+
+    @Test fun foldersAndReadyAnswers() {
+        val withFolder = Snippet("/yes", "Hi! Yes, still available.{cursor}", "Still available", "id-1", "Selling")
+        assertEquals("Hi! Yes, still available.", withFolder.preview)
+        assertTrue(withFolder.matches("selling"))
+        val roundTrip = Snippet.list(org.json.JSONArray().put(withFolder.json())).single()
+        assertEquals("Selling", roundTrip.folder)
+        val legacy = org.json.JSONObject().put("id", "old").put("keyword", "/old").put("name", "Old").put("text", "Hello")
+        assertEquals("", Snippet.list(org.json.JSONArray().put(legacy)).single().folder)
+
+        val raw = java.io.File("src/main/assets/answers.json").readText()
+        for (lang in listOf("en", "de", "fr", "nl", "it", "es")) {
+            val pack = ReadyAnswers.parse(raw, lang)
+            assertTrue("pack missing for $lang", pack != null)
+            assertEquals(8, pack!!.answers.size)
+            assertTrue(pack.folder.isNotBlank())
+            val seen = mutableListOf<Snippet>()
+            for (a in pack.answers) {
+                assertNull("bad keyword ${a.keyword} in $lang", Snippet.problem(a.keyword, a.text, seen))
+                assertTrue("cursor leaked in preview", "{cursor}" !in ReadyAnswers.cleanPreview(a.text))
+                seen.add(Snippet(a.keyword, a.text, a.name, folder = pack.folder))
+            }
+        }
+        assertNull(ReadyAnswers.parse(raw, "ja"))
+        assertEquals(7, ReadyAnswers.maxSelectable(unlimited = false, existingCount = 3, packSize = 8))
+        assertEquals(0, ReadyAnswers.maxSelectable(unlimited = false, existingCount = 10, packSize = 8))
+        assertEquals(8, ReadyAnswers.maxSelectable(unlimited = true, existingCount = 10, packSize = 8))
+    }
 }

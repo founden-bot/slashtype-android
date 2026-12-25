@@ -107,4 +107,8 @@
     <string name="ask_us">Zadaj nam pytanie</string>
     <string name="pick_insert">Który szablon tu wstawić?</string>
     <string name="pick_copy">Dotknij szablonu, aby go skopiować</string>
+    <string name="folder">Folder (opcjonalnie)</string>
+    <string name="folder_all">Wszystkie</string>
+    <string name="save_copied">Zapisz skopiowany tekst</string>
+    <string name="clipboard_empty">Nic teraz nie jest skopiowane.</string>
 </resources>

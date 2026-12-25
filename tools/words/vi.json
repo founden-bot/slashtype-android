@@ -104,5 +104,9 @@
  "terms": "Điều khoản sử dụng",
  "ask_us": "Hỏi chúng tôi",
  "pick_insert": "Chèn văn bản mẫu nào vào đây?",
- "pick_copy": "Chạm vào văn bản mẫu để sao chép"
+ "pick_copy": "Chạm vào văn bản mẫu để sao chép",
+ "folder": "Thư mục (không bắt buộc)",
+ "folder_all": "Tất cả",
+ "save_copied": "Lưu nội dung vừa sao chép",
+ "clipboard_empty": "Hiện chưa có nội dung nào được sao chép."
 }

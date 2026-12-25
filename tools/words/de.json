@@ -100,5 +100,9 @@
  "terms": "Nutzungsbedingungen",
  "ask_us": "Frag uns etwas",
  "pick_insert": "Welcher Text kommt hierhin?",
- "pick_copy": "Tippe auf einen Text, um ihn zu kopieren"
+ "pick_copy": "Tippe auf einen Text, um ihn zu kopieren",
+ "folder": "Ordner (optional)",
+ "folder_all": "Alle",
+ "save_copied": "Kopierten Text speichern",
+ "clipboard_empty": "Gerade ist nichts kopiert."
 }

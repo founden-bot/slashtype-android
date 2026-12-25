@@ -107,4 +107,8 @@
     <string name="ask_us">Kysy meiltä</string>
     <string name="pick_insert">Mikä tekstipohja tähän tulee?</string>
     <string name="pick_copy">Kopioi tekstipohja napauttamalla sitä</string>
+    <string name="folder">Kansio (valinnainen)</string>
+    <string name="folder_all">Kaikki</string>
+    <string name="save_copied">Tallenna kopioitu teksti</string>
+    <string name="clipboard_empty">Mitään ei ole kopioitu juuri nyt.</string>
 </resources>

@@ -104,5 +104,9 @@
  "terms": "Persyaratan penggunaan",
  "ask_us": "Tanyakan sesuatu",
  "pick_insert": "Template mana untuk di sini?",
- "pick_copy": "Ketuk template untuk menyalinnya"
+ "pick_copy": "Ketuk template untuk menyalinnya",
+ "folder": "Folder (opsional)",
+ "folder_all": "Semua",
+ "save_copied": "Simpan yang disalin",
+ "clipboard_empty": "Belum ada teks yang disalin."
 }

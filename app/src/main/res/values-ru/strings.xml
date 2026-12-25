@@ -107,4 +107,8 @@
     <string name="ask_us">Задать вопрос</string>
     <string name="pick_insert">Какой шаблон вставить сюда?</string>
     <string name="pick_copy">Нажмите на шаблон, чтобы скопировать его</string>
+    <string name="folder">Папка (необязательно)</string>
+    <string name="folder_all">Все</string>
+    <string name="save_copied">Сохранить скопированное</string>
+    <string name="clipboard_empty">Сейчас ничего не скопировано.</string>
 </resources>

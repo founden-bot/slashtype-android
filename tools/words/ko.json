@@ -104,5 +104,9 @@
  "terms": "이용약관",
  "ask_us": "문의하기",
  "pick_insert": "어떤 상용구를 넣을까요?",
- "pick_copy": "상용구를 눌러 복사하세요"
+ "pick_copy": "상용구를 눌러 복사하세요",
+ "folder": "폴더(선택)",
+ "folder_all": "전체",
+ "save_copied": "복사한 글 저장",
+ "clipboard_empty": "지금 복사된 글이 없어요."
 }

@@ -107,4 +107,8 @@
     <string name="ask_us">聯絡我們</string>
     <string name="pick_insert">要放入哪一則常用文字？</string>
     <string name="pick_copy">點一下常用文字即可複製</string>
+    <string name="folder">資料夾（選填）</string>
+    <string name="folder_all">全部</string>
+    <string name="save_copied">儲存已複製的內容</string>
+    <string name="clipboard_empty">目前沒有已複製的內容。</string>
 </resources>

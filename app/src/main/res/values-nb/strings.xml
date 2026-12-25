@@ -107,4 +107,8 @@
     <string name="ask_us">Spør oss om noe</string>
     <string name="pick_insert">Hvilken tekstsnutt skal inn her?</string>
     <string name="pick_copy">Trykk på en tekstsnutt for å kopiere den</string>
+    <string name="folder">Mappe (valgfritt)</string>
+    <string name="folder_all">Alle</string>
+    <string name="save_copied">Lagre det du kopierte</string>
+    <string name="clipboard_empty">Ingenting er kopiert akkurat nå.</string>
 </resources>

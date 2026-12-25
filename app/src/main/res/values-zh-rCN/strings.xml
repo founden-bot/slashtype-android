@@ -107,4 +107,8 @@
     <string name="ask_us">联系我们</string>
     <string name="pick_insert">要插入哪条快捷短语？</string>
     <string name="pick_copy">点按快捷短语即可复制</string>
+    <string name="folder">文件夹（可选）</string>
+    <string name="folder_all">全部</string>
+    <string name="save_copied">保存已复制的内容</string>
+    <string name="clipboard_empty">当前没有已复制的内容。</string>
 </resources>

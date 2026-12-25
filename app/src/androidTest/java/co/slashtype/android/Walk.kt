@@ -117,5 +117,9 @@ class Walk {
         phone.findObject(By.res("connect"))?.click(); pause(4000); shot("p4-code"); phone.pressBack(); pause(500)
         app.startActivity(Intent(app, PickActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); pause(2000); shot("p5-tile"); phone.pressBack()
         shell("cmd uimode night yes"); home(); pause(2000); shot("p6-dark"); shell("cmd uimode night no")
+        home(); pause(1500)
+        for (i in 0..3) { if (phone.findObject(By.res("ready_answers")) != null) break; phone.swipe(540, 1900, 540, 800, 30); pause(500) }
+        find(By.res("ready_answers")).click(); pause(1500); shot("p7-answers")
+        find(By.res("add_answers")).click(); pause(1500); shot("p8-folders")
     }
 }

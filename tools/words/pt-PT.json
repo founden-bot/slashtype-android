@@ -104,5 +104,9 @@
  "terms": "Termos de utilização",
  "ask_us": "Faça-nos uma pergunta",
  "pick_insert": "Que modelo quer inserir aqui?",
- "pick_copy": "Toque num modelo para o copiar"
+ "pick_copy": "Toque num modelo para o copiar",
+ "folder": "Pasta (opcional)",
+ "folder_all": "Todos",
+ "save_copied": "Guardar o que copiou",
+ "clipboard_empty": "Não há nada copiado agora."
 }

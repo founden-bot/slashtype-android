@@ -104,5 +104,9 @@
  "terms": "使用条款",
  "ask_us": "联系我们",
  "pick_insert": "要插入哪条快捷短语？",
- "pick_copy": "点按快捷短语即可复制"
+ "pick_copy": "点按快捷短语即可复制",
+ "folder": "文件夹（可选）",
+ "folder_all": "全部",
+ "save_copied": "保存已复制的内容",
+ "clipboard_empty": "当前没有已复制的内容。"
 }

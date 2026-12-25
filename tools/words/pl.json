@@ -104,5 +104,9 @@
  "terms": "Warunki korzystania",
  "ask_us": "Zadaj nam pytanie",
  "pick_insert": "Który szablon tu wstawić?",
- "pick_copy": "Dotknij szablonu, aby go skopiować"
+ "pick_copy": "Dotknij szablonu, aby go skopiować",
+ "folder": "Folder (opcjonalnie)",
+ "folder_all": "Wszystkie",
+ "save_copied": "Zapisz skopiowany tekst",
+ "clipboard_empty": "Nic teraz nie jest skopiowane."
 }

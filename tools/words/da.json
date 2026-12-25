@@ -104,5 +104,9 @@
  "terms": "Vilkår for brug",
  "ask_us": "Spørg os om noget",
  "pick_insert": "Hvilken standardtekst skal ind her?",
- "pick_copy": "Tryk på en standardtekst for at kopiere den"
+ "pick_copy": "Tryk på en standardtekst for at kopiere den",
+ "folder": "Mappe (valgfrit)",
+ "folder_all": "Alle",
+ "save_copied": "Gem det kopierede",
+ "clipboard_empty": "Der er ikke kopieret noget nu."
 }

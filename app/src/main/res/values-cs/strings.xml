@@ -107,4 +107,8 @@
     <string name="ask_us">Zeptejte se nás</string>
     <string name="pick_insert">Kterou šablonu sem vložit?</string>
     <string name="pick_copy">Klepnutím šablonu zkopírujete</string>
+    <string name="folder">Složka (volitelné)</string>
+    <string name="folder_all">Vše</string>
+    <string name="save_copied">Uložit zkopírovaný text</string>
+    <string name="clipboard_empty">Teď není nic zkopírováno.</string>
 </resources>

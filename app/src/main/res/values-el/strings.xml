@@ -107,4 +107,8 @@
     <string name="ask_us">Ρωτήστε μας κάτι</string>
     <string name="pick_insert">Ποιο πρότυπο μπαίνει εδώ;</string>
     <string name="pick_copy">Πατήστε ένα πρότυπο για να το αντιγράψετε</string>
+    <string name="folder">Φάκελος (προαιρετικά)</string>
+    <string name="folder_all">Όλα</string>
+    <string name="save_copied">Αποθήκευση αντιγραμμένου</string>
+    <string name="clipboard_empty">Δεν έχει αντιγραφεί κάτι τώρα.</string>
 </resources>

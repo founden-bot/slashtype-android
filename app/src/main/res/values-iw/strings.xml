@@ -107,4 +107,8 @@
     <string name="ask_us">שאלו אותנו</string>
     <string name="pick_insert">איזו תבנית להוסיף כאן?</string>
     <string name="pick_copy">הקישו על תבנית כדי להעתיק אותה</string>
+    <string name="folder">תיקייה (רשות)</string>
+    <string name="folder_all">הכול</string>
+    <string name="save_copied">שמור את מה שהעתקת</string>
+    <string name="clipboard_empty">אין כרגע טקסט שהועתק.</string>
 </resources>
