@@ -1,17 +1,20 @@
 """The Google Play page in every language, checked against Play's lengths: python3 store/listing.py writes listing.json."""
 import json, pathlib
 L = {
-"en-US": ("Text Expander: Slashtype", "Type /addr and your whole address is there, in any app, on your own keyboard.",
-"""Stop typing the same things. Save a text once, give it a keyword such as /addr, and type that keyword in any app: it becomes the whole text at once.
+"en-US": ("Text Expander & Auto Paste", "Slashtype pastes your own texts: type /addr and your whole address is there.",
+"""Stop typing the same things, and stop looking for them to copy. Save a text once, give it a keyword such as /addr, and type that keyword in any app: the whole text is pasted in its place at once.
 
 ON THE KEYBOARD YOU ALREADY USE
 Slashtype is not a keyboard. It works beside Gboard, SwiftKey, Samsung Keyboard or any other, so your autocorrect, languages and swipe typing stay as they are.
 
 FOR EVERYTHING YOU TYPE TWICE
-Your address. Payment details. A booking link. The answer you send ten times a day. A sign-off of three lines. Save it once, with every line in its place.
+Your address. Payment details. A booking link. Quick replies to the questions you get every day. Canned messages, templates, a sign-off of three lines. Save it once, with every line in its place.
 
 FORGOT THE KEYWORD? TYPE /
-The snippets that fit appear in a small bar above your keyboard. Tap one and it is in.
+The snippets that fit appear in a small bar above your keyboard. One tap pastes the text.
+
+YOU KNOW IT FROM ELSEWHERE
+Text shortcuts, text replacement, auto text, snippets: it is all the same idea. On your phone it works in every app, with texts as long as you need.
 
 MORE THAN PLAIN TEXT
 {date} and {time} become today's date and the time. {cursor} is where you go on typing. {clipboard} puts in what you copied.
