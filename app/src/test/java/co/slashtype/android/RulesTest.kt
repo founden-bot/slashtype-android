@@ -140,6 +140,19 @@ class RulesTest {
                 seen.add(Snippet(a.keyword, a.text, a.name, folder = pack.folder))
             }
         }
+
+        val hostRaw = java.io.File("src/main/assets/host_answers.json").readText()
+        for (lang in listOf("en", "de", "fr", "nl", "it", "es")) {
+            val pack = ReadyAnswers.parse(hostRaw, lang)
+            assertTrue("host pack missing for $lang", pack != null)
+            assertEquals(8, pack!!.answers.size)
+            assertTrue(pack.folder.isNotBlank())
+            val seen = mutableListOf<Snippet>()
+            for (a in pack.answers) {
+                assertNull("bad host keyword ${a.keyword} in $lang", Snippet.problem(a.keyword, a.text, seen))
+                seen.add(Snippet(a.keyword, a.text, a.name, folder = pack.folder))
+            }
+        }
         assertNull(ReadyAnswers.parse(raw, "ja"))
         assertEquals(7, ReadyAnswers.maxSelectable(unlimited = false, existingCount = 3, packSize = 8))
         assertEquals(0, ReadyAnswers.maxSelectable(unlimited = false, existingCount = 10, packSize = 8))
