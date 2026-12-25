@@ -43,9 +43,12 @@ object ReadyAnswers {
         )
     }
 
-    fun load(context: Context, locale: Locale = Locale.getDefault()): ReadyPack? =
-        runCatching { context.assets.open("answers.json").bufferedReader().use { it.readText() } }
+    fun load(context: Context, locale: Locale = Locale.getDefault(), asset: String = "answers.json"): ReadyPack? =
+        runCatching { context.assets.open(asset).bufferedReader().use { it.readText() } }
             .getOrNull()?.let { parse(it, locale.language) }
+
+    fun loadHosts(context: Context, locale: Locale = Locale.getDefault()): ReadyPack? =
+        load(context, locale, "host_answers.json")
 
     /** Preview without literal placeholder tokens like {cursor}. */
     fun cleanPreview(text: String): String =
