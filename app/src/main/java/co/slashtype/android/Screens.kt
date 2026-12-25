@@ -60,7 +60,7 @@ fun SlashtypeTheme(content: @Composable () -> Unit) = MaterialTheme(if (isSystem
 
 private const val HOME = "home"; private const val SETUP = "setup"; private const val TRY = "try"
 private const val EDIT = "edit"; private const val SETTINGS = "settings"; private const val PAY = "pay"
-private const val ANSWERS = "answers"
+private const val ANSWERS = "answers"; private const val HOST_ANSWERS = "host_answers"
 
 @Composable
 fun App(activity: MainActivity) {
@@ -68,6 +68,7 @@ fun App(activity: MainActivity) {
     val cloud = remember { Cloud.of(activity) }
     val shop = remember { Shop.of(activity) }
     val pack = remember { ReadyAnswers.load(activity) }
+    val hostPack = remember { ReadyAnswers.loadHosts(activity) }
     val scope = rememberCoroutineScope()
     var trail by rememberSaveable { mutableStateOf(listOf(HOME)) }
     var editing by rememberSaveable { mutableStateOf<String?>(null) }
@@ -93,7 +94,7 @@ fun App(activity: MainActivity) {
 
     Surface(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }, color = MaterialTheme.colorScheme.background) {
         when (trail.last()) {
-            HOME -> Home(library, activity.typingOn, pack, onSetup = { go(SETUP) }, onTry = { go(TRY) }, onEdit = { edit(it) }, onSaveCopied = ::saveCopied, onAnswers = { go(ANSWERS) }, onSettings = { go(SETTINGS) }, onPay = { go(PAY) })
+            HOME -> Home(library, activity.typingOn, pack, hostPack, onSetup = { go(SETUP) }, onTry = { go(TRY) }, onEdit = { edit(it) }, onSaveCopied = ::saveCopied, onAnswers = { go(ANSWERS) }, onHostAnswers = { go(HOST_ANSWERS) }, onSettings = { go(SETTINGS) }, onPay = { go(PAY) })
             SETUP -> Setup(shelf.agreed, onAgree = { library.change { it.copy(agreed = true) }; activity.openAccessibilitySettings() }, onPrivacy = { activity.web("${Cloud.SITE}/legal/privacy") }, onBack = ::back)
             TRY -> TryIt(shelf, ::back)
             EDIT -> Editor(library, shelf.snippets.firstOrNull { it.id == editing }, draft, onBack = ::back, onSave = { s, isNew ->
@@ -101,7 +102,11 @@ fun App(activity: MainActivity) {
                 if (isNew && cloud.connected) scope.launch { cloud.add(s) }
             }, onDelete = { library.delete(it); back() })
             ANSWERS -> if (pack != null) AnswersScreen(pack, shelf, onBack = ::back, onPay = { go(PAY) }, onAdd = { chosen ->
-                library.addAnswers(chosen); back()
+                library.addAnswers(chosen, hosts = false); back()
+                if (cloud.connected) scope.launch { chosen.forEach { cloud.add(it) } }
+            }) else back()
+            HOST_ANSWERS -> if (hostPack != null) AnswersScreen(hostPack, shelf, onBack = ::back, onPay = { go(PAY) }, onAdd = { chosen ->
+                library.addAnswers(chosen, hosts = true); back()
                 if (cloud.connected) scope.launch { chosen.forEach { cloud.add(it) } }
             }) else back()
             SETTINGS -> SettingsScreen(activity, library, cloud, shop, onSetup = { go(SETUP) }, onPay = { go(PAY) }, onBack = ::back)
@@ -186,11 +191,13 @@ private fun Home(
     library: Library,
     serviceOn: Boolean,
     pack: ReadyPack?,
+    hostPack: ReadyPack?,
     onSetup: () -> Unit,
     onTry: () -> Unit,
     onEdit: (Snippet?) -> Unit,
     onSaveCopied: () -> Unit,
     onAnswers: () -> Unit,
+    onHostAnswers: () -> Unit,
     onSettings: () -> Unit,
     onPay: () -> Unit,
 ) {
@@ -241,6 +248,14 @@ private fun Home(
                     Panel(Modifier.padding(horizontal = 8.dp, vertical = 12.dp).clip(RoundedCornerShape(20.dp)).clickable(onClick = onAnswers).testTag("ready_answers")) {
                         Head(pack.title)
                         Soft(pack.row)
+                    }
+                }
+            }
+            if (!shelf.hostAnswersAdded && hostPack != null && query.isBlank() && activeFolder.isEmpty()) {
+                item(key = "ready_host_answers") {
+                    Panel(Modifier.padding(horizontal = 8.dp, vertical = 6.dp).clip(RoundedCornerShape(20.dp)).clickable(onClick = onHostAnswers).testTag("ready_host_answers")) {
+                        Head(hostPack.title)
+                        Soft(hostPack.row)
                     }
                 }
             }
