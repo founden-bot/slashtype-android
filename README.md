@@ -1,6 +1,7 @@
 # Slashtype for Android
 
 Type a keyword such as `/addr` in any app and it becomes the text you saved, with the keyboard you already use.
+Or type with a keyboard whose keys are your texts (`SnippetKeyboard.kt`, from 1.2.0): it needs no Accessibility permission.
 Kotlin and Jetpack Compose, Android 8 and later. The website is https://slashtype.co/android.
 
 - **Rules** (`KeywordRule.kt`, `Placeholders.kt`): the same as Slashtype on the Mac, Windows and the iPhone.

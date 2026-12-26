@@ -1,14 +1,17 @@
 """The Google Play page in every language, checked against Play's lengths: python3 store/listing.py writes listing.json."""
 import json, pathlib
 L = {
-"en-US": ("Text Expander & Auto Paste", "Text shortcuts and canned replies: type /addr, Slashtype pastes the whole text.",
+"en-US": ("Text Expander & Paste Keyboard", "Text shortcuts and canned replies: type /addr, Slashtype pastes the whole text.",
 """Stop typing the same things, and stop looking for them to copy. Save a text once, give it a keyword such as /addr, and type that keyword in any app: the whole text is pasted in its place at once.
 
 COPY ONCE, PASTE ALWAYS
 Copy a text, save it in Slashtype, and from then on its keyword pastes it. The clipboard forgets what you copied before. Slashtype keeps it until you delete it.
 
 ON THE KEYBOARD YOU ALREADY USE
-Slashtype is not a keyboard. It works beside Gboard, SwiftKey, Samsung Keyboard or any other, so your autocorrect, languages and swipe typing stay as they are.
+Slashtype works beside Gboard, SwiftKey, Samsung Keyboard or any other, so your autocorrect, languages and swipe typing stay as they are.
+
+A KEYBOARD WITH YOUR TEXTS
+Each text is a key: one tap types it. No Accessibility permission needed, and one key brings your own keyboard back.
 
 FOR EVERYTHING YOU TYPE TWICE
 Your address. Payment details. A booking link. Quick replies to the questions you get every day. Canned messages, templates, a sign-off of three lines. Save it once, with every line in its place.
@@ -41,7 +44,10 @@ EINMAL KOPIEREN, IMMER WIEDER EINFÜGEN
 Kopiere einen Text, speichere ihn in Slashtype, und ab dann fügt sein Kürzel ihn ein. Die Zwischenablage vergisst, was du vorher kopiert hast. Slashtype behält es, bis du es löschst.
 
 MIT DER TASTATUR, DIE DU SCHON NUTZT
-Slashtype ist keine Tastatur. Es arbeitet neben Gboard, SwiftKey, der Samsung-Tastatur oder jeder anderen. Autokorrektur, Sprachen und Wischen bleiben, wie sie sind.
+Slashtype arbeitet neben Gboard, SwiftKey, der Samsung-Tastatur oder jeder anderen. Autokorrektur, Sprachen und Wischen bleiben, wie sie sind.
+
+EINE TASTATUR MIT DEINEN TEXTEN
+Jeder Text ist eine Taste: einmal tippen, und er steht da. Ganz ohne Bedienungshilfen, und eine Taste holt deine eigene Tastatur zurück.
 
 FÜR ALLES, WAS DU ZWEIMAL TIPPST
 Deine Adresse. Zahlungsdaten. Ein Buchungslink. Die Antwort, die du zehnmal am Tag schickst. Ein Gruß in drei Zeilen. Einmal speichern, jede Zeile an ihrem Platz.
@@ -71,7 +77,10 @@ COPIER UNE FOIS, COLLER TOUJOURS
 Copiez un texte, enregistrez-le dans Slashtype, et son mot-clé suffit ensuite pour le coller. Le presse-papiers oublie ce que vous aviez copié avant. Slashtype le garde jusqu'à ce que vous le supprimiez.
 
 SUR LE CLAVIER QUE VOUS UTILISEZ DÉJÀ
-Slashtype n'est pas un clavier. Il fonctionne à côté de Gboard, SwiftKey, du clavier Samsung ou d'un autre. Correction automatique, langues et saisie glissée restent telles quelles.
+Slashtype fonctionne à côté de Gboard, SwiftKey, du clavier Samsung ou d'un autre. Correction automatique, langues et saisie glissée restent telles quelles.
+
+UN CLAVIER AVEC VOS TEXTES
+Chaque texte est une touche : un appui l'écrit. Sans l'autorisation d'accessibilité, et une touche ramène votre propre clavier.
 
 POUR TOUT CE QUE VOUS TAPEZ DEUX FOIS
 Votre adresse. Vos coordonnées de paiement. Un lien de réservation. La réponse envoyée dix fois par jour. Une formule de fin sur trois lignes. Enregistrez une fois, chaque ligne à sa place.
@@ -101,7 +110,10 @@ COPIAR UNA VEZ, PEGAR SIEMPRE
 Copia un texto, guárdalo en Slashtype y desde entonces su palabra clave lo pega. El portapapeles olvida lo que copiaste antes. Slashtype lo guarda hasta que lo borres.
 
 CON EL TECLADO QUE YA USAS
-Slashtype no es un teclado. Funciona junto a Gboard, SwiftKey, el teclado de Samsung o cualquier otro. La autocorrección, los idiomas y la escritura deslizando siguen igual.
+Slashtype funciona junto a Gboard, SwiftKey, el teclado de Samsung o cualquier otro. La autocorrección, los idiomas y la escritura deslizando siguen igual.
+
+UN TECLADO CON TUS TEXTOS
+Cada texto es una tecla: un toque lo escribe. No necesita el permiso de accesibilidad, y una tecla te devuelve tu teclado.
 
 PARA TODO LO QUE ESCRIBES DOS VECES
 Tu dirección. Los datos de pago. Un enlace para reservar. La respuesta que envías diez veces al día. Una despedida de tres líneas. Guárdalo una vez, con cada línea en su sitio.
@@ -131,7 +143,10 @@ COPIAR UMA VEZ, COLAR SEMPRE
 Copie um texto, salve no Slashtype e, a partir daí, a palavra-chave cola tudo. A área de transferência esquece o que você copiou antes. O Slashtype guarda até você apagar.
 
 NO TECLADO QUE VOCÊ JÁ USA
-O Slashtype não é um teclado. Ele funciona ao lado do Gboard, SwiftKey, teclado Samsung ou qualquer outro. Correção automática, idiomas e digitação deslizando continuam iguais.
+O Slashtype funciona ao lado do Gboard, SwiftKey, teclado Samsung ou qualquer outro. Correção automática, idiomas e digitação deslizando continuam iguais.
+
+UM TECLADO COM SEUS TEXTOS
+Cada texto é uma tecla: um toque escreve tudo. Não precisa da permissão de acessibilidade, e uma tecla traz seu teclado de volta.
 
 PARA TUDO O QUE VOCÊ DIGITA DUAS VEZES
 Seu endereço. Dados de pagamento, a chave Pix. Um link de agendamento. A resposta que você envia dez vezes por dia. Uma despedida de três linhas. Salve uma vez, com cada linha no lugar.
@@ -161,7 +176,10 @@ COPIA UNA VOLTA, INCOLLA SEMPRE
 Copia un testo, salvalo in Slashtype e da quel momento la sua parola chiave lo incolla. Gli appunti dimenticano ciò che avevi copiato prima. Slashtype lo conserva finché non lo elimini.
 
 CON LA TASTIERA CHE GIÀ USI
-Slashtype non è una tastiera. Funziona accanto a Gboard, SwiftKey, alla tastiera Samsung o a qualsiasi altra. Correzione automatica, lingue e scrittura a scorrimento restano come sono.
+Slashtype funziona accanto a Gboard, SwiftKey, alla tastiera Samsung o a qualsiasi altra. Correzione automatica, lingue e scrittura a scorrimento restano come sono.
+
+UNA TASTIERA CON I TUOI TESTI
+Ogni testo è un tasto: un tocco lo scrive. Non serve il permesso di accessibilità, e un tasto riporta la tua tastiera.
 
 PER TUTTO CIÒ CHE SCRIVI DUE VOLTE
 Il tuo indirizzo. I dati per il pagamento, l'IBAN. Un link per prenotare. La risposta che mandi dieci volte al giorno. Una firma di tre righe. Salvalo una volta, con ogni riga al suo posto.
@@ -184,14 +202,17 @@ USI SLASHTYPE SU UN MAC O UN PC WINDOWS?
 Collega la tua raccolta nelle impostazioni e gli stessi testi funzionano sul telefono. È facoltativo.
 
 Domande? hello@slashtype.co"""),
-"nl-NL": ("Copy Paste Tekst & Sneltekst", "Vaste teksten en snelle antwoorden: typ /addr en Slashtype plakt de hele tekst.",
+"nl-NL": ("Copy Paste Keyboard, Sneltekst", "Vaste teksten en snelle antwoorden: typ /addr en Slashtype plakt de hele tekst.",
 """Typ niet steeds hetzelfde. Bewaar een tekst één keer, geef hem een korte sneltekst zoals /addr en typ die in een willekeurige app: meteen staat je hele tekst er.
 
 EÉN KEER KOPIËREN, ALTIJD PLAKKEN
 Kopieer een tekst, bewaar hem in Slashtype en vanaf dan plakt zijn trefwoord hem. Het klembord vergeet wat je eerder kopieerde. Slashtype bewaart het tot je het verwijdert.
 
 MET HET TOETSENBORD DAT JE AL GEBRUIKT
-Slashtype is geen toetsenbord. Het werkt naast Gboard, SwiftKey, het Samsung-toetsenbord of elk ander. Autocorrectie, talen en vegend typen blijven zoals ze zijn.
+Slashtype werkt naast Gboard, SwiftKey, het Samsung-toetsenbord of elk ander. Autocorrectie, talen en vegend typen blijven zoals ze zijn.
+
+EEN TOETSENBORD MET JE TEKSTEN
+Elke tekst is een toets: één tik typt hem. Zonder toegankelijkheidsrecht, en met één toets heb je je eigen toetsenbord terug.
 
 VOOR ALLES WAT JE TWEE KEER TYPT
 Je adres. Je rekeningnummer. Een link om een afspraak te maken. Het antwoord dat je tien keer per dag stuurt. Een groet van drie regels. Bewaar het één keer, met elke regel op zijn plek.
@@ -215,17 +236,20 @@ Koppel je bibliotheek in de instellingen en dezelfde teksten werken op je telefo
 
 Vragen? hello@slashtype.co"""),
 }
-SAME = {"en-GB": "en-US", "en-CA": "en-US", "en-AU": "en-US", "es-419": "es-ES", "es-US": "es-ES", "fr-CA": "fr-FR"}
+# English in seven countries says the same under three names, each a search people type (26 Dec 2026): which brings more
+# people is read per country in the Console.
+NAMED = {"en-GB": "Auto Paste Keyboard & Snippets", "en-CA": "Auto Paste Keyboard & Snippets", "en-AU": "Auto Paste Keyboard & Snippets", "en-IN": "Copy Paste Keyboard & Snippets", "en-SG": "Copy Paste Keyboard & Snippets", "en-ZA": "Copy Paste Keyboard & Snippets"}
+SAME = {"en-GB": "en-US", "en-CA": "en-US", "en-AU": "en-US", "en-IN": "en-US", "en-SG": "en-US", "en-ZA": "en-US", "es-419": "es-ES", "es-US": "es-ES", "fr-CA": "fr-FR"}
 PRODUCT = {"en-US": ("Unlimited snippets", "No limit on snippets, paid once"), "de-DE": ("Unbegrenzt viele Texte", "Keine Grenze für Texte, einmal bezahlt"), "fr-FR": ("Textes illimités", "Aucune limite de textes, un seul paiement"),
  "es-ES": ("Textos ilimitados", "Sin límite de textos, un solo pago"), "pt-BR": ("Textos ilimitados", "Sem limite de textos, um só pagamento"), "it-IT": ("Testi illimitati", "Nessun limite ai testi, un solo pagamento"), "nl-NL": ("Onbeperkt teksten", "Geen limiet op teksten, één keer betalen")}
 NEWS = {
- "en-US": "New in 1.2: ready-made wishes for New Year. When the time comes they are on the first screen: add six with one tap, then send each by typing its keyword.",
- "de-DE": "Neu in 1.2: fertige Neujahrsgrüße. Zur passenden Zeit stehen sie auf dem ersten Bildschirm: sechs mit einem Tipp hinzufügen, dann jeden mit seinem Kürzel verschicken.",
- "fr-FR": "Nouveau en 1.2 : des vœux prêts à envoyer pour le Nouvel An. Le moment venu, ils sont sur le premier écran : ajoutez-en six d'un geste, puis tapez le mot-clé de chacun.",
- "es-ES": "Nuevo en 1.2: felicitaciones listas para Año Nuevo. Cuando llega el momento están en la primera pantalla: añade seis con un toque y envía cada una con su palabra clave.",
- "pt-BR": "Novo na 1.2: mensagens prontas de Ano Novo. Na época certa, elas aparecem na primeira tela: adicione seis com um toque e envie cada uma digitando sua palavra-chave.",
- "it-IT": "Novità in 1.2: auguri già pronti per Capodanno. Al momento giusto sono nella prima schermata: aggiungine sei con un tocco e invia ognuno con la sua parola chiave.",
- "nl-NL": "Nieuw in 1.2: kant-en-klare nieuwjaarswensen. Op het juiste moment staan ze op het eerste scherm: voeg er zes toe met één tik en verstuur ze met hun trefwoord.",
+ "en-US": "New in 1.2: ready-made wishes for New Year. When the time comes they are on the first screen: add six with one tap, then send each by typing its keyword.\nA keyboard with your texts. Each text is a key: one tap types it. No Accessibility permission needed, and one key brings your own keyboard back.",
+ "de-DE": "Neu in 1.2: fertige Neujahrsgrüße. Zur passenden Zeit stehen sie auf dem ersten Bildschirm: sechs mit einem Tipp hinzufügen, dann jeden mit seinem Kürzel verschicken.\nEine Tastatur mit deinen Texten. Jeder Text ist eine Taste: einmal tippen, und er steht da. Ganz ohne Bedienungshilfen, und eine Taste holt deine eigene Tastatur zurück.",
+ "fr-FR": "Nouveau en 1.2 : des vœux prêts à envoyer pour le Nouvel An. Le moment venu, ils sont sur le premier écran : ajoutez-en six d'un geste, puis tapez le mot-clé de chacun.\nUn clavier avec vos textes. Chaque texte est une touche : un appui l'écrit. Sans l'autorisation d'accessibilité, et une touche ramène votre propre clavier.",
+ "es-ES": "Nuevo en 1.2: felicitaciones listas para Año Nuevo. Cuando llega el momento están en la primera pantalla: añade seis con un toque y envía cada una con su palabra clave.\nUn teclado con tus textos. Cada texto es una tecla: un toque lo escribe. No necesita el permiso de accesibilidad, y una tecla te devuelve tu teclado.",
+ "pt-BR": "Novo na 1.2: mensagens prontas de Ano Novo. Na época certa, elas aparecem na primeira tela: adicione seis com um toque e envie cada uma digitando sua palavra-chave.\nUm teclado com seus textos. Cada texto é uma tecla: um toque escreve tudo. Não precisa da permissão de acessibilidade, e uma tecla traz seu teclado de volta.",
+ "it-IT": "Novità in 1.2: auguri già pronti per Capodanno. Al momento giusto sono nella prima schermata: aggiungine sei con un tocco e invia ognuno con la sua parola chiave.\nUna tastiera con i tuoi testi. Ogni testo è un tasto: un tocco lo scrive. Non serve il permesso di accessibilità, e un tasto riporta la tua tastiera.",
+ "nl-NL": "Nieuw in 1.2: kant-en-klare nieuwjaarswensen. Op het juiste moment staan ze op het eerste scherm: voeg er zes toe met één tik en verstuur ze met hun trefwoord.\nEen toetsenbord met je teksten. Elke tekst is een toets: één tik typt hem. Zonder toegankelijkheidsrecht, en met één toets heb je je eigen toetsenbord terug.",
 }
 CAPTIONED = list(L)
 # Every other language is a file of its own, store/words/<Play's code>.json, with what the store's pictures say beside it.
@@ -240,7 +264,7 @@ SAMPLES = {APP.get(l, l.split("-")[0]): json.loads((pathlib.Path(__file__).with_
 (assets / "samples.json").write_text(json.dumps(SAMPLES, ensure_ascii=False, indent=1) + "\n")
 out = {}
 for lang, src in {**{k: k for k in L}, **SAME}.items():
-    t, s, f = L[src]
+    t, s, f = L[src]; t = NAMED.get(lang, t)
     assert len(t) <= 30 and len(s) <= 80 and len(f) <= 4000, (lang, len(t), len(s), len(f))
     assert len(PRODUCT[src][0]) <= 55 and len(PRODUCT[src][1]) <= 80
     out[lang] = {"title": t, "shortDescription": s, "fullDescription": f, "releaseNotes": NEWS[src], "product": {"title": PRODUCT[src][0], "description": PRODUCT[src][1]}}
