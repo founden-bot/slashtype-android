@@ -61,6 +61,7 @@ jobs:
           tar cf walk.tar walk
       - run: gh release upload "build-${{ inputs.build }}" walk.tar --clobber
         env: { GH_TOKEN: '${{ github.token }}' }
+      - run: '! grep -q "^FAILURES" result.txt'
   pictures:
     if: ${{ startsWith(inputs.only, 'Pictures') }}
     runs-on: ubuntu-24.04

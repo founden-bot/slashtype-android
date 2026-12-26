@@ -132,7 +132,8 @@ class Walk {
         val before = library.shelf
         library.change { before.copy(agreed = false, snippets = before.snippets.map { if (it.keyword in setOf("/meet", "/sig", "/pay")) it.copy(folder = "Work") else it }) }
         home(); pause(); shot("b1-home"); find(By.res("board")).click(); pause(3000); shot("b2-list")
-        (phone.findObject(By.text("Slashtype")) ?: phone.findObject(By.textContains("Slashtype")))?.click(); pause(2500); shot("b3-warned")
+        // The switch at the end of our row; Android then says what any keyboard could read.
+        phone.findObject(By.text("Slashtype"))?.let { phone.click(phone.displayWidth - 110, it.visibleCenter.y) }; pause(2500); shot("b3-warned")
         for (i in 0..1) { phone.findObject(By.text("OK"))?.click(); pause(2000) }
         shot("b4-on"); shell("input keyevent BACK"); pause(); home(); pause(); shot("b5-ready")
         android.util.Log.i("TYPED", "keyboards: " + shell("ime list -s").replace("\n", " "))
