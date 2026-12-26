@@ -60,7 +60,7 @@ fun SlashtypeTheme(content: @Composable () -> Unit) = MaterialTheme(if (isSystem
 
 private const val HOME = "home"; private const val SETUP = "setup"; private const val TRY = "try"
 private const val EDIT = "edit"; private const val SETTINGS = "settings"; private const val PAY = "pay"
-private const val ANSWERS = "answers"
+private const val ANSWERS = "answers"; private const val WISHES = "wishes"
 
 @Composable
 fun App(activity: MainActivity) {
@@ -68,6 +68,7 @@ fun App(activity: MainActivity) {
     val cloud = remember { Cloud.of(activity) }
     val shop = remember { Shop.of(activity) }
     val pack = remember { ReadyAnswers.load(activity) }
+    val occasion = remember { Occasion.load(activity) }
     val scope = rememberCoroutineScope()
     var trail by rememberSaveable { mutableStateOf(listOf(HOME)) }
     var editing by rememberSaveable { mutableStateOf<String?>(null) }
@@ -93,7 +94,7 @@ fun App(activity: MainActivity) {
 
     Surface(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }, color = MaterialTheme.colorScheme.background) {
         when (trail.last()) {
-            HOME -> Home(library, activity.typingOn, pack, onSetup = { go(SETUP) }, onTry = { go(TRY) }, onEdit = { edit(it) }, onSaveCopied = ::saveCopied, onAnswers = { go(ANSWERS) }, onSettings = { go(SETTINGS) }, onPay = { go(PAY) })
+            HOME -> Home(library, activity.typingOn, pack, occasion?.takeIf { it.key != shelf.wishesAdded }?.pack, onWishes = { go(WISHES) }, onSetup = { go(SETUP) }, onTry = { go(TRY) }, onEdit = { edit(it) }, onSaveCopied = ::saveCopied, onAnswers = { go(ANSWERS) }, onSettings = { go(SETTINGS) }, onPay = { go(PAY) })
             SETUP -> Setup(shelf.agreed, onAgree = { library.change { it.copy(agreed = true) }; activity.openAccessibilitySettings() }, onPrivacy = { activity.web("${Cloud.SITE}/legal/privacy") }, onBack = ::back)
             TRY -> TryIt(shelf, ::back)
             EDIT -> Editor(library, shelf.snippets.firstOrNull { it.id == editing }, draft, onBack = ::back, onSave = { s, isNew ->
@@ -102,6 +103,10 @@ fun App(activity: MainActivity) {
             }, onDelete = { library.delete(it); back() })
             ANSWERS -> if (pack != null) AnswersScreen(pack, shelf, onBack = ::back, onPay = { go(PAY) }, onAdd = { chosen ->
                 library.addAnswers(chosen); back()
+                if (cloud.connected) scope.launch { chosen.forEach { cloud.add(it) } }
+            }) else back()
+            WISHES -> if (occasion != null) AnswersScreen(occasion.pack, shelf, onBack = ::back, onPay = { go(PAY) }, onAdd = { chosen ->
+                library.addAnswers(chosen, occasion.key); back()
                 if (cloud.connected) scope.launch { chosen.forEach { cloud.add(it) } }
             }) else back()
             SETTINGS -> SettingsScreen(activity, library, cloud, shop, onSetup = { go(SETUP) }, onPay = { go(PAY) }, onBack = ::back)
@@ -186,6 +191,8 @@ private fun Home(
     library: Library,
     serviceOn: Boolean,
     pack: ReadyPack?,
+    wishes: ReadyPack?,
+    onWishes: () -> Unit,
     onSetup: () -> Unit,
     onTry: () -> Unit,
     onEdit: (Snippet?) -> Unit,
@@ -232,6 +239,13 @@ private fun Home(
                     OutlinedButton(onSaveCopied, Modifier.fillMaxWidth().testTag("save_copied"), shape = RoundedCornerShape(14.dp)) {
                         Text(stringResource(R.string.save_copied))
                     }
+                }
+            }
+            // At its time of year, above the list: the day itself will not wait.
+            if (wishes != null && query.isBlank() && activeFolder.isEmpty()) item(key = "wishes") {
+                Panel(Modifier.padding(horizontal = 8.dp).padding(bottom = 12.dp).clip(RoundedCornerShape(20.dp)).clickable(onClick = onWishes).testTag("wishes")) {
+                    Head(wishes.title)
+                    Soft(wishes.row)
                 }
             }
             items(mine, key = { it.id }) { s -> SnippetRow(s) { onEdit(s) }; HorizontalDivider(Modifier.padding(horizontal = 14.dp), color = MaterialTheme.colorScheme.outlineVariant) }

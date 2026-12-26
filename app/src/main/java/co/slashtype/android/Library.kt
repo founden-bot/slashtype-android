@@ -26,6 +26,8 @@ class Library private constructor(private val context: Context) {
         val typed: Int = 0,
         val askedToRate: Boolean = false,
         val answersAdded: Boolean = false,
+        /** The last occasion whose wishes were added (Occasion.Offer.key). */
+        val wishesAdded: String = "",
     ) {
         /** Everything that can be typed: the phone's own first, and one snippet per keyword. */
         val all: List<Snippet> by lazy { (snippets + synced).distinctBy { it.keyword } }
@@ -52,10 +54,11 @@ class Library private constructor(private val context: Context) {
     }
 
     fun put(s: Snippet) = change { l -> l.copy(snippets = if (l.snippets.any { it.id == s.id }) l.snippets.map { if (it.id == s.id) s else it } else listOf(s) + l.snippets) }
-    fun addAnswers(list: List<Snippet>) = change { l ->
+    /** The buyers' replies, or an occasion's wishes. */
+    fun addAnswers(list: List<Snippet>, occasion: String? = null) = change { l ->
         val have = l.snippets.mapTo(HashSet()) { it.keyword }
         val fresh = list.filter { it.keyword !in have }
-        l.copy(snippets = fresh + l.snippets, answersAdded = true)
+        l.copy(snippets = fresh + l.snippets, answersAdded = l.answersAdded || occasion == null, wishesAdded = occasion ?: l.wishesAdded)
     }
     fun delete(s: Snippet) = change { l -> l.copy(snippets = l.snippets.filter { it.id != s.id }) }
 
@@ -64,14 +67,14 @@ class Library private constructor(private val context: Context) {
             ?: return Shelf(snippets = starters(context), agreed = agreement.exists())
         return Shelf(
             Snippet.list(o.optJSONArray("snippets")), Snippet.list(o.optJSONArray("synced")),
-            o.optBoolean("unlimited"), agreement.exists(), o.optBoolean("bar", true), o.optInt("typed"), o.optBoolean("askedToRate"), o.optBoolean("answersAdded"),
+            o.optBoolean("unlimited"), agreement.exists(), o.optBoolean("bar", true), o.optInt("typed"), o.optBoolean("askedToRate"), o.optBoolean("answersAdded"), o.optString("wishesAdded"),
         )
     }
 
     private fun write(l: Shelf) {
         fun list(s: List<Snippet>) = JSONArray().also { a -> s.forEach { a.put(it.json()) } }
         val o = JSONObject().put("snippets", list(l.snippets)).put("synced", list(l.synced))
-            .put("unlimited", l.unlimited).put("bar", l.bar).put("typed", l.typed).put("askedToRate", l.askedToRate).put("answersAdded", l.answersAdded)
+            .put("unlimited", l.unlimited).put("bar", l.bar).put("typed", l.typed).put("askedToRate", l.askedToRate).put("answersAdded", l.answersAdded).put("wishesAdded", l.wishesAdded)
         val out = file.startWrite()
         try { out.write(o.toString().toByteArray()); file.finishWrite(out) } catch (e: Exception) { file.failWrite(out); throw e }
     }

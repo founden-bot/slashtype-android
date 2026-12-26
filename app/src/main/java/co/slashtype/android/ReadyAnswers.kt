@@ -23,7 +23,10 @@ object ReadyAnswers {
         val code = lang.lowercase(Locale.ROOT).substringBefore('-').substringBefore('_')
         if (code !in supported) return null
         val root = runCatching { JSONObject(raw) }.getOrNull() ?: return null
-        val o = root.optJSONObject(code) ?: return null
+        return root.optJSONObject(code)?.let(::pack)
+    }
+
+    fun pack(o: JSONObject): ReadyPack? {
         val arr = o.optJSONArray("answers") ?: return null
         val items = (0 until arr.length()).mapNotNull { i ->
             val a = arr.optJSONObject(i) ?: return@mapNotNull null

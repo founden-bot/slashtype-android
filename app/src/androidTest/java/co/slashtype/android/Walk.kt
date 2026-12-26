@@ -12,7 +12,9 @@ import androidx.test.uiautomator.Configurator
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -108,6 +110,21 @@ class Walk {
         shell("settings delete secure enabled_accessibility_services"); pause(500)
         shell("settings put secure enabled_accessibility_services ${app.packageName}/co.slashtype.android.TypeService"); shell("settings put secure accessibility_enabled 1")
         library.change { it.copy(agreed = true) }; pause(); state()
+    }
+
+    /** The wishes of this time of year, each language's own: on the first screen, on their page, then in the library. */
+    @Test fun wishes() {
+        val before = library.shelf
+        for (l in listOf("en", "de", "ja", "ko", "ar", "th", "zh-TW", "ru")) {
+            shell("cmd locale set-app-locales ${app.packageName} --user 0 --locales $l"); pause(1200)
+            library.change { before.copy(snippets = before.snippets.take(3), agreed = true, wishesAdded = "") }
+            home(); pause(); shot("w1-$l")
+            find(By.res("wishes")).click(); pause(); shot("w2-$l")
+            find(By.res("add_answers")).click(); pause(); shot("w3-$l")
+            assertNull("offered once", phone.findObject(By.res("wishes")))
+            assertEquals(9, library.shelf.snippets.size)
+        }
+        shell("cmd locale set-app-locales ${app.packageName} --user 0 --locales en"); library.change { before }; pause()
     }
 
     @Test fun pictures() {

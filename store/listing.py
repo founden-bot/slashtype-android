@@ -198,13 +198,13 @@ SAME = {"en-GB": "en-US", "en-CA": "en-US", "en-AU": "en-US", "es-419": "es-ES",
 PRODUCT = {"en-US": ("Unlimited snippets", "No limit on snippets, paid once"), "de-DE": ("Unbegrenzt viele Texte", "Keine Grenze für Texte, einmal bezahlt"), "fr-FR": ("Textes illimités", "Aucune limite de textes, un seul paiement"),
  "es-ES": ("Textos ilimitados", "Sin límite de textos, un solo pago"), "pt-BR": ("Textos ilimitados", "Sem limite de textos, um só pagamento"), "it-IT": ("Testi illimitati", "Nessun limite ai testi, un solo pagamento"), "nl-NL": ("Onbeperkt teksten", "Geen limiet op teksten, één keer betalen")}
 NEWS = {
- "en-US": "New in 1.1: folders to group your snippets (also in Quick Settings), one-tap Save what you copied, and eight ready buyer replies for people who sell online.",
- "de-DE": "Neu in 1.1: Ordner für deine Textbausteine, Kopiertes mit einem Tipp speichern und acht fertige Antworten für alle, die online verkaufen.",
- "fr-FR": "Nouveau en 1.1 : dossiers pour ranger vos textes, enregistrer un texte copié en un geste et huit réponses prêtes pour ceux qui vendent en ligne.",
- "es-ES": "Nuevo en 1.1: carpetas para ordenar tus textos, guardar lo copiado con un toque y ocho respuestas listas para quienes venden por internet.",
- "pt-BR": "Novo na 1.1: pastas para organizar seus textos e salvar o que você copiou com um toque.",
- "it-IT": "Novità in 1.1: cartelle per ordinare i tuoi testi, salva ciò che hai copiato con un tocco e otto risposte pronte per chi vende online.",
- "nl-NL": "Nieuw in 1.1: mappen voor je teksten, gekopieerde tekst met één tik bewaren en acht kant-en-klare antwoorden voor wie online verkoopt.",
+ "en-US": "New in 1.2: ready-made wishes for New Year. When the time comes they are on the first screen: add six with one tap, then send each by typing its keyword.",
+ "de-DE": "Neu in 1.2: fertige Neujahrsgrüße. Zur passenden Zeit stehen sie auf dem ersten Bildschirm: sechs mit einem Tipp hinzufügen, dann jeden mit seinem Kürzel verschicken.",
+ "fr-FR": "Nouveau en 1.2 : des vœux prêts à envoyer pour le Nouvel An. Le moment venu, ils sont sur le premier écran : ajoutez-en six d'un geste, puis tapez le mot-clé de chacun.",
+ "es-ES": "Nuevo en 1.2: felicitaciones listas para Año Nuevo. Cuando llega el momento están en la primera pantalla: añade seis con un toque y envía cada una con su palabra clave.",
+ "pt-BR": "Novo na 1.2: mensagens prontas de Ano Novo. Na época certa, elas aparecem na primeira tela: adicione seis com um toque e envie cada uma digitando sua palavra-chave.",
+ "it-IT": "Novità in 1.2: auguri già pronti per Capodanno. Al momento giusto sono nella prima schermata: aggiungine sei con un tocco e invia ognuno con la sua parola chiave.",
+ "nl-NL": "Nieuw in 1.2: kant-en-klare nieuwjaarswensen. Op het juiste moment staan ze op het eerste scherm: voeg er zes toe met één tik en verstuur ze met hun trefwoord.",
 }
 CAPTIONED = list(L)
 # Every other language is a file of its own, store/words/<Play's code>.json, with what the store's pictures say beside it.

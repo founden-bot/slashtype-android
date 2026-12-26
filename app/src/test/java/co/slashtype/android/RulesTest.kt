@@ -145,4 +145,35 @@ class RulesTest {
         assertEquals(0, ReadyAnswers.maxSelectable(unlimited = false, existingCount = 10, packSize = 8))
         assertEquals(8, ReadyAnswers.maxSelectable(unlimited = true, existingCount = 10, packSize = 8))
     }
+
+    /** The wishes: complete in every language, no keyword that starts another, each at its own time of year. */
+    @Test fun wishesAtTheirTime() {
+        val raw = java.io.File("src/main/assets/occasions.json").readText()
+        val all = org.json.JSONArray(raw)
+        for (i in 0 until all.length()) {
+            val words = all.getJSONObject(i).getJSONObject("words")
+            for (language in words.keys()) {
+                val pack = ReadyAnswers.pack(words.getJSONObject(language))!!
+                assertEquals(language, 6, pack.answers.size)
+                for (a in pack.answers) {
+                    assertTrue("$language ${a.keyword}", a.keyword.startsWith("/") && a.keyword.length in 2..16 && a.keyword.none { it.isWhitespace() })
+                    assertTrue("$language ${a.keyword} starts another", pack.answers.none { it !== a && it.keyword.startsWith(a.keyword) })
+                }
+            }
+        }
+        fun offer(day: String, language: String) = Occasion.on(java.time.LocalDate.parse(day), language, raw)?.key
+        assertNull(offer("2026-12-17", "en"))
+        assertEquals("newyear-2027", offer("2026-12-28", "en"))
+        assertEquals("newyear-2027", offer("2027-01-14", "ko"))
+        assertNull(offer("2027-01-15", "ko"))
+        assertEquals("lunar-2027", offer("2027-02-06", "zh-Hant"))
+        assertNull(offer("2027-02-06", "en"))
+        assertEquals("eid-2027", offer("2027-03-10", "tr"))
+        assertEquals("newyear-2028", offer("2027-12-20", "de"))
+        assertNull(offer("2026-12-28", "he"))
+        assertEquals("zh-Hant", Occasion.code(java.util.Locale.forLanguageTag("zh-TW")))
+        assertEquals("zh-Hans", Occasion.code(java.util.Locale.forLanguageTag("zh-CN")))
+        assertEquals("pt-BR", Occasion.code(java.util.Locale.forLanguageTag("pt-BR")))
+        assertEquals("id", Occasion.code(java.util.Locale.forLanguageTag("id-ID")))
+    }
 }
