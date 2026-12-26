@@ -111,4 +111,13 @@
     <string name="folder_all">全部</string>
     <string name="save_copied">保存已复制的内容</string>
     <string name="clipboard_empty">当前没有已复制的内容。</string>
+    <string name="board_title">装着你常用语的键盘</string>
+    <string name="board_text">每条常用语就是一个键，点一下就输入。不需要无障碍权限，按一个键就能切回你自己的键盘。</string>
+    <string name="board_on">开启键盘</string>
+    <string name="board_ready">已开启。打字时，点屏幕底部的小键盘图标，选择 Slashtype。</string>
+    <string name="board_choose">现在选择</string>
+    <string name="key_own">你自己的键盘</string>
+    <string name="key_space">空格</string>
+    <string name="key_return">换行</string>
+    <string name="key_erase">删除</string>
 </resources>

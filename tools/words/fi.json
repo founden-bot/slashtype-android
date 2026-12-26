@@ -108,5 +108,14 @@
  "folder": "Kansio (valinnainen)",
  "folder_all": "Kaikki",
  "save_copied": "Tallenna kopioitu teksti",
- "clipboard_empty": "Mitään ei ole kopioitu juuri nyt."
+ "clipboard_empty": "Mitään ei ole kopioitu juuri nyt.",
+ "board_title": "Näppäimistö, jossa on omat tekstisi",
+ "board_text": "Jokainen teksti on näppäin: yksi napautus kirjoittaa sen. Esteettömyyslupaa ei tarvita, ja yhdellä näppäimellä saat oman näppäimistösi takaisin.",
+ "board_on": "Ota näppäimistö käyttöön",
+ "board_ready": "Se on käytössä. Valitse Slashtype kirjoittaessasi pienestä näppäimistökuvakkeesta näytön alareunassa.",
+ "board_choose": "Valitse se nyt",
+ "key_own": "Oma näppäimistösi",
+ "key_space": "Välilyönti",
+ "key_return": "Enter",
+ "key_erase": "Poista"
 }

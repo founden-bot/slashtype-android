@@ -108,5 +108,14 @@
  "folder": "Mapp (valfritt)",
  "folder_all": "Alla",
  "save_copied": "Spara det du kopierade",
- "clipboard_empty": "Inget är kopierat just nu."
+ "clipboard_empty": "Inget är kopierat just nu.",
+ "board_title": "Ett tangentbord med dina texter",
+ "board_text": "Varje text är en tangent: ett tryck skriver den. Utan tillgänglighetsbehörighet, och en tangent tar tillbaka ditt eget tangentbord.",
+ "board_on": "Slå på tangentbordet",
+ "board_ready": "Det är på. Välj Slashtype medan du skriver, med den lilla tangentbordsikonen längst ner på skärmen.",
+ "board_choose": "Välj det nu",
+ "key_own": "Ditt eget tangentbord",
+ "key_space": "Mellanslag",
+ "key_return": "Retur",
+ "key_erase": "Radera"
 }

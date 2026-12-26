@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="snippet_keys" type="id" />
+    <item name="key_own" type="id" />
+    <item name="key_erase" type="id" />
+    <item name="key_return" type="id" />
+</resources>

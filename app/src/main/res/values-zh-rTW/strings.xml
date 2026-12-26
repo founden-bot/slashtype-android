@@ -111,4 +111,13 @@
     <string name="folder_all">全部</string>
     <string name="save_copied">儲存已複製的內容</string>
     <string name="clipboard_empty">目前沒有已複製的內容。</string>
+    <string name="board_title">裝著你常用文字的鍵盤</string>
+    <string name="board_text">每段文字就是一個鍵，點一下就輸入。不需要無障礙權限，按一個鍵就能切回你自己的鍵盤。</string>
+    <string name="board_on">開啟鍵盤</string>
+    <string name="board_ready">已開啟。打字時，點螢幕底部的小鍵盤圖示，選擇 Slashtype。</string>
+    <string name="board_choose">現在選擇</string>
+    <string name="key_own">你自己的鍵盤</string>
+    <string name="key_space">空白</string>
+    <string name="key_return">換行</string>
+    <string name="key_erase">刪除</string>
 </resources>

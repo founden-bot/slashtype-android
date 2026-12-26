@@ -127,6 +127,35 @@ class Walk {
         shell("cmd locale set-app-locales ${app.packageName} --user 0 --locales en"); library.change { before }; pause()
     }
 
+    /** The snippet keyboard as a person comes to it: offered on the first screen, switched on, chosen, used; then its look in other languages. */
+    @Test fun board() {
+        val before = library.shelf
+        library.change { before.copy(agreed = false, snippets = before.snippets.map { if (it.keyword in setOf("/meet", "/sig", "/pay")) it.copy(folder = "Work") else it }) }
+        home(); pause(); shot("b1-home"); find(By.res("board")).click(); pause(3000); shot("b2-list")
+        (phone.findObject(By.text("Slashtype")) ?: phone.findObject(By.textContains("Slashtype")))?.click(); pause(2500); shot("b3-warned")
+        for (i in 0..1) { phone.findObject(By.text("OK"))?.click(); pause(2000) }
+        shot("b4-on"); shell("input keyevent BACK"); pause(); home(); pause(); shot("b5-ready")
+        android.util.Log.i("TYPED", "keyboards: " + shell("ime list -s").replace("\n", " "))
+        val mine = "${app.packageName}/co.slashtype.android.SnippetKeyboard"; val own = shell("settings get secure default_input_method").trim()
+        shell("ime enable $mine"); home(); pause()
+        find(By.res("board")).click(); pause(2500); shot("b6-choose")
+        (phone.findObject(By.text("Slashtype")) ?: phone.findObject(By.textContains("Slashtype")))?.click(); pause(2500); shot("b7-tiles")
+        if (shell("settings get secure default_input_method").trim() != mine) { shell("ime set $mine"); pause(2500) }
+        find(By.desc("Insert Home address")).click(); pause(); shot("b8-typed")
+        android.util.Log.i("TYPED", "snippet keyboard, our own field -> " + find(By.res("field")).text.replace("\n", "\\n"))
+        find(By.text("Work")).click(); pause(); shot("b9-folder")
+        find(By.res(app.packageName, "key_own")).click(); pause(3000); shot("b10-own")
+        android.util.Log.i("TYPED", "after the first key: " + shell("settings get secure default_input_method").trim() + ", before: $own")
+        phone.pressBack(); shell("ime set $mine")
+        for (l in listOf("ar", "de", "ja", "ru", "th")) {
+            shell("cmd locale set-app-locales ${app.packageName} --user 0 --locales $l"); pause(1500); home(); pause(); shot("b11-$l")
+            find(By.res("board")).click(); pause(2500); shot("b12-$l")
+        }
+        shell("cmd locale set-app-locales ${app.packageName} --user 0 --locales en"); shell("cmd uimode night yes"); home(); pause(2000)
+        find(By.res("board")).click(); pause(2500); shot("b13-dark"); shell("cmd uimode night no")
+        shell("ime set $own"); shell("ime disable $mine"); library.change { before }
+    }
+
     @Test fun pictures() {
         on(); home(); pause(); shot("p1-home")
         find(By.text("Home address")).click(); pause(); shot("p2-editor"); phone.pressBack(); pause(500); if (phone.findObject(By.res("new")) == null) phone.pressBack()

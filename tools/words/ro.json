@@ -108,5 +108,14 @@
  "folder": "Dosar (opțional)",
  "folder_all": "Toate",
  "save_copied": "Salvează ce ai copiat",
- "clipboard_empty": "Nu este nimic copiat acum."
+ "clipboard_empty": "Nu este nimic copiat acum.",
+ "board_title": "O tastatură cu textele tale",
+ "board_text": "Fiecare text este o tastă: o atingere îl scrie. Fără permisiunea de accesibilitate, iar o tastă îți aduce înapoi tastatura ta.",
+ "board_on": "Activează tastatura",
+ "board_ready": "Este activată. Când scrii, alege Slashtype din pictograma mică de tastatură din partea de jos a ecranului.",
+ "board_choose": "Alege-o acum",
+ "key_own": "Tastatura ta",
+ "key_space": "Spațiu",
+ "key_return": "Enter",
+ "key_erase": "Șterge"
 }

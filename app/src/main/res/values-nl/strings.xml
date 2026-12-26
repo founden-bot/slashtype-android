@@ -111,4 +111,13 @@
     <string name="folder_all">Alle</string>
     <string name="save_copied">Bewaar wat je hebt gekopieerd</string>
     <string name="clipboard_empty">Er is nu niets gekopieerd.</string>
+    <string name="board_title">Een toetsenbord met je teksten</string>
+    <string name="board_text">Elke tekst is een toets: één tik typt hem. Zonder toegankelijkheidsrecht, en met één toets heb je je eigen toetsenbord terug.</string>
+    <string name="board_on">Toetsenbord aanzetten</string>
+    <string name="board_ready">Het staat aan. Kies Slashtype tijdens het typen met het kleine toetsenbordteken onderaan het scherm.</string>
+    <string name="board_choose">Nu kiezen</string>
+    <string name="key_own">Je eigen toetsenbord</string>
+    <string name="key_space">Spatie</string>
+    <string name="key_return">Enter</string>
+    <string name="key_erase">Wissen</string>
 </resources>

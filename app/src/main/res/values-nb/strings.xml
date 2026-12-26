@@ -111,4 +111,13 @@
     <string name="folder_all">Alle</string>
     <string name="save_copied">Lagre det du kopierte</string>
     <string name="clipboard_empty">Ingenting er kopiert akkurat nå.</string>
+    <string name="board_title">Et tastatur med tekstene dine</string>
+    <string name="board_text">Hver tekst er en tast: ett trykk skriver den. Uten tilgjengelighetstillatelse, og én tast henter tilbake ditt eget tastatur.</string>
+    <string name="board_on">Slå på tastaturet</string>
+    <string name="board_ready">Det er på. Velg Slashtype mens du skriver, med det lille tastaturikonet nederst på skjermen.</string>
+    <string name="board_choose">Velg det nå</string>
+    <string name="key_own">Ditt eget tastatur</string>
+    <string name="key_space">Mellomrom</string>
+    <string name="key_return">Enter</string>
+    <string name="key_erase">Slett</string>
 </resources>

@@ -108,5 +108,14 @@
  "folder": "Klasör (isteğe bağlı)",
  "folder_all": "Tümü",
  "save_copied": "Kopyalananı kaydet",
- "clipboard_empty": "Şu an kopyalanmış metin yok."
+ "clipboard_empty": "Şu an kopyalanmış metin yok.",
+ "board_title": "Metinlerinizle dolu bir klavye",
+ "board_text": "Her metin bir tuştur: tek dokunuşla yazılır. Erişilebilirlik izni gerekmez, bir tuş da kendi klavyenizi geri getirir.",
+ "board_on": "Klavyeyi açın",
+ "board_ready": "Klavye açık. Yazarken ekranın altındaki küçük klavye simgesinden Slashtype'ı seçin.",
+ "board_choose": "Şimdi seçin",
+ "key_own": "Kendi klavyeniz",
+ "key_space": "Boşluk",
+ "key_return": "Enter",
+ "key_erase": "Sil"
 }

@@ -108,5 +108,14 @@
  "folder": "Mappa (opcionális)",
  "folder_all": "Mind",
  "save_copied": "Másolt szöveg mentése",
- "clipboard_empty": "Most nincs semmi a vágólapon."
+ "clipboard_empty": "Most nincs semmi a vágólapon.",
+ "board_title": "Billentyűzet a saját szövegeivel",
+ "board_text": "Minden szöveg egy billentyű: egy koppintás beírja. Nem kell hozzá kisegítő engedély, és egy billentyűvel visszakapja a saját billentyűzetét.",
+ "board_on": "Billentyűzet bekapcsolása",
+ "board_ready": "Be van kapcsolva. Gépelés közben a képernyő alján lévő kis billentyűzetjellel válassza a Slashtype-ot.",
+ "board_choose": "Kiválasztás most",
+ "key_own": "A saját billentyűzete",
+ "key_space": "Szóköz",
+ "key_return": "Enter",
+ "key_erase": "Törlés"
 }

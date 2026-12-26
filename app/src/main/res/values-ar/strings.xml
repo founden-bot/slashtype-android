@@ -111,4 +111,13 @@
     <string name="folder_all">الكل</string>
     <string name="save_copied">حفظ ما نسخته</string>
     <string name="clipboard_empty">لا يوجد شيء منسوخ الآن.</string>
+    <string name="board_title">لوحة مفاتيح بنصوصك</string>
+    <string name="board_text">كل نص زر: لمسة واحدة تكتبه. لا تحتاج إلى إذن تسهيل الاستخدام، وزر واحد يعيد لوحة مفاتيحك.</string>
+    <string name="board_on">تفعيل لوحة المفاتيح</string>
+    <string name="board_ready">إنها مفعّلة. أثناء الكتابة اختر Slashtype من رمز لوحة المفاتيح الصغير أسفل الشاشة.</string>
+    <string name="board_choose">اختيارها الآن</string>
+    <string name="key_own">لوحة مفاتيحك</string>
+    <string name="key_space">مسافة</string>
+    <string name="key_return">إدخال</string>
+    <string name="key_erase">مسح</string>
 </resources>

@@ -111,4 +111,13 @@
     <string name="folder_all">Alle</string>
     <string name="save_copied">Kopierten Text speichern</string>
     <string name="clipboard_empty">Gerade ist nichts kopiert.</string>
+    <string name="board_title">Eine Tastatur mit deinen Texten</string>
+    <string name="board_text">Jeder Text ist eine Taste: einmal tippen, und er steht da. Ganz ohne Bedienungshilfen, und eine Taste holt deine eigene Tastatur zurück.</string>
+    <string name="board_on">Tastatur einschalten</string>
+    <string name="board_ready">Sie ist an. Wähle Slashtype beim Schreiben mit dem kleinen Tastatursymbol unten am Bildschirm.</string>
+    <string name="board_choose">Jetzt auswählen</string>
+    <string name="key_own">Deine eigene Tastatur</string>
+    <string name="key_space">Leerzeichen</string>
+    <string name="key_return">Eingabe</string>
+    <string name="key_erase">Löschen</string>
 </resources>

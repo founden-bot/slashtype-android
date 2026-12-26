@@ -111,4 +111,13 @@
     <string name="folder_all">Todos</string>
     <string name="save_copied">Salvar o que você copiou</string>
     <string name="clipboard_empty">Nada copiado agora.</string>
+    <string name="board_title">Um teclado com seus textos</string>
+    <string name="board_text">Cada texto é uma tecla: um toque escreve tudo. Não precisa da permissão de acessibilidade, e uma tecla traz seu teclado de volta.</string>
+    <string name="board_on">Ativar o teclado</string>
+    <string name="board_ready">Está ativado. Ao digitar, escolha o Slashtype no pequeno ícone de teclado na parte de baixo da tela.</string>
+    <string name="board_choose">Escolher agora</string>
+    <string name="key_own">Seu teclado</string>
+    <string name="key_space">Espaço</string>
+    <string name="key_return">Enter</string>
+    <string name="key_erase">Apagar</string>
 </resources>

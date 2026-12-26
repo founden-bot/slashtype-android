@@ -108,5 +108,14 @@
  "folder": "Mappe (valgfrit)",
  "folder_all": "Alle",
  "save_copied": "Gem det kopierede",
- "clipboard_empty": "Der er ikke kopieret noget nu."
+ "clipboard_empty": "Der er ikke kopieret noget nu.",
+ "board_title": "Et tastatur med dine tekster",
+ "board_text": "Hver tekst er en tast: ét tryk skriver den. Uden tilladelsen Hjælpefunktioner, og én tast henter dit eget tastatur tilbage.",
+ "board_on": "Slå tastaturet til",
+ "board_ready": "Det er slået til. Vælg Slashtype, mens du skriver, med det lille tastaturikon nederst på skærmen.",
+ "board_choose": "Vælg det nu",
+ "key_own": "Dit eget tastatur",
+ "key_space": "Mellemrum",
+ "key_return": "Retur",
+ "key_erase": "Slet"
 }

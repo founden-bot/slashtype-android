@@ -111,4 +111,13 @@
     <string name="folder_all">すべて</string>
     <string name="save_copied">コピーした文を保存</string>
     <string name="clipboard_empty">いまコピーされている文はありません。</string>
+    <string name="board_title">定型文が並ぶキーボード</string>
+    <string name="board_text">定型文がそのままキーになり、タップするだけで入力できます。ユーザー補助の許可は不要。いつものキーボードにもキーひとつで戻れます。</string>
+    <string name="board_on">キーボードをオンにする</string>
+    <string name="board_ready">オンになっています。文字を入力するときに、画面下の小さなキーボードのマークからSlashtypeを選んでください。</string>
+    <string name="board_choose">今すぐ選ぶ</string>
+    <string name="key_own">いつものキーボード</string>
+    <string name="key_space">空白</string>
+    <string name="key_return">改行</string>
+    <string name="key_erase">削除</string>
 </resources>

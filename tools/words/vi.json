@@ -108,5 +108,14 @@
  "folder": "Thư mục (không bắt buộc)",
  "folder_all": "Tất cả",
  "save_copied": "Lưu nội dung vừa sao chép",
- "clipboard_empty": "Hiện chưa có nội dung nào được sao chép."
+ "clipboard_empty": "Hiện chưa có nội dung nào được sao chép.",
+ "board_title": "Bàn phím chứa văn bản của bạn",
+ "board_text": "Mỗi văn bản là một phím: chạm một lần là nhập xong. Không cần quyền hỗ trợ tiếp cận, và một phím đưa bạn về bàn phím quen thuộc.",
+ "board_on": "Bật bàn phím",
+ "board_ready": "Bàn phím đã bật. Khi đang gõ, hãy chọn Slashtype bằng biểu tượng bàn phím nhỏ ở cuối màn hình.",
+ "board_choose": "Chọn ngay",
+ "key_own": "Bàn phím của bạn",
+ "key_space": "Dấu cách",
+ "key_return": "Enter",
+ "key_erase": "Xóa"
 }

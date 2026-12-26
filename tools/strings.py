@@ -123,6 +123,16 @@ T = {
 "folder_all": ["All", "Alle", "Tous", "Todos", "Todos", "Tutti", "Alle"],
 "save_copied": ["Save what you copied", "Kopierten Text speichern", "Enregistrer le texte copié", "Guardar lo que copiaste", "Salvar o que você copiou", "Salva ciò che hai copiato", "Bewaar wat je hebt gekopieerd"],
 "clipboard_empty": ["Nothing copied right now.", "Gerade ist nichts kopiert.", "Rien n'est copié pour l'instant.", "No hay nada copiado ahora.", "Nada copiado agora.", "Niente copiato al momento.", "Er is nu niets gekopieerd."],
+# The keyboard whose keys are the snippets (SnippetKeyboard).
+"board_title": ["A keyboard with your texts", "Eine Tastatur mit deinen Texten", "Un clavier avec vos textes", "Un teclado con tus textos", "Um teclado com seus textos", "Una tastiera con i tuoi testi", "Een toetsenbord met je teksten"],
+"board_text": ["Each text is a key: one tap types it. No Accessibility permission needed, and one key brings your own keyboard back.", "Jeder Text ist eine Taste: einmal tippen, und er steht da. Ganz ohne Bedienungshilfen, und eine Taste holt deine eigene Tastatur zurück.", "Chaque texte est une touche : un appui l'écrit. Sans l'autorisation d'accessibilité, et une touche ramène votre propre clavier.", "Cada texto es una tecla: un toque lo escribe. No necesita el permiso de accesibilidad, y una tecla te devuelve tu teclado.", "Cada texto é uma tecla: um toque escreve tudo. Não precisa da permissão de acessibilidade, e uma tecla traz seu teclado de volta.", "Ogni testo è un tasto: un tocco lo scrive. Non serve il permesso di accessibilità, e un tasto riporta la tua tastiera.", "Elke tekst is een toets: één tik typt hem. Zonder toegankelijkheidsrecht, en met één toets heb je je eigen toetsenbord terug."],
+"board_on": ["Turn on the keyboard", "Tastatur einschalten", "Activer le clavier", "Activar el teclado", "Ativar o teclado", "Attiva la tastiera", "Toetsenbord aanzetten"],
+"board_ready": ["It is on. While you type, choose Slashtype with the small keyboard sign at the bottom of the screen.", "Sie ist an. Wähle Slashtype beim Schreiben mit dem kleinen Tastatursymbol unten am Bildschirm.", "Il est activé. Pendant la saisie, choisissez Slashtype avec la petite icône de clavier en bas de l'écran.", "Está activado. Mientras escribes, elige Slashtype con el pequeño icono de teclado en la parte inferior de la pantalla.", "Está ativado. Ao digitar, escolha o Slashtype no pequeno ícone de teclado na parte de baixo da tela.", "È attiva. Mentre scrivi, scegli Slashtype con la piccola icona della tastiera in fondo allo schermo.", "Het staat aan. Kies Slashtype tijdens het typen met het kleine toetsenbordteken onderaan het scherm."],
+"board_choose": ["Choose it now", "Jetzt auswählen", "Le choisir maintenant", "Elegirlo ahora", "Escolher agora", "Sceglila ora", "Nu kiezen"],
+"key_own": ["Your own keyboard", "Deine eigene Tastatur", "Votre propre clavier", "Tu teclado", "Seu teclado", "La tua tastiera", "Je eigen toetsenbord"],
+"key_space": ["Space", "Leerzeichen", "Espace", "Espacio", "Espaço", "Spazio", "Spatie"],
+"key_return": ["Return", "Eingabe", "Entrée", "Intro", "Enter", "Invio", "Enter"],
+"key_erase": ["Erase", "Löschen", "Effacer", "Borrar", "Apagar", "Cancella", "Wissen"],
 }
 # One word for one thing in Dutch, whatever the row says.
 fix = {"nl": [("sneltoetswoorden", "snelteksten")]}

@@ -111,4 +111,13 @@
     <string name="folder_all">Tous</string>
     <string name="save_copied">Enregistrer le texte copié</string>
     <string name="clipboard_empty">Rien n\'est copié pour l\'instant.</string>
+    <string name="board_title">Un clavier avec vos textes</string>
+    <string name="board_text">Chaque texte est une touche : un appui l\'écrit. Sans l\'autorisation d\'accessibilité, et une touche ramène votre propre clavier.</string>
+    <string name="board_on">Activer le clavier</string>
+    <string name="board_ready">Il est activé. Pendant la saisie, choisissez Slashtype avec la petite icône de clavier en bas de l\'écran.</string>
+    <string name="board_choose">Le choisir maintenant</string>
+    <string name="key_own">Votre propre clavier</string>
+    <string name="key_space">Espace</string>
+    <string name="key_return">Entrée</string>
+    <string name="key_erase">Effacer</string>
 </resources>

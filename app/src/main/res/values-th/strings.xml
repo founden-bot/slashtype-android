@@ -111,4 +111,13 @@
     <string name="folder_all">ทั้งหมด</string>
     <string name="save_copied">บันทึกข้อความที่คัดลอก</string>
     <string name="clipboard_empty">ยังไม่มีข้อความที่คัดลอกไว้</string>
+    <string name="board_title">แป้นพิมพ์ที่มีข้อความของคุณ</string>
+    <string name="board_text">ทุกข้อความคือหนึ่งปุ่ม แตะครั้งเดียวก็พิมพ์ให้ ไม่ต้องใช้สิทธิ์การช่วยเหลือพิเศษ และมีปุ่มกลับไปแป้นพิมพ์เดิมของคุณ</string>
+    <string name="board_on">เปิดใช้แป้นพิมพ์</string>
+    <string name="board_ready">เปิดอยู่แล้ว ขณะพิมพ์ ให้เลือก Slashtype จากไอคอนแป้นพิมพ์เล็ก ๆ ที่ด้านล่างของหน้าจอ</string>
+    <string name="board_choose">เลือกเลย</string>
+    <string name="key_own">แป้นพิมพ์ของคุณ</string>
+    <string name="key_space">เว้นวรรค</string>
+    <string name="key_return">ขึ้นบรรทัดใหม่</string>
+    <string name="key_erase">ลบ</string>
 </resources>

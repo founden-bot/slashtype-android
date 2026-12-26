@@ -108,5 +108,14 @@
  "folder": "Folder (opcjonalnie)",
  "folder_all": "Wszystkie",
  "save_copied": "Zapisz skopiowany tekst",
- "clipboard_empty": "Nic teraz nie jest skopiowane."
+ "clipboard_empty": "Nic teraz nie jest skopiowane.",
+ "board_title": "Klawiatura z Twoimi tekstami",
+ "board_text": "Każdy tekst to klawisz: jedno dotknięcie go wpisuje. Bez uprawnienia ułatwień dostępu, a jeden klawisz przywraca Twoją klawiaturę.",
+ "board_on": "Włącz klawiaturę",
+ "board_ready": "Jest włączona. Podczas pisania wybierz Slashtype małą ikoną klawiatury na dole ekranu.",
+ "board_choose": "Wybierz teraz",
+ "key_own": "Twoja klawiatura",
+ "key_space": "Spacja",
+ "key_return": "Enter",
+ "key_erase": "Usuń"
 }

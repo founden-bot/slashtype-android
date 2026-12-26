@@ -112,4 +112,13 @@
     <string name="folder_all">All</string>
     <string name="save_copied">Save what you copied</string>
     <string name="clipboard_empty">Nothing copied right now.</string>
+    <string name="board_title">A keyboard with your texts</string>
+    <string name="board_text">Each text is a key: one tap types it. No Accessibility permission needed, and one key brings your own keyboard back.</string>
+    <string name="board_on">Turn on the keyboard</string>
+    <string name="board_ready">It is on. While you type, choose Slashtype with the small keyboard sign at the bottom of the screen.</string>
+    <string name="board_choose">Choose it now</string>
+    <string name="key_own">Your own keyboard</string>
+    <string name="key_space">Space</string>
+    <string name="key_return">Return</string>
+    <string name="key_erase">Erase</string>
 </resources>

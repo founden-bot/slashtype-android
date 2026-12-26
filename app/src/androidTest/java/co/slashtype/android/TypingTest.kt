@@ -152,6 +152,31 @@ class TypingTest {
         assertTrue("the bar is gone", phone.findObject(By.descContains("Running late")) == null)
     }
 
+    /** The keyboard whose keys are the snippets, with the typing service not allowed to do anything: its texts, its other keys, the way back. */
+    @Test fun theSnippetKeyboard() {
+        val mine = "${app.packageName}/co.slashtype.android.SnippetKeyboard"
+        library.change { l -> l.copy(agreed = false, snippets = l.snippets.map { if (it.keyword == "/late") it.copy(folder = "Work") else it }) }
+        tests.runOnMainSync { app.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("x", "see you at 5")) }
+        shell("ime enable $mine"); shell("ime set $mine")
+        try {
+            field("plain", "Hi, ")
+            fun tap(s: androidx.test.uiautomator.BySelector) { val key = phone.wait(Until.findObject(s), 6000); assertNotNull("$s", key); key.click(); Thread.sleep(700) }
+            fun id(n: String) = By.res(app.packageName, n)
+            tap(By.desc("Insert Home address")); assertEquals("Hi, $address", read())
+            tap(By.text("Space")); tap(id("key_erase")); tap(id("key_erase")); assertEquals("Hi, ${address.dropLast(1)}", read())
+            tap(By.text("Work")); assertTrue("only this folder", phone.findObject(By.desc("Insert Home address")) == null)
+            tap(By.desc("Insert Running late")); assertEquals("Hi, ${address.dropLast(1)}Running about 10 minutes late, sorry!", read())
+            field("plain", "x "); tap(By.text("All")); tap(By.desc("Insert Dear")); tap(By.text("Space"))
+            assertEquals("the cursor stands where the snippet says", "x Dear  ,\nThank you for your order.", read())
+            field("plain", ""); tap(By.desc("Insert Quote")); tap(id("key_return")); assertEquals("You wrote: see you at 5 (end)\n", read())
+            field("web-text"); tap(By.desc("Insert Home address")); assertEquals(address, read())
+            tap(id("key_own")); Thread.sleep(1500)
+            val now = shell("settings get secure default_input_method").trim(); val picker = phone.findObject(By.textContains("TestKeyboard")) != null || phone.findObject(By.pkg("android")) != null
+            Log.i("TYPED", "own keyboard -> $now, picker $picker")
+            assertTrue("back at another keyboard, or asked which", now != mine || picker)
+        } finally { shell("input keyevent BACK"); shell("ime disable $mine") }
+    }
+
     @Test fun ourOwnTryField() {
         app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         phone.wait(Until.findObject(By.res("try")), 8000)!!.click()

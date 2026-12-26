@@ -94,7 +94,7 @@ fun App(activity: MainActivity) {
 
     Surface(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }, color = MaterialTheme.colorScheme.background) {
         when (trail.last()) {
-            HOME -> Home(library, activity.typingOn, pack, occasion?.takeIf { it.key != shelf.wishesAdded }?.pack, onWishes = { go(WISHES) }, onSetup = { go(SETUP) }, onTry = { go(TRY) }, onEdit = { edit(it) }, onSaveCopied = ::saveCopied, onAnswers = { go(ANSWERS) }, onSettings = { go(SETTINGS) }, onPay = { go(PAY) })
+            HOME -> Home(library, activity.typingOn, pack, occasion?.takeIf { it.key != shelf.wishesAdded }?.pack, onWishes = { go(WISHES) }, onSetup = { go(SETUP) }, onTry = { go(TRY) }, onEdit = { edit(it) }, onSaveCopied = ::saveCopied, onAnswers = { go(ANSWERS) }, onSettings = { go(SETTINGS) }, onPay = { go(PAY) }, board = { BoardPanel(activity) { go(TRY) } })
             SETUP -> Setup(shelf.agreed, onAgree = { library.change { it.copy(agreed = true) }; activity.openAccessibilitySettings() }, onPrivacy = { activity.web("${Cloud.SITE}/legal/privacy") }, onBack = ::back)
             TRY -> TryIt(shelf, ::back)
             EDIT -> Editor(library, shelf.snippets.firstOrNull { it.id == editing }, draft, onBack = ::back, onSave = { s, isNew ->
@@ -109,7 +109,7 @@ fun App(activity: MainActivity) {
                 library.addAnswers(chosen, occasion.key); back()
                 if (cloud.connected) scope.launch { chosen.forEach { cloud.add(it) } }
             }) else back()
-            SETTINGS -> SettingsScreen(activity, library, cloud, shop, onSetup = { go(SETUP) }, onPay = { go(PAY) }, onBack = ::back)
+            SETTINGS -> SettingsScreen(activity, library, cloud, shop, onSetup = { go(SETUP) }, onTry = { go(TRY) }, onPay = { go(PAY) }, onBack = ::back)
             PAY -> Paywall(shelf, shop, onBuy = { shop.buy(activity) }, onTerms = { activity.web("${Cloud.SITE}/legal/terms") }, onBack = ::back)
         }
     }
@@ -175,6 +175,17 @@ private fun SnippetRow(s: Snippet, onClick: () -> Unit) = Column(
     Text(s.preview, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
 }
 
+/** The keyboard whose keys are the snippets: switched on in Android's list, then chosen, then tried. */
+@Composable
+private fun BoardPanel(activity: MainActivity, onTry: () -> Unit) = Panel {
+    Head(stringResource(R.string.board_title))
+    Soft(stringResource(if (activity.boardOn && !activity.boardChosen) R.string.board_ready else R.string.board_text))
+    OutlinedButton(
+        { if (!activity.boardOn) activity.openKeyboardSettings() else { onTry(); if (!activity.boardChosen) activity.chooseKeyboard() } },
+        Modifier.fillMaxWidth().testTag("board"), shape = RoundedCornerShape(14.dp),
+    ) { Text(stringResource(if (!activity.boardOn) R.string.board_on else if (!activity.boardChosen) R.string.board_choose else R.string.try_it)) }
+}
+
 /* Screens */
 
 @Composable
@@ -200,6 +211,7 @@ private fun Home(
     onAnswers: () -> Unit,
     onSettings: () -> Unit,
     onPay: () -> Unit,
+    board: @Composable () -> Unit,
 ) {
     val shelf = library.shelf
     var query by rememberSaveable { mutableStateOf("") }
@@ -226,6 +238,8 @@ private fun Home(
                             TextButton(onTry, Modifier.testTag("try")) { Text(stringResource(R.string.try_it)) }
                         }
                     }
+                    // Someone who keeps the typing service off has this way; who has it on finds the keyboard in the settings.
+                    if (!shelf.agreed || !serviceOn) board()
                     if (library.saveFailed) Text(stringResource(R.string.save_failed), color = MaterialTheme.colorScheme.error)
                     if (shelf.all.size > 6) OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().testTag("search"), placeholder = { Text(stringResource(R.string.search)) }, singleLine = true, shape = RoundedCornerShape(16.dp))
                     FolderRow(shelf.folders, activeFolder) { folder = it }
@@ -403,7 +417,7 @@ private fun Line(title: String, text: String? = null, onClick: (() -> Unit)? = n
 ) { Column(Modifier.weight(1f)) { Text(title, fontWeight = FontWeight.Medium); if (text != null) Soft(text) }; end() }
 
 @Composable
-private fun SettingsScreen(activity: MainActivity, library: Library, cloud: Cloud, shop: Shop, onSetup: () -> Unit, onPay: () -> Unit, onBack: () -> Unit) {
+private fun SettingsScreen(activity: MainActivity, library: Library, cloud: Cloud, shop: Shop, onSetup: () -> Unit, onTry: () -> Unit, onPay: () -> Unit, onBack: () -> Unit) {
     val shelf = library.shelf
     val scope = rememberCoroutineScope()
     var pairing by remember { mutableStateOf<Cloud.Pairing?>(null) }
@@ -419,6 +433,7 @@ private fun SettingsScreen(activity: MainActivity, library: Library, cloud: Clou
                 }
                 Line(stringResource(R.string.bar), stringResource(R.string.bar_text)) { Switch(shelf.bar, { b -> library.change { it.copy(bar = b) } }) }
             }
+            BoardPanel(activity) { onTry() }
             Panel {
                 if (shelf.unlimited) Line(stringResource(R.string.unlimited), stringResource(R.string.yours))
                 else { Line(stringResource(R.string.unlimited), stringResource(R.string.pay_once), onPay) { shop.price?.let { Text(it, fontWeight = FontWeight.SemiBold) } }; TextButton({ shop.owned(ask = true) }) { Text(stringResource(R.string.restore)) } }

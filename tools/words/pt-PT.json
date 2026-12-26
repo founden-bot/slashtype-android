@@ -108,5 +108,14 @@
  "folder": "Pasta (opcional)",
  "folder_all": "Todos",
  "save_copied": "Guardar o que copiou",
- "clipboard_empty": "Não há nada copiado agora."
+ "clipboard_empty": "Não há nada copiado agora.",
+ "board_title": "Um teclado com os seus textos",
+ "board_text": "Cada texto é uma tecla: um toque escreve-o. Não precisa da permissão de acessibilidade, e uma tecla traz o seu teclado de volta.",
+ "board_on": "Ativar o teclado",
+ "board_ready": "Está ativado. Ao escrever, escolha o Slashtype no pequeno ícone de teclado na parte inferior do ecrã.",
+ "board_choose": "Escolher agora",
+ "key_own": "O seu teclado",
+ "key_space": "Espaço",
+ "key_return": "Enter",
+ "key_erase": "Apagar"
 }

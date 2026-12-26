@@ -104,5 +104,14 @@
  "folder": "Ordner (optional)",
  "folder_all": "Alle",
  "save_copied": "Kopierten Text speichern",
- "clipboard_empty": "Gerade ist nichts kopiert."
+ "clipboard_empty": "Gerade ist nichts kopiert.",
+ "board_title": "Eine Tastatur mit deinen Texten",
+ "board_text": "Jeder Text ist eine Taste: einmal tippen, und er steht da. Ganz ohne Bedienungshilfen, und eine Taste holt deine eigene Tastatur zurück.",
+ "board_on": "Tastatur einschalten",
+ "board_ready": "Sie ist an. Wähle Slashtype beim Schreiben mit dem kleinen Tastatursymbol unten am Bildschirm.",
+ "board_choose": "Jetzt auswählen",
+ "key_own": "Deine eigene Tastatur",
+ "key_space": "Leerzeichen",
+ "key_return": "Eingabe",
+ "key_erase": "Löschen"
 }

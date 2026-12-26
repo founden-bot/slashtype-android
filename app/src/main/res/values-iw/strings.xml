@@ -111,4 +111,13 @@
     <string name="folder_all">הכול</string>
     <string name="save_copied">שמור את מה שהעתקת</string>
     <string name="clipboard_empty">אין כרגע טקסט שהועתק.</string>
+    <string name="board_title">מקלדת עם הטקסטים שלכם</string>
+    <string name="board_text">כל טקסט הוא מקש: הקשה אחת כותבת אותו. בלי הרשאת נגישות, ומקש אחד מחזיר את המקלדת שלכם.</string>
+    <string name="board_on">הפעלת המקלדת</string>
+    <string name="board_ready">היא פועלת. בזמן ההקלדה בוחרים ב-Slashtype בסמל המקלדת הקטן בתחתית המסך.</string>
+    <string name="board_choose">בחירה עכשיו</string>
+    <string name="key_own">המקלדת שלכם</string>
+    <string name="key_space">רווח</string>
+    <string name="key_return">אנטר</string>
+    <string name="key_erase">מחיקה</string>
 </resources>

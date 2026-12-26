@@ -111,4 +111,13 @@
     <string name="folder_all">Все</string>
     <string name="save_copied">Сохранить скопированное</string>
     <string name="clipboard_empty">Сейчас ничего не скопировано.</string>
+    <string name="board_title">Клавиатура с вашими текстами</string>
+    <string name="board_text">Каждый текст это клавиша: одно касание, и он введён. Без разрешения на спецвозможности, а одна клавиша возвращает вашу обычную клавиатуру.</string>
+    <string name="board_on">Включить клавиатуру</string>
+    <string name="board_ready">Она включена. Когда печатаете, выберите Slashtype маленьким значком клавиатуры внизу экрана.</string>
+    <string name="board_choose">Выбрать сейчас</string>
+    <string name="key_own">Ваша клавиатура</string>
+    <string name="key_space">Пробел</string>
+    <string name="key_return">Ввод</string>
+    <string name="key_erase">Стереть</string>
 </resources>

@@ -108,5 +108,14 @@
  "folder": "Složka (volitelné)",
  "folder_all": "Vše",
  "save_copied": "Uložit zkopírovaný text",
- "clipboard_empty": "Teď není nic zkopírováno."
+ "clipboard_empty": "Teď není nic zkopírováno.",
+ "board_title": "Klávesnice s vašimi texty",
+ "board_text": "Každý text je klávesa: jedno klepnutí ho napíše. Bez oprávnění k usnadnění přístupu a jedna klávesa vrátí vaši vlastní klávesnici.",
+ "board_on": "Zapnout klávesnici",
+ "board_ready": "Je zapnutá. Při psaní vyberte Slashtype malou ikonou klávesnice dole na obrazovce.",
+ "board_choose": "Vybrat teď",
+ "key_own": "Vaše klávesnice",
+ "key_space": "Mezera",
+ "key_return": "Enter",
+ "key_erase": "Smazat"
 }

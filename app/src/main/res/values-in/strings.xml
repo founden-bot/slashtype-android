@@ -111,4 +111,13 @@
     <string name="folder_all">Semua</string>
     <string name="save_copied">Simpan yang disalin</string>
     <string name="clipboard_empty">Belum ada teks yang disalin.</string>
+    <string name="board_title">Keyboard berisi teks Anda</string>
+    <string name="board_text">Setiap teks adalah satu tombol: sekali ketuk langsung tertulis. Tanpa izin aksesibilitas, dan satu tombol mengembalikan keyboard Anda.</string>
+    <string name="board_on">Aktifkan keyboard</string>
+    <string name="board_ready">Sudah aktif. Saat mengetik, pilih Slashtype lewat ikon keyboard kecil di bagian bawah layar.</string>
+    <string name="board_choose">Pilih sekarang</string>
+    <string name="key_own">Keyboard Anda</string>
+    <string name="key_space">Spasi</string>
+    <string name="key_return">Enter</string>
+    <string name="key_erase">Hapus</string>
 </resources>

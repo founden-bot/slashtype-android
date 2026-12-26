@@ -108,5 +108,14 @@
  "folder": "Folder (opsional)",
  "folder_all": "Semua",
  "save_copied": "Simpan yang disalin",
- "clipboard_empty": "Belum ada teks yang disalin."
+ "clipboard_empty": "Belum ada teks yang disalin.",
+ "board_title": "Keyboard berisi teks Anda",
+ "board_text": "Setiap teks adalah satu tombol: sekali ketuk langsung tertulis. Tanpa izin aksesibilitas, dan satu tombol mengembalikan keyboard Anda.",
+ "board_on": "Aktifkan keyboard",
+ "board_ready": "Sudah aktif. Saat mengetik, pilih Slashtype lewat ikon keyboard kecil di bagian bawah layar.",
+ "board_choose": "Pilih sekarang",
+ "key_own": "Keyboard Anda",
+ "key_space": "Spasi",
+ "key_return": "Enter",
+ "key_erase": "Hapus"
 }

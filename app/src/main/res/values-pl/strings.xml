@@ -111,4 +111,13 @@
     <string name="folder_all">Wszystkie</string>
     <string name="save_copied">Zapisz skopiowany tekst</string>
     <string name="clipboard_empty">Nic teraz nie jest skopiowane.</string>
+    <string name="board_title">Klawiatura z Twoimi tekstami</string>
+    <string name="board_text">Każdy tekst to klawisz: jedno dotknięcie go wpisuje. Bez uprawnienia ułatwień dostępu, a jeden klawisz przywraca Twoją klawiaturę.</string>
+    <string name="board_on">Włącz klawiaturę</string>
+    <string name="board_ready">Jest włączona. Podczas pisania wybierz Slashtype małą ikoną klawiatury na dole ekranu.</string>
+    <string name="board_choose">Wybierz teraz</string>
+    <string name="key_own">Twoja klawiatura</string>
+    <string name="key_space">Spacja</string>
+    <string name="key_return">Enter</string>
+    <string name="key_erase">Usuń</string>
 </resources>

@@ -111,4 +111,13 @@
     <string name="folder_all">Mind</string>
     <string name="save_copied">Másolt szöveg mentése</string>
     <string name="clipboard_empty">Most nincs semmi a vágólapon.</string>
+    <string name="board_title">Billentyűzet a saját szövegeivel</string>
+    <string name="board_text">Minden szöveg egy billentyű: egy koppintás beírja. Nem kell hozzá kisegítő engedély, és egy billentyűvel visszakapja a saját billentyűzetét.</string>
+    <string name="board_on">Billentyűzet bekapcsolása</string>
+    <string name="board_ready">Be van kapcsolva. Gépelés közben a képernyő alján lévő kis billentyűzetjellel válassza a Slashtype-ot.</string>
+    <string name="board_choose">Kiválasztás most</string>
+    <string name="key_own">A saját billentyűzete</string>
+    <string name="key_space">Szóköz</string>
+    <string name="key_return">Enter</string>
+    <string name="key_erase">Törlés</string>
 </resources>

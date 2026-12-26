@@ -111,4 +111,13 @@
     <string name="folder_all">Tümü</string>
     <string name="save_copied">Kopyalananı kaydet</string>
     <string name="clipboard_empty">Şu an kopyalanmış metin yok.</string>
+    <string name="board_title">Metinlerinizle dolu bir klavye</string>
+    <string name="board_text">Her metin bir tuştur: tek dokunuşla yazılır. Erişilebilirlik izni gerekmez, bir tuş da kendi klavyenizi geri getirir.</string>
+    <string name="board_on">Klavyeyi açın</string>
+    <string name="board_ready">Klavye açık. Yazarken ekranın altındaki küçük klavye simgesinden Slashtype\'ı seçin.</string>
+    <string name="board_choose">Şimdi seçin</string>
+    <string name="key_own">Kendi klavyeniz</string>
+    <string name="key_space">Boşluk</string>
+    <string name="key_return">Enter</string>
+    <string name="key_erase">Sil</string>
 </resources>

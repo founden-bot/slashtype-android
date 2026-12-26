@@ -111,4 +111,13 @@
     <string name="folder_all">Toate</string>
     <string name="save_copied">Salvează ce ai copiat</string>
     <string name="clipboard_empty">Nu este nimic copiat acum.</string>
+    <string name="board_title">O tastatură cu textele tale</string>
+    <string name="board_text">Fiecare text este o tastă: o atingere îl scrie. Fără permisiunea de accesibilitate, iar o tastă îți aduce înapoi tastatura ta.</string>
+    <string name="board_on">Activează tastatura</string>
+    <string name="board_ready">Este activată. Când scrii, alege Slashtype din pictograma mică de tastatură din partea de jos a ecranului.</string>
+    <string name="board_choose">Alege-o acum</string>
+    <string name="key_own">Tastatura ta</string>
+    <string name="key_space">Spațiu</string>
+    <string name="key_return">Enter</string>
+    <string name="key_erase">Șterge</string>
 </resources>

@@ -111,4 +111,13 @@
     <string name="folder_all">전체</string>
     <string name="save_copied">복사한 글 저장</string>
     <string name="clipboard_empty">지금 복사된 글이 없어요.</string>
+    <string name="board_title">내 문구가 담긴 키보드</string>
+    <string name="board_text">문구 하나가 키 하나예요. 한 번만 누르면 바로 입력돼요. 접근성 권한이 필요 없고, 키 하나로 원래 키보드로 돌아가요.</string>
+    <string name="board_on">키보드 켜기</string>
+    <string name="board_ready">켜져 있어요. 입력할 때 화면 아래의 작은 키보드 아이콘에서 Slashtype을 선택하세요.</string>
+    <string name="board_choose">지금 선택하기</string>
+    <string name="key_own">원래 키보드</string>
+    <string name="key_space">스페이스</string>
+    <string name="key_return">엔터</string>
+    <string name="key_erase">지우기</string>
 </resources>

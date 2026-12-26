@@ -108,5 +108,14 @@
  "folder": "Mappe (valgfritt)",
  "folder_all": "Alle",
  "save_copied": "Lagre det du kopierte",
- "clipboard_empty": "Ingenting er kopiert akkurat nå."
+ "clipboard_empty": "Ingenting er kopiert akkurat nå.",
+ "board_title": "Et tastatur med tekstene dine",
+ "board_text": "Hver tekst er en tast: ett trykk skriver den. Uten tilgjengelighetstillatelse, og én tast henter tilbake ditt eget tastatur.",
+ "board_on": "Slå på tastaturet",
+ "board_ready": "Det er på. Velg Slashtype mens du skriver, med det lille tastaturikonet nederst på skjermen.",
+ "board_choose": "Velg det nå",
+ "key_own": "Ditt eget tastatur",
+ "key_space": "Mellomrom",
+ "key_return": "Enter",
+ "key_erase": "Slett"
 }

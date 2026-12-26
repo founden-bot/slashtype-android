@@ -104,5 +104,14 @@
  "folder": "Folder (optional)",
  "folder_all": "All",
  "save_copied": "Save what you copied",
- "clipboard_empty": "Nothing copied right now."
+ "clipboard_empty": "Nothing copied right now.",
+ "board_title": "A keyboard with your texts",
+ "board_text": "Each text is a key: one tap types it. No Accessibility permission needed, and one key brings your own keyboard back.",
+ "board_on": "Turn on the keyboard",
+ "board_ready": "It is on. While you type, choose Slashtype with the small keyboard sign at the bottom of the screen.",
+ "board_choose": "Choose it now",
+ "key_own": "Your own keyboard",
+ "key_space": "Space",
+ "key_return": "Return",
+ "key_erase": "Erase"
 }

@@ -111,4 +111,13 @@
     <string name="folder_all">Tutti</string>
     <string name="save_copied">Salva ciò che hai copiato</string>
     <string name="clipboard_empty">Niente copiato al momento.</string>
+    <string name="board_title">Una tastiera con i tuoi testi</string>
+    <string name="board_text">Ogni testo è un tasto: un tocco lo scrive. Non serve il permesso di accessibilità, e un tasto riporta la tua tastiera.</string>
+    <string name="board_on">Attiva la tastiera</string>
+    <string name="board_ready">È attiva. Mentre scrivi, scegli Slashtype con la piccola icona della tastiera in fondo allo schermo.</string>
+    <string name="board_choose">Sceglila ora</string>
+    <string name="key_own">La tua tastiera</string>
+    <string name="key_space">Spazio</string>
+    <string name="key_return">Invio</string>
+    <string name="key_erase">Cancella</string>
 </resources>

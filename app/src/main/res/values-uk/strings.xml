@@ -111,4 +111,13 @@
     <string name="folder_all">Усі</string>
     <string name="save_copied">Зберегти скопійоване</string>
     <string name="clipboard_empty">Зараз нічого не скопійовано.</string>
+    <string name="board_title">Клавіатура з вашими текстами</string>
+    <string name="board_text">Кожен текст це клавіша: один дотик, і його введено. Без дозволу на спеціальні можливості, а одна клавіша повертає вашу звичну клавіатуру.</string>
+    <string name="board_on">Увімкнути клавіатуру</string>
+    <string name="board_ready">Її увімкнено. Коли друкуєте, виберіть Slashtype маленькою піктограмою клавіатури внизу екрана.</string>
+    <string name="board_choose">Вибрати зараз</string>
+    <string name="key_own">Ваша клавіатура</string>
+    <string name="key_space">Пробіл</string>
+    <string name="key_return">Введення</string>
+    <string name="key_erase">Стерти</string>
 </resources>

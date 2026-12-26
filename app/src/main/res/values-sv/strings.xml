@@ -111,4 +111,13 @@
     <string name="folder_all">Alla</string>
     <string name="save_copied">Spara det du kopierade</string>
     <string name="clipboard_empty">Inget är kopierat just nu.</string>
+    <string name="board_title">Ett tangentbord med dina texter</string>
+    <string name="board_text">Varje text är en tangent: ett tryck skriver den. Utan tillgänglighetsbehörighet, och en tangent tar tillbaka ditt eget tangentbord.</string>
+    <string name="board_on">Slå på tangentbordet</string>
+    <string name="board_ready">Det är på. Välj Slashtype medan du skriver, med den lilla tangentbordsikonen längst ner på skärmen.</string>
+    <string name="board_choose">Välj det nu</string>
+    <string name="key_own">Ditt eget tangentbord</string>
+    <string name="key_space">Mellanslag</string>
+    <string name="key_return">Retur</string>
+    <string name="key_erase">Radera</string>
 </resources>

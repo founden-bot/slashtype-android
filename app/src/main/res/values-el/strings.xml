@@ -111,4 +111,13 @@
     <string name="folder_all">Όλα</string>
     <string name="save_copied">Αποθήκευση αντιγραμμένου</string>
     <string name="clipboard_empty">Δεν έχει αντιγραφεί κάτι τώρα.</string>
+    <string name="board_title">Ένα πληκτρολόγιο με τα κείμενά σας</string>
+    <string name="board_text">Κάθε κείμενο είναι ένα πλήκτρο: ένα πάτημα το γράφει. Χωρίς την άδεια προσβασιμότητας, και ένα πλήκτρο φέρνει πίσω το δικό σας πληκτρολόγιο.</string>
+    <string name="board_on">Ενεργοποίηση πληκτρολογίου</string>
+    <string name="board_ready">Είναι ενεργό. Όταν γράφετε, επιλέξτε Slashtype από το μικρό εικονίδιο πληκτρολογίου στο κάτω μέρος της οθόνης.</string>
+    <string name="board_choose">Επιλογή τώρα</string>
+    <string name="key_own">Το δικό σας πληκτρολόγιο</string>
+    <string name="key_space">Κενό</string>
+    <string name="key_return">Enter</string>
+    <string name="key_erase">Διαγραφή</string>
 </resources>
