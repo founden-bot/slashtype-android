@@ -18,9 +18,11 @@ const PLACES = {
 const line = (dir) => fs.readFileSync(path.join(here, '../app/src/main/res', dir ? `values-${dir}` : 'values', 'strings.xml'), 'utf8').match(/name="board_title">(.*?)</)[1].replaceAll("\\'", "'");
 const html = (lang, words, screen) => `<!doctype html><html lang="${lang}" dir="${['ar', 'he'].includes(lang) ? 'rtl' : 'ltr'}"><meta charset="utf-8"><style>
 body{margin:0;width:1080px;height:1920px;background:#faebe8;overflow:hidden;position:relative;font-family:"Avenir Next","Hiragino Sans","PingFang SC","Apple SD Gothic Neo",Thonburi,"Geeza Pro","Arial Hebrew",sans-serif}
-h1{position:absolute;inset:0 60px auto;height:350px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:80px;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#1b1716;text-wrap:balance}
+h1{position:absolute;inset:0 60px auto;height:350px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:80px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:#1b1716;text-wrap:balance}
 h1:lang(ar),h1:lang(he),h1:lang(th),h1:lang(ja),h1:lang(ko),h1:lang(zh-CN),h1:lang(zh-TW){letter-spacing:0;line-height:1.2;font-size:76px}
 h1:lang(el),h1:lang(he),h1:lang(ru),h1:lang(uk),h1:lang(vi){font-family:"Avenir Next World",system-ui,sans-serif;font-size:76px;font-weight:700}
+h1:lang(zh-CN){font-family:"PingFang SC",sans-serif}
+h1:lang(zh-TW){font-family:"PingFang TC",sans-serif}
 h1:lang(ja),h1:lang(zh-CN),h1:lang(zh-TW){word-break:auto-phrase}
 div{position:absolute;top:350px;left:50%;transform:translateX(-50%);border:14px solid #1b1716;border-radius:62px;overflow:hidden;box-shadow:0 24px 60px rgba(120,40,25,.14);height:1492px}
 img{display:block;height:1492px;border-radius:48px}
