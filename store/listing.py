@@ -1,8 +1,11 @@
 """The Google Play page in every language, checked against Play's lengths: python3 store/listing.py writes listing.json."""
 import json, pathlib
 L = {
-"en-US": ("Text Expander & Auto Paste", "Slashtype pastes your own texts: type /addr and your whole address is there.",
+"en-US": ("Text Expander & Auto Paste", "Text shortcuts and canned replies: type /addr, Slashtype pastes the whole text.",
 """Stop typing the same things, and stop looking for them to copy. Save a text once, give it a keyword such as /addr, and type that keyword in any app: the whole text is pasted in its place at once.
+
+COPY ONCE, PASTE ALWAYS
+Copy a text, save it in Slashtype, and from then on its keyword pastes it. The clipboard forgets what you copied before. Slashtype keeps it until you delete it.
 
 ON THE KEYBOARD YOU ALREADY USE
 Slashtype is not a keyboard. It works beside Gboard, SwiftKey, Samsung Keyboard or any other, so your autocorrect, languages and swipe typing stay as they are.
@@ -31,8 +34,11 @@ DO YOU USE SLASHTYPE ON A MAC OR A WINDOWS PC?
 Connect your library in the settings and the same snippets work on your phone. This is optional.
 
 Questions? hello@slashtype.co"""),
-"de-DE": ("Textbausteine & Auto-Einfügen", "Slashtype fügt deine Texte ein: /addr tippen, und die ganze Adresse steht da.",
+"de-DE": ("Textbausteine & Copy Paste", "Autotext für jede App: /addr tippen, und Slashtype fügt den ganzen Text ein.",
 """Tippe nicht immer dasselbe. Speichere einen Text einmal, gib ihm ein Kürzel wie /addr und tippe das Kürzel in einer beliebigen App: Sofort steht der ganze Text da.
+
+EINMAL KOPIEREN, IMMER WIEDER EINFÜGEN
+Kopiere einen Text, speichere ihn in Slashtype, und ab dann fügt sein Kürzel ihn ein. Die Zwischenablage vergisst, was du vorher kopiert hast. Slashtype behält es, bis du es löschst.
 
 MIT DER TASTATUR, DIE DU SCHON NUTZT
 Slashtype ist keine Tastatur. Es arbeitet neben Gboard, SwiftKey, der Samsung-Tastatur oder jeder anderen. Autokorrektur, Sprachen und Wischen bleiben, wie sie sind.
@@ -58,8 +64,11 @@ NUTZT DU SLASHTYPE AUF EINEM MAC ODER WINDOWS-PC?
 Verbinde deine Sammlung in den Einstellungen, und dieselben Texte funktionieren auf dem Handy. Das ist freiwillig.
 
 Fragen? hello@slashtype.co"""),
-"fr-FR": ("Raccourcis texte & Auto-coller", "Slashtype colle vos textes : tapez /addr et votre adresse complète apparaît.",
+"fr-FR": ("Copier Coller Texte Enregistré", "Raccourcis de texte : tapez /addr et Slashtype colle votre texte en entier.",
 """Ne tapez plus toujours la même chose. Enregistrez un texte une fois, donnez-lui un mot-clé comme /addr, et tapez ce mot-clé dans n'importe quelle app : le texte entier apparaît aussitôt.
+
+COPIER UNE FOIS, COLLER TOUJOURS
+Copiez un texte, enregistrez-le dans Slashtype, et son mot-clé suffit ensuite pour le coller. Le presse-papiers oublie ce que vous aviez copié avant. Slashtype le garde jusqu'à ce que vous le supprimiez.
 
 SUR LE CLAVIER QUE VOUS UTILISEZ DÉJÀ
 Slashtype n'est pas un clavier. Il fonctionne à côté de Gboard, SwiftKey, du clavier Samsung ou d'un autre. Correction automatique, langues et saisie glissée restent telles quelles.
@@ -85,8 +94,11 @@ VOUS UTILISEZ SLASHTYPE SUR UN MAC OU UN PC WINDOWS ?
 Connectez votre bibliothèque dans les réglages, et les mêmes textes marchent sur votre téléphone. C'est facultatif.
 
 Une question ? hello@slashtype.co"""),
-"es-ES": ("Atajos de texto y Auto Pegar", "Slashtype pega tus textos: escribe /addr y sale tu dirección entera al momento.",
+"es-ES": ("Copiar y Pegar Textos: Atajos", "Respuestas rápidas y plantillas: escribe /addr y Slashtype pega el texto entero.",
 """Deja de escribir siempre lo mismo. Guarda un texto una vez, dale una palabra clave como /addr y escríbela en cualquier app: al momento se convierte en el texto entero.
+
+COPIAR UNA VEZ, PEGAR SIEMPRE
+Copia un texto, guárdalo en Slashtype y desde entonces su palabra clave lo pega. El portapapeles olvida lo que copiaste antes. Slashtype lo guarda hasta que lo borres.
 
 CON EL TECLADO QUE YA USAS
 Slashtype no es un teclado. Funciona junto a Gboard, SwiftKey, el teclado de Samsung o cualquier otro. La autocorrección, los idiomas y la escritura deslizando siguen igual.
@@ -112,8 +124,11 @@ GRATIS, O ILIMITADO CON UN SOLO PAGO
 Conecta tu biblioteca en los ajustes y los mismos textos funcionan en el teléfono. Es opcional.
 
 ¿Preguntas? hello@slashtype.co"""),
-"pt-BR": ("Atalhos de texto e Auto Colar", "Slashtype cola seus textos: digite /addr e seu endereço completo aparece já.",
+"pt-BR": ("Copiar e Colar Texto: Atalhos", "Mensagens prontas e respostas rápidas: digite /addr e o Slashtype cola o texto.",
 """Pare de digitar sempre a mesma coisa. Salve um texto uma vez, dê a ele uma palavra-chave como /addr e digite-a em qualquer app: na hora ela vira o texto inteiro.
+
+COPIAR UMA VEZ, COLAR SEMPRE
+Copie um texto, salve no Slashtype e, a partir daí, a palavra-chave cola tudo. A área de transferência esquece o que você copiou antes. O Slashtype guarda até você apagar.
 
 NO TECLADO QUE VOCÊ JÁ USA
 O Slashtype não é um teclado. Ele funciona ao lado do Gboard, SwiftKey, teclado Samsung ou qualquer outro. Correção automática, idiomas e digitação deslizando continuam iguais.
@@ -139,8 +154,11 @@ VOCÊ USA O SLASHTYPE EM UM MAC OU PC COM WINDOWS?
 Conecte sua biblioteca nas configurações e os mesmos textos funcionam no celular. É opcional.
 
 Dúvidas? hello@slashtype.co"""),
-"it-IT": ("Scorciatoie testo & Incolla", "Slashtype incolla i tuoi testi: scrivi /addr e appare tutto il tuo indirizzo.",
+"it-IT": ("Copia e Incolla Testo Rapido", "Risposte rapide e testi pronti: scrivi /addr e Slashtype incolla tutto il testo.",
 """Smetti di scrivere sempre le stesse cose. Salva un testo una volta, dagli una parola chiave come /addr e scrivila in qualsiasi app: diventa subito il testo intero.
+
+COPIA UNA VOLTA, INCOLLA SEMPRE
+Copia un testo, salvalo in Slashtype e da quel momento la sua parola chiave lo incolla. Gli appunti dimenticano ciò che avevi copiato prima. Slashtype lo conserva finché non lo elimini.
 
 CON LA TASTIERA CHE GIÀ USI
 Slashtype non è una tastiera. Funziona accanto a Gboard, SwiftKey, alla tastiera Samsung o a qualsiasi altra. Correzione automatica, lingue e scrittura a scorrimento restano come sono.
@@ -166,8 +184,11 @@ USI SLASHTYPE SU UN MAC O UN PC WINDOWS?
 Collega la tua raccolta nelle impostazioni e gli stessi testi funzionano sul telefono. È facoltativo.
 
 Domande? hello@slashtype.co"""),
-"nl-NL": ("Sneltekst & Auto Plakken", "Slashtype plakt je eigen teksten: typ /addr en je hele adres staat er meteen.",
+"nl-NL": ("Copy Paste Tekst & Sneltekst", "Vaste teksten en snelle antwoorden: typ /addr en Slashtype plakt de hele tekst.",
 """Typ niet steeds hetzelfde. Bewaar een tekst één keer, geef hem een korte sneltekst zoals /addr en typ die in een willekeurige app: meteen staat je hele tekst er.
+
+EÉN KEER KOPIËREN, ALTIJD PLAKKEN
+Kopieer een tekst, bewaar hem in Slashtype en vanaf dan plakt zijn trefwoord hem. Het klembord vergeet wat je eerder kopieerde. Slashtype bewaart het tot je het verwijdert.
 
 MET HET TOETSENBORD DAT JE AL GEBRUIKT
 Slashtype is geen toetsenbord. Het werkt naast Gboard, SwiftKey, het Samsung-toetsenbord of elk ander. Autocorrectie, talen en vegend typen blijven zoals ze zijn.
