@@ -38,6 +38,12 @@ description per language: `product` in `listing.json`. The app reads this id; it
 - **Video** https://founden-bot.github.io/slashtype-android/store/accessibility.mp4 (the app opens, the disclosure, Not now and what
   happens then, asked again, Agree, Android's own switch, a keyword becoming its text, the bar).
 
+## The snippet keyboard (from 1.2.0)
+
+A second way in, for people who rather tap than type: a keyboard (`InputMethodService`) whose keys are the person's own
+snippets. It asks for no permission, has no letters, reads nothing of the field and sends nothing, so data safety and the
+Accessibility answers stay as above: a keyword still has to work with whatever keyboard the person uses.
+
 ## Note for the reviewer
 
 Open Slashtype, tap "Turn on typing", "Agree and turn on", and switch Slashtype on in Android's Accessibility settings.
