@@ -168,6 +168,7 @@ class TypingTest {
             tap(By.desc("Insert Running late")); assertEquals("Hi, ${address.dropLast(1)}Running about 10 minutes late, sorry!", read())
             field("plain", "x "); tap(By.text("All")); tap(By.desc("Insert Dear")); tap(By.text("Space"))
             assertEquals("the cursor stands where the snippet says", "x Dear  ,\nThank you for your order.", read())
+            field("web-text", "x "); tap(By.desc("Insert Dear")); tap(By.text("Space")); assertEquals("x Dear  ,\nThank you for your order.", read())
             field("plain", ""); tap(By.desc("Insert Quote")); tap(id("key_return")); assertEquals("You wrote: see you at 5 (end)\n", read())
             field("web-text"); tap(By.desc("Insert Home address")); assertEquals(address, read())
             tap(id("key_own")); Thread.sleep(1500)

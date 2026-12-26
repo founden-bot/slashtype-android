@@ -12,6 +12,7 @@ import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.inputmethodservice.InputMethodService
 import android.os.Build
+import android.text.InputType
 import android.text.TextUtils
 import android.util.TypedValue
 import android.view.Gravity
@@ -54,6 +55,18 @@ class SnippetKeyboard : InputMethodService() {
     private val accent get() = if (dark) 0xFFFF8A73.toInt() else 0xFFC22F17.toInt()
 
     override fun onEvaluateFullscreenMode() = false
+
+    /** Where the cursor stands, as a number: all this keyboard knows of a field. -1 where the app does not say. */
+    private var cursor = -1
+    private var web = false
+    override fun onStartInput(info: EditorInfo?, restarting: Boolean) {
+        super.onStartInput(info, restarting)
+        cursor = info?.let { minOf(it.initialSelStart, it.initialSelEnd) } ?: -1
+        web = info != null && info.inputType and InputType.TYPE_MASK_VARIATION in listOf(InputType.TYPE_TEXT_VARIATION_WEB_EDIT_TEXT, InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS)
+    }
+    override fun onUpdateSelection(oldStart: Int, oldEnd: Int, start: Int, end: Int, from: Int, to: Int) {
+        super.onUpdateSelection(oldStart, oldEnd, start, end, from, to); cursor = minOf(start, end)
+    }
 
     override fun onCreateInputView(): View = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
@@ -177,8 +190,13 @@ class SnippetKeyboard : InputMethodService() {
         val at = filled.text.length - filled.cursorBack
         field.beginBatchEdit()
         field.commitText(filled.text.substring(0, at), 1)
-        // Position 0 is the start of what is put in: the cursor stays where {cursor} stood.
-        if (filled.cursorBack > 0) field.commitText(filled.text.substring(at), 0)
+        // Position 0 is the start of what is put in: the cursor stays where {cursor} stood. A field of Android 11's own puts
+        // it at the end all the same, so it is told the place; a web page counts its line breaks in its own way.
+        if (filled.cursorBack > 0) {
+            val stood = cursor
+            field.commitText(filled.text.substring(at), 0)
+            if (stood >= 0 && !web) field.setSelection(stood + at, stood + at)
+        }
         field.endBatchEdit()
         library.change { it.copy(typed = it.typed + 1) }
     }

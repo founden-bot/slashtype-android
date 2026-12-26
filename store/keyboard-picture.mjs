@@ -24,7 +24,9 @@ h1:lang(el),h1:lang(he),h1:lang(ru),h1:lang(uk),h1:lang(vi){font-family:"Avenir 
 h1:lang(ja),h1:lang(zh-CN),h1:lang(zh-TW){word-break:auto-phrase}
 div{position:absolute;top:350px;left:50%;transform:translateX(-50%);border:14px solid #1b1716;border-radius:62px;overflow:hidden;box-shadow:0 24px 60px rgba(120,40,25,.14);height:1492px}
 img{display:block;height:1492px;border-radius:48px}
-</style><h1>${words}</h1><div><img src="${screen}"></div>`;
+p{position:absolute;inset:0 0 auto;height:76px;margin:0;padding:0 44px;box-sizing:border-box;display:flex;align-items:center;gap:8px;background:#fff;font:500 23px/1 Roboto,system-ui;color:#5c5c60}
+p b{font-weight:500;margin-inline-end:auto}
+</style><h1>${words}</h1><div><img src="${screen}"><p><b>9:41</b><svg width="30" height="24" viewBox="0 0 30 24"><path fill="#5c5c60" d="M15 22 1 6.5a20 20 0 0 1 28 0z"/></svg><svg width="15" height="24" viewBox="0 0 15 24"><path fill="#5c5c60" d="M5 0h5v2.5h3.5A1.5 1.5 0 0 1 15 4v18.500a1.500 1.500 0 0 1-1.500 1.500h-12A1.500 1.500 0 0 1 0 22.500V4a1.500 1.500 0 0 1 1.500-1.500H5z"/></svg></p></div>`;
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
 const todo = Object.keys(PLACES).filter((l) => fs.existsSync(path.join(pics, `pics-${l}`, 'board.png')));
 await Promise.all([0, 1, 2].map(async () => {
