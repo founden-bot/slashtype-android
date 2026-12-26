@@ -70,7 +70,7 @@ class SnippetKeyboard : InputMethodService() {
         board.setBackgroundColor(if (dark) 0xFF1B1B1E.toInt() else 0xFFEDEDF0.toInt())
         board.addView(top(shelf.folders), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(46f)))
         val space = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(if (resources.configuration.screenHeightDp < 480) 112f else 214f))
-        board.addView(if (texts.isEmpty()) label(getString(R.string.none_yet), 15f, soft).apply { gravity = Gravity.CENTER; setOnClickListener { openApp() } } else GridView(this).apply {
+        board.addView(if (texts.isEmpty()) label(getString(R.string.none_yet), 15f, soft).apply { gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER; setOnClickListener { openApp() } } else GridView(this).apply {
             id = R.id.snippet_keys
             numColumns = if (wide) 3 else 2
             horizontalSpacing = dp(6f); verticalSpacing = dp(6f)
@@ -109,7 +109,7 @@ class SnippetKeyboard : InputMethodService() {
         if (folders.isEmpty()) row.addView(label(getString(R.string.tile_label), 14f, soft).apply { setPadding(dp(8f), 0, dp(8f), 0) })
         else (listOf("") + folders).forEach { f ->
             row.addView(label(f.ifEmpty { getString(R.string.folder_all) }, 14f, if (f == folder) (if (dark) 0xFF1B1B1E.toInt() else -1) else ink).apply {
-                gravity = Gravity.CENTER; maxWidth = dp(180f); minWidth = dp(44f); setPadding(dp(14f), 0, dp(14f), 0)
+                gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER; maxWidth = dp(180f); minWidth = dp(44f); setPadding(dp(14f), 0, dp(14f), 0)
                 background = face(if (f == folder) accent else 0, 18f); isSelected = f == folder
                 setOnClickListener { press(it); folder = f; draw() }
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(36f)).apply { marginEnd = dp(4f) })
@@ -124,7 +124,7 @@ class SnippetKeyboard : InputMethodService() {
         fun put(v: View, share: Float) = addView(v, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, share).apply { marginStart = dp(3f); marginEnd = dp(3f) })
         put(icon(R.drawable.ic_keyboard, R.string.key_own, quiet) { ownKeyboard() }.apply { id = R.id.key_own }, 1.3f)
         put(label(getString(R.string.key_space), 14f, soft).apply {
-            gravity = Gravity.CENTER; background = face(if (dark) 0xFF2E2E33.toInt() else 0xFFFFFFFF.toInt())
+            gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER; background = face(if (dark) 0xFF2E2E33.toInt() else 0xFFFFFFFF.toInt())
             setOnClickListener { press(it); currentInputConnection?.commitText(" ", 1) }
         }, 3.4f)
         put(icon(R.drawable.ic_erase, R.string.key_erase, quiet) { }.apply { id = R.id.key_erase; holds { sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL) } }, 1.3f)
