@@ -154,7 +154,7 @@ class TypingTest {
 
     /** The keyboard whose keys are the snippets, with the typing service not allowed to do anything: its texts, its other keys, the way back. */
     @Test fun theSnippetKeyboard() {
-        val mine = "${app.packageName}/co.slashtype.android.SnippetKeyboard"
+        val mine = android.content.ComponentName(app, SnippetKeyboard::class.java).flattenToShortString()
         library.change { l -> l.copy(agreed = false, snippets = l.snippets.map { if (it.keyword == "/late") it.copy(folder = "Work") else it }) }
         tests.runOnMainSync { app.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("x", "see you at 5")) }
         shell("ime enable $mine"); shell("ime set $mine")

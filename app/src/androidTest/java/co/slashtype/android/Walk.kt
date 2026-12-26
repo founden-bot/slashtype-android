@@ -136,7 +136,7 @@ class Walk {
         for (i in 0..1) { phone.findObject(By.text("OK"))?.click(); pause(2000) }
         shot("b4-on"); shell("input keyevent BACK"); pause(); home(); pause(); shot("b5-ready")
         android.util.Log.i("TYPED", "keyboards: " + shell("ime list -s").replace("\n", " "))
-        val mine = "${app.packageName}/co.slashtype.android.SnippetKeyboard"; val own = shell("settings get secure default_input_method").trim()
+        val mine = android.content.ComponentName(app, SnippetKeyboard::class.java).flattenToShortString(); val own = shell("settings get secure default_input_method").trim()
         shell("ime enable $mine"); home(); pause()
         find(By.res("board")).click(); pause(2500); shot("b6-choose")
         (phone.findObject(By.text("Slashtype")) ?: phone.findObject(By.textContains("Slashtype")))?.click(); pause(2500); shot("b7-tiles")
