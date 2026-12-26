@@ -168,6 +168,8 @@ class RulesTest {
         assertNull(offer("2027-01-15", "ko"))
         assertEquals("lunar-2027", offer("2027-02-06", "zh-Hant"))
         assertNull(offer("2027-02-06", "en"))
+        for (l in listOf("ar", "tr", "id")) assertEquals("ramadan-2027", offer("2027-02-08", l))
+        assertNull(offer("2027-02-08", "en"))
         assertEquals("eid-2027", offer("2027-03-10", "tr"))
         assertEquals("newyear-2028", offer("2027-12-20", "de"))
         assertNull(offer("2026-12-28", "he"))

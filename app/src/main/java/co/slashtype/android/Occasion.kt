@@ -5,7 +5,7 @@ import org.json.JSONArray
 import java.time.LocalDate
 import java.util.Locale
 
-/** Ready wishes for a time of year (New Year, Lunar New Year, Eid), offered in the languages that have them from a while
+/** Ready wishes for a time of year (New Year, Lunar New Year, Ramadan, Eid), offered in the languages that have them from a while
  *  before the day until a while after it: people answer more wishes than they send. assets/occasions.json holds the words
  *  and the days, the same as the iPhone app's; nothing is fetched. */
 object Occasion {
