@@ -1,7 +1,9 @@
 package co.slashtype.android
 
 import android.annotation.SuppressLint
+import android.app.LocaleManager
 import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.content.res.Configuration
@@ -26,6 +28,7 @@ import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.view.WindowInsetsControllerCompat
 
 /**
  * A keyboard whose keys are the person's snippets: one tap types the text. It needs no Accessibility permission, has no
@@ -36,6 +39,13 @@ class SnippetKeyboard : InputMethodService() {
     private val library by lazy { Library.of(this) }
     private var folder = ""
     private var root: LinearLayout? = null
+
+    /** Android gives a service the phone's language, also where the person chose another one for this app. */
+    private var said: Context = this
+    private fun inTheAppsLanguage(): Context {
+        val own = (if (Build.VERSION.SDK_INT >= 33) getSystemService(LocaleManager::class.java).applicationLocales else null)?.takeIf { !it.isEmpty } ?: return this
+        return createConfigurationContext(Configuration(resources.configuration).apply { setLocales(own) })
+    }
 
     private fun dp(v: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, resources.displayMetrics).toInt()
     private val dark get() = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
@@ -62,15 +72,24 @@ class SnippetKeyboard : InputMethodService() {
 
     private fun draw() {
         val board = root ?: return
+        said = inTheAppsLanguage()
+        board.layoutDirection = said.resources.configuration.layoutDirection
         val shelf = library.shelf
         if (folder !in shelf.folders) folder = ""
         val texts = shelf.all.filter { folder.isEmpty() || it.folder.trim() == folder }
         val wide = resources.configuration.screenWidthDp >= 600
         board.removeAllViews()
-        board.setBackgroundColor(if (dark) 0xFF1B1B1E.toInt() else 0xFFEDEDF0.toInt())
+        val ground = if (dark) 0xFF1B1B1E.toInt() else 0xFFEDEDF0.toInt()
+        board.setBackgroundColor(ground)
+        // Android's own two signs below the keyboard: dark on a light ground, light on a dark one.
+        window?.window?.let { w ->
+            @Suppress("DEPRECATION")
+            w.navigationBarColor = ground
+            WindowInsetsControllerCompat(w, w.decorView).isAppearanceLightNavigationBars = !dark
+        }
         board.addView(top(shelf.folders), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(46f)))
         val space = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(if (resources.configuration.screenHeightDp < 480) 112f else 214f))
-        board.addView(if (texts.isEmpty()) label(getString(R.string.none_yet), 15f, soft).apply { gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER; setOnClickListener { openApp() } } else GridView(this).apply {
+        board.addView(if (texts.isEmpty()) label(said.getString(R.string.none_yet), 15f, soft).apply { gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER; setOnClickListener { openApp() } } else GridView(this).apply {
             id = R.id.snippet_keys
             numColumns = if (wide) 3 else 2
             horizontalSpacing = dp(6f); verticalSpacing = dp(6f)
@@ -96,8 +115,8 @@ class SnippetKeyboard : InputMethodService() {
             }
             val s = texts[i]
             (key.getChildAt(0) as TextView).text = s.title
-            (key.getChildAt(1) as TextView).text = s.preview
-            key.contentDescription = getString(R.string.bar_insert, s.title)
+            (key.getChildAt(1) as TextView).text = shown(s)
+            key.contentDescription = said.getString(R.string.bar_insert, s.title)
             key.setOnClickListener { press(it); type(s) }
             return key
         }
@@ -106,9 +125,9 @@ class SnippetKeyboard : InputMethodService() {
     private fun top(folders: List<String>) = LinearLayout(this).apply {
         gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8f), 0, dp(4f), 0)
         val row = LinearLayout(context).apply { gravity = Gravity.CENTER_VERTICAL }
-        if (folders.isEmpty()) row.addView(label(getString(R.string.tile_label), 14f, soft).apply { setPadding(dp(8f), 0, dp(8f), 0) })
+        if (folders.isEmpty()) row.addView(label(said.getString(R.string.tile_label), 14f, soft).apply { setPadding(dp(8f), 0, dp(8f), 0) })
         else (listOf("") + folders).forEach { f ->
-            row.addView(label(f.ifEmpty { getString(R.string.folder_all) }, 14f, if (f == folder) (if (dark) 0xFF1B1B1E.toInt() else -1) else ink).apply {
+            row.addView(label(f.ifEmpty { said.getString(R.string.folder_all) }, 14f, if (f == folder) (if (dark) 0xFF1B1B1E.toInt() else -1) else ink).apply {
                 gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER; maxWidth = dp(180f); minWidth = dp(44f); setPadding(dp(14f), 0, dp(14f), 0)
                 background = face(if (f == folder) accent else 0, 18f); isSelected = f == folder
                 setOnClickListener { press(it); folder = f; draw() }
@@ -123,7 +142,7 @@ class SnippetKeyboard : InputMethodService() {
         val quiet = if (dark) 0xFF3A3A40.toInt() else 0xFFD9D9DE.toInt()
         fun put(v: View, share: Float) = addView(v, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, share).apply { marginStart = dp(3f); marginEnd = dp(3f) })
         put(icon(R.drawable.ic_keyboard, R.string.key_own, quiet) { ownKeyboard() }.apply { id = R.id.key_own }, 1.3f)
-        put(label(getString(R.string.key_space), 14f, soft).apply {
+        put(label(said.getString(R.string.key_space), 14f, soft).apply {
             gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER; background = face(if (dark) 0xFF2E2E33.toInt() else 0xFFFFFFFF.toInt())
             setOnClickListener { press(it); currentInputConnection?.commitText(" ", 1) }
         }, 3.4f)
@@ -147,6 +166,9 @@ class SnippetKeyboard : InputMethodService() {
             true
         }
     }
+
+    /** Its text on one line, the way it will be written: with the date in it, and nothing where the cursor will stand. */
+    private fun shown(s: Snippet) = Placeholders.fill(s.text.replace(CURSOR, ""), PhoneClock, clipboard = "\u2026").text.replace(BLANKS, " ").trim()
 
     private fun type(s: Snippet) {
         val field = currentInputConnection ?: return
@@ -184,6 +206,9 @@ class SnippetKeyboard : InputMethodService() {
 
     private fun icon(picture: Int, words: Int, color: Int, act: () -> Unit) = ImageView(this).apply {
         setImageResource(picture); imageTintList = ColorStateList.valueOf(ink); scaleType = ImageView.ScaleType.CENTER
-        background = face(color); contentDescription = getString(words); setOnClickListener { press(it); act() }
+        background = face(color); contentDescription = said.getString(words); setOnClickListener { press(it); act() }
     }
 }
+
+private val CURSOR = Regex(" ?\\{cursor\\}")
+private val BLANKS = Regex("\\s+")
