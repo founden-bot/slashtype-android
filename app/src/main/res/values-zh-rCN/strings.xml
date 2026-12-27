@@ -83,6 +83,7 @@
     <string name="pay_once">一次付费，不是订阅，不会自动续费</string>
     <string name="pay_3">适用于你 Google 账号下的所有 Android 手机和平板电脑</string>
     <string name="pay_4">永远没有广告</string>
+    <string name="pay_site">您在 slashtype.co 注册并付款。之后这部手机会自动解锁，您的 Mac 或 Windows 电脑也能使用同样的文本。</string>
     <string name="yours">已解锁，谢谢你！</string>
     <string name="unlock_for">%1$s 解锁</string>
     <string name="unlock">解锁</string>

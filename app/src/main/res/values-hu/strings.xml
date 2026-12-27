@@ -83,6 +83,7 @@
     <string name="pay_once">Egyszer kell fizetni. Nincs előfizetés, semmi sem újul meg</string>
     <string name="pay_3">Google-fiókja összes androidos telefonján és táblagépén</string>
     <string name="pay_4">Soha nincs reklám</string>
+    <string name="pay_site">A slashtype.co oldalon regisztrálsz és fizetsz. Ezután ez a telefon magától feloldódik, és a Mac vagy a windowsos géped is használhatja ugyanezeket a szövegeket.</string>
     <string name="yours">Az Öné. Köszönjük!</string>
     <string name="unlock_for">Feloldás ennyiért: %1$s</string>
     <string name="unlock">Feloldás</string>

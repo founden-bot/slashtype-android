@@ -83,6 +83,7 @@
     <string name="pay_once">Einmal zahlen. Kein Abo, nichts verlängert sich</string>
     <string name="pay_3">Auf allen Android-Geräten deines Google-Kontos</string>
     <string name="pay_4">Nie Werbung</string>
+    <string name="pay_site">Du meldest dich auf slashtype.co an und zahlst dort. Danach wird dieses Handy von selbst freigeschaltet, und dein Mac oder Windows-PC kann dieselben Texte nutzen.</string>
     <string name="yours">Gehört dir. Danke!</string>
     <string name="unlock_for">Freischalten für %1$s</string>
     <string name="unlock">Freischalten</string>

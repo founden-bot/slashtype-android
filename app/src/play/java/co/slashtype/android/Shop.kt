@@ -91,6 +91,10 @@ class Shop private constructor(context: Context) {
 
     companion object {
         const val UNLIMITED = "unlimited_snippets"
+        /** This edition sells in the app (the other one, src/web, on slashtype.co). */
+        const val ON_SITE = false
+        /** The store this copy came from, as the site counts it. */
+        @Suppress("UNUSED_PARAMETER") fun from(context: Context) = "android"
         @Volatile private var one: Shop? = null
         fun of(context: Context): Shop = one ?: synchronized(this) { one ?: Shop(context.applicationContext).also { one = it } }
     }

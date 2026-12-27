@@ -83,6 +83,7 @@
     <string name="pay_once">Un solo pago. Sin suscripción, nada se renueva</string>
     <string name="pay_3">En todos los Android de tu cuenta de Google</string>
     <string name="pay_4">Sin anuncios, nunca</string>
+    <string name="pay_site">Te registras y pagas en slashtype.co. Después este móvil se desbloquea solo, y tu Mac o PC con Windows puede usar los mismos textos.</string>
     <string name="yours">Es tuyo. ¡Gracias!</string>
     <string name="unlock_for">Desbloquear por %1$s</string>
     <string name="unlock">Desbloquear</string>

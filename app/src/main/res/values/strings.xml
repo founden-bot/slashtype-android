@@ -84,6 +84,7 @@
     <string name="pay_once">Pay once. No subscription, nothing renews</string>
     <string name="pay_3">On all Android phones and tablets of your Google account</string>
     <string name="pay_4">No ads, ever</string>
+    <string name="pay_site">You sign up and pay on slashtype.co. This phone then unlocks by itself, and your Mac or Windows PC can use the same snippets.</string>
     <string name="yours">Yours. Thank you!</string>
     <string name="unlock_for">Unlock for %1$s</string>
     <string name="unlock">Unlock</string>

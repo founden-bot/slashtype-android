@@ -110,7 +110,7 @@ fun App(activity: MainActivity) {
                 if (cloud.connected) scope.launch { chosen.forEach { cloud.add(it) } }
             }) else back()
             SETTINGS -> SettingsScreen(activity, library, cloud, shop, onSetup = { go(SETUP) }, onTry = { go(TRY) }, onPay = { go(PAY) }, onBack = ::back)
-            PAY -> Paywall(shelf, shop, onBuy = { shop.buy(activity) }, onTerms = { activity.web("${Cloud.SITE}/legal/terms") }, onBack = ::back)
+            PAY -> Paywall(activity, cloud, shelf, shop, onBuy = { shop.buy(activity) }, onTerms = { activity.web("${Cloud.SITE}/legal/terms") }, onBack = ::back)
         }
     }
 }
@@ -420,9 +420,6 @@ private fun Line(title: String, text: String? = null, onClick: (() -> Unit)? = n
 private fun SettingsScreen(activity: MainActivity, library: Library, cloud: Cloud, shop: Shop, onSetup: () -> Unit, onTry: () -> Unit, onPay: () -> Unit, onBack: () -> Unit) {
     val shelf = library.shelf
     val scope = rememberCoroutineScope()
-    var pairing by remember { mutableStateOf<Cloud.Pairing?>(null) }
-    var offline by remember { mutableStateOf(false) }
-    pairing?.let { p -> LaunchedEffect(p) { cloud.finish(p); pairing = null } }
     Page(stringResource(R.string.settings), onBack) { p ->
         Content(p) {
             Panel {
@@ -436,11 +433,10 @@ private fun SettingsScreen(activity: MainActivity, library: Library, cloud: Clou
             BoardPanel(activity) { onTry() }
             Panel {
                 if (shelf.unlimited) Line(stringResource(R.string.unlimited), stringResource(R.string.yours))
-                else { Line(stringResource(R.string.unlimited), stringResource(R.string.pay_once), onPay) { shop.price?.let { Text(it, fontWeight = FontWeight.SemiBold) } }; TextButton({ shop.owned(ask = true) }) { Text(stringResource(R.string.restore)) } }
+                else { Line(stringResource(R.string.unlimited), stringResource(R.string.pay_once), onPay) { shop.price?.let { Text(it, fontWeight = FontWeight.SemiBold) } }; if (!Shop.ON_SITE) TextButton({ shop.owned(ask = true) }) { Text(stringResource(R.string.restore)) } }
             }
             Panel {
                 Head(stringResource(R.string.computer_title))
-                val open = pairing
                 when {
                     cloud.connected -> {
                         Soft(stringResource(R.string.computer_connected))
@@ -450,16 +446,9 @@ private fun SettingsScreen(activity: MainActivity, library: Library, cloud: Clou
                         }
                         Line(stringResource(R.string.account), onClick = { activity.web("${Cloud.SITE}/app/settings") })
                     }
-                    open != null -> {
-                        Soft(stringResource(R.string.code_text))
-                        Text(open.code, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 26.sp)
-                        Big(stringResource(R.string.go_on), { activity.web(open.url) })
-                        TextButton({ pairing = null }) { Text(stringResource(R.string.cancel)) }
-                    }
-                    else -> {
+                    else -> Connect(activity, cloud) { begin ->
                         Soft(stringResource(R.string.computer_text))
-                        OutlinedButton({ offline = false; scope.launch { try { pairing = cloud.startPairing() } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; offline = true } } }, Modifier.fillMaxWidth().testTag("connect"), shape = RoundedCornerShape(16.dp)) { Text(stringResource(R.string.connect)) }
-                        if (offline) Text(stringResource(R.string.offline), color = MaterialTheme.colorScheme.error)
+                        OutlinedButton(begin, Modifier.fillMaxWidth().testTag("connect"), shape = RoundedCornerShape(16.dp)) { Text(stringResource(R.string.connect)) }
                     }
                 }
             }
@@ -475,14 +464,37 @@ private fun SettingsScreen(activity: MainActivity, library: Library, cloud: Clou
     News(shop)
 }
 
+/** Connects this phone to a library: `start` draws what begins it, then the code stands here until it was typed on slashtype.co. */
 @Composable
-private fun Paywall(shelf: Library.Shelf, shop: Shop, onBuy: () -> Unit, onTerms: () -> Unit, onBack: () -> Unit) {
+private fun Connect(activity: MainActivity, cloud: Cloud, start: @Composable (begin: () -> Unit) -> Unit) {
+    val scope = rememberCoroutineScope()
+    var pairing by remember { mutableStateOf<Cloud.Pairing?>(null) }
+    var offline by remember { mutableStateOf(false) }
+    val open = pairing
+    if (open != null) {
+        LaunchedEffect(open) { cloud.finish(open); pairing = null }
+        Soft(stringResource(R.string.code_text))
+        Text(open.code, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 26.sp)
+        Big(stringResource(R.string.go_on), { activity.web(open.url) })
+        TextButton({ pairing = null }) { Text(stringResource(R.string.cancel)) }
+    } else {
+        start { offline = false; scope.launch { try { pairing = cloud.startPairing() } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; offline = true } } }
+        if (offline) Text(stringResource(R.string.offline), color = MaterialTheme.colorScheme.error)
+    }
+}
+
+@Composable
+private fun Paywall(activity: MainActivity, cloud: Cloud, shelf: Library.Shelf, shop: Shop, onBuy: () -> Unit, onTerms: () -> Unit, onBack: () -> Unit) {
     Page(stringResource(R.string.unlimited), onBack) { p ->
         Content(p) {
             Text(stringResource(if (shelf.full) R.string.pay_full else R.string.pay_more, Library.FREE), style = MaterialTheme.typography.titleMedium)
-            Panel { listOf(R.string.pay_1, R.string.pay_once, R.string.pay_3, R.string.pay_4).forEach { Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { Icon(painterResource(R.drawable.ic_check), null, Modifier.size(22.dp), MaterialTheme.colorScheme.primary); Text(stringResource(it)) } } }
+            Panel { listOfNotNull(R.string.pay_1, R.string.pay_once, R.string.pay_3.takeIf { !Shop.ON_SITE }, R.string.pay_4).forEach { Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { Icon(painterResource(R.drawable.ic_check), null, Modifier.size(22.dp), MaterialTheme.colorScheme.primary); Text(stringResource(it)) } } }
             if (shelf.unlimited) Head(stringResource(R.string.yours))
-            else {
+            else if (Shop.ON_SITE) {
+                Soft(stringResource(R.string.pay_site))
+                if (cloud.connected) Big(stringResource(R.string.unlock), onBuy, "unlock")
+                else Connect(activity, cloud) { begin -> Big(stringResource(R.string.unlock), begin, "unlock") }
+            } else {
                 val price = shop.price
                 Big(if (price != null) stringResource(R.string.unlock_for, price) else stringResource(R.string.unlock), onBuy, "unlock")
                 TextButton({ shop.owned(ask = true) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.restore)) }

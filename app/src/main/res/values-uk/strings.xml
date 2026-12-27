@@ -83,6 +83,7 @@
     <string name="pay_once">Один платіж. Без підписки й поновлень</string>
     <string name="pay_3">На всіх телефонах і планшетах Android із вашим обліковим записом Google</string>
     <string name="pay_4">Жодної реклами, ніколи</string>
+    <string name="pay_site">Ви реєструєтеся й платите на slashtype.co. Після цього обмеження на цьому телефоні зникне саме, а ваш Mac або комп\'ютер з Windows зможе використовувати ті самі тексти.</string>
     <string name="yours">Тепер це ваше. Дякуємо!</string>
     <string name="unlock_for">Зняти обмеження за %1$s</string>
     <string name="unlock">Зняти обмеження</string>

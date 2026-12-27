@@ -83,6 +83,7 @@
     <string name="pay_once">Πληρώνετε μία φορά. Χωρίς συνδρομή, τίποτα δεν ανανεώνεται</string>
     <string name="pay_3">Σε όλα τα τηλέφωνα και τάμπλετ Android του Λογαριασμού σας Google</string>
     <string name="pay_4">Ποτέ διαφημίσεις</string>
+    <string name="pay_site">Κάνετε εγγραφή και πληρώνετε στο slashtype.co. Έπειτα αυτό το τηλέφωνο ξεκλειδώνει μόνο του, και το Mac ή το PC σας με Windows μπορεί να χρησιμοποιεί τα ίδια κείμενα.</string>
     <string name="yours">Είναι δικό σας. Ευχαριστούμε!</string>
     <string name="unlock_for">Ξεκλείδωμα με %1$s</string>
     <string name="unlock">Ξεκλείδωμα</string>

@@ -83,6 +83,7 @@
     <string name="pay_once">Tek ödeme. Abonelik yok, yenileme yok</string>
     <string name="pay_3">Google Hesabınızdaki tüm Android telefon ve tabletlerde</string>
     <string name="pay_4">Hiçbir zaman reklam yok</string>
+    <string name="pay_site">slashtype.co üzerinde kaydolur ve orada ödersiniz. Ardından bu telefonun kilidi kendiliğinden açılır ve Mac\'iniz veya Windows bilgisayarınız aynı metinleri kullanabilir.</string>
     <string name="yours">Artık sizin. Teşekkürler!</string>
     <string name="unlock_for">%1$s karşılığında sınırı kaldır</string>
     <string name="unlock">Sınırı kaldır</string>

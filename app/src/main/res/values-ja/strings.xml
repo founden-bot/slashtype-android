@@ -83,6 +83,7 @@
     <string name="pay_once">お支払いは1回だけ。定期購入ではなく、自動更新もありません</string>
     <string name="pay_3">お使いのGoogleアカウントのAndroidスマートフォンとタブレットすべてで使えます</string>
     <string name="pay_4">広告はずっとなし</string>
+    <string name="pay_site">slashtype.coで登録してお支払いください。そのあと、このスマートフォンの制限は自動で解除され、MacやWindows PCでも同じ定型文を使えます。</string>
     <string name="yours">購入済みです。ありがとうございます！</string>
     <string name="unlock_for">%1$sで無制限にする</string>
     <string name="unlock">無制限にする</string>

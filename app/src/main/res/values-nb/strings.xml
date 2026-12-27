@@ -83,6 +83,7 @@
     <string name="pay_once">Betal én gang. Ikke noe abonnement, ingenting fornyes</string>
     <string name="pay_3">På alle Android-telefoner og -nettbrett med Google-kontoen din</string>
     <string name="pay_4">Aldri reklame</string>
+    <string name="pay_site">Du registrerer deg og betaler på slashtype.co. Deretter låses telefonen opp av seg selv, og Mac-en eller Windows-PC-en din kan bruke de samme tekstene.</string>
     <string name="yours">Nå er det ditt. Takk!</string>
     <string name="unlock_for">Lås opp for %1$s</string>
     <string name="unlock">Lås opp</string>

@@ -83,6 +83,7 @@
     <string name="pay_once">จ่ายครั้งเดียว ไม่ใช่การสมัครสมาชิก ไม่มีการต่ออายุ</string>
     <string name="pay_3">ใช้ได้บนโทรศัพท์และแท็บเล็ต Android ทุกเครื่องในบัญชี Google ของคุณ</string>
     <string name="pay_4">ไม่มีโฆษณาตลอดไป</string>
+    <string name="pay_site">คุณสมัครและชำระเงินที่ slashtype.co จากนั้นโทรศัพท์เครื่องนี้จะปลดล็อกเอง และ Mac หรือ PC ที่ใช้ Windows ของคุณก็ใช้ข้อความเดียวกันได้</string>
     <string name="yours">ปลดล็อกแล้ว ขอบคุณ</string>
     <string name="unlock_for">ปลดล็อกในราคา %1$s</string>
     <string name="unlock">ปลดล็อก</string>

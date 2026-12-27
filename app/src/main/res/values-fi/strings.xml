@@ -83,6 +83,7 @@
     <string name="pay_once">Maksa kerran. Ei tilausta, mikään ei uusiudu</string>
     <string name="pay_3">Kaikilla Google-tilisi Android-puhelimilla ja -tableteilla</string>
     <string name="pay_4">Ei koskaan mainoksia</string>
+    <string name="pay_site">Rekisteröidyt ja maksat osoitteessa slashtype.co. Sen jälkeen rajoitus poistuu tästä puhelimesta itsestään, ja Macisi tai Windows-tietokoneesi voi käyttää samoja tekstejä.</string>
     <string name="yours">Nyt se on sinun. Kiitos!</string>
     <string name="unlock_for">Avaa hintaan %1$s</string>
     <string name="unlock">Avaa rajaton käyttö</string>

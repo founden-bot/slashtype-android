@@ -25,6 +25,7 @@ class Cloud private constructor(context: Context) {
     private class Refused(val status: Int, val reason: String) : Exception()
 
     private val library = Library.of(context)
+    private val from = Shop.from(context)
     private val file = File(context.noBackupFilesDir, "library-key")
     private var key: String? = runCatching { file.readText() }.getOrNull()
         set(value) { field = value; if (value == null) file.delete() else file.writeText(value); connected = value != null }
@@ -33,7 +34,7 @@ class Cloud private constructor(context: Context) {
     var reading by mutableStateOf(false)
         private set
 
-    suspend fun startPairing(): Pairing = send("/api/apps/pair", form = mapOf("app" to "android", "from" to "android"))
+    suspend fun startPairing(): Pairing = send("/api/apps/pair", form = mapOf("app" to "android", "from" to from))
         .let { Pairing(it.getString("code"), it.getString("secret"), it.getString("url")) }
 
     /** Asks until the person confirmed the code on slashtype.co. True once connected; false when the code ran out. */
@@ -58,6 +59,8 @@ class Cloud private constructor(context: Context) {
                 val old = known[s.keyword]
                 if (old != null) s.copy(id = old.id, folder = old.folder) else s
             }) }
+            // Sold on slashtype.co in this edition: a full library has no limit here either.
+            if (Shop.ON_SITE) a.optJSONObject("plan")?.let { plan -> library.change { it.copy(unlimited = plan.optBoolean("personal")) } }
         } catch (_: Exception) {
             // Offline, or the site does not answer: the snippets stay as they were last time.
         } finally { reading = false }
@@ -72,7 +75,7 @@ class Cloud private constructor(context: Context) {
         when (e.reason) { "exists" -> Added.EXISTS; "limit" -> Added.LIMIT; else -> Added.NO }
     } catch (_: IOException) { Added.OFFLINE }
 
-    fun disconnect() { key = null; library.change { it.copy(synced = emptyList()) } }
+    fun disconnect() { key = null; library.change { it.copy(synced = emptyList(), unlimited = it.unlimited && !Shop.ON_SITE) } }
 
     private suspend fun send(path: String, withKey: Boolean = false, form: Map<String, String>? = null, json: JSONObject? = null): JSONObject = withContext(Dispatchers.IO) {
         val line = URL(SITE + path).openConnection() as HttpURLConnection

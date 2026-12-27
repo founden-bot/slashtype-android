@@ -62,13 +62,12 @@ class MainActivity : ComponentActivity() {
         try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address))) } catch (_: ActivityNotFoundException) { }
     }
 
-    /** Google Play's own small card, once, after the app has shown its use. */
+    /** The store's own small card, once, after the app has shown its use. */
     fun askToRate() {
         val library = Library.of(this)
         if (library.shelf.askedToRate || library.shelf.typed < 8) return
         library.change { it.copy(askedToRate = true) }
-        val desk = com.google.android.play.core.review.ReviewManagerFactory.create(this)
-        desk.requestReviewFlow().addOnSuccessListener { desk.launchReviewFlow(this, it) }
+        Rating.ask(this)
     }
 
     companion object {

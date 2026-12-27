@@ -3,8 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       only: { description: 'What to try afterwards: Walk, TypingTest, Pictures, or empty for the first two', default: '' }
+      edition: { description: 'play (Google Play) or web (every other store)', default: 'play' }
 permissions: { contents: write }
-env: { BUILD_NUMBER: '${{ github.run_number }}' }
+env: { BUILD_NUMBER: '${{ github.run_number }}', EDITION: '${{ inputs.edition }}' }
 jobs:
   app:
     runs-on: ubuntu-24.04
@@ -20,7 +21,7 @@ jobs:
           import glob, xml.etree.ElementTree as e
           for f in glob.glob('app/build/test-results/**/*.xml', recursive=True): r = e.parse(f).getroot(); print('RULES', r.get('tests'), 'tests,', r.get('failures'), 'failed')
           P
-      - run: gh release create "build-$BUILD_NUMBER" out/* --prerelease --title "Build $BUILD_NUMBER" --notes "Unsigned build of $GITHUB_SHA, for tests."
+      - run: gh release create "build-$BUILD_NUMBER" out/* --prerelease --title "Build $BUILD_NUMBER" --notes "Unsigned build of $GITHUB_SHA ($EDITION), for tests."
         env: { GH_TOKEN: '${{ github.token }}' }
   release:
     runs-on: ubuntu-24.04

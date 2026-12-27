@@ -3,7 +3,12 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// Which stores a build is for: "play" (Google Play) or "web" (every other store; without Google's parts, sold on slashtype.co).
+val edition = System.getenv("EDITION")?.takeIf { it.isNotBlank() } ?: "play"
+require(edition == "play" || edition == "web") { "no such edition: $edition" }
+
 android {
+    sourceSets.named("main") { kotlin.directories += "src/$edition/java" }
     namespace = "co.slashtype.android"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
     defaultConfig {
@@ -36,8 +41,10 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.activity:activity-compose:1.13.1")
     implementation("androidx.core:core-ktx:1.20.0")
-    implementation("com.android.billingclient:billing:9.2.1")
-    implementation("com.google.android.play:review:2.0.2")
+    if (edition == "play") {
+        implementation("com.android.billingclient:billing:9.2.1")
+        implementation("com.google.android.play:review:2.0.2")
+    }
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
     androidTestImplementation("androidx.test:runner:1.7.0")

@@ -83,6 +83,7 @@
     <string name="pay_once">Trả một lần. Không phải gói thuê bao, không tự động gia hạn</string>
     <string name="pay_3">Dùng trên mọi điện thoại và máy tính bảng Android thuộc Tài khoản Google của bạn</string>
     <string name="pay_4">Không bao giờ có quảng cáo</string>
+    <string name="pay_site">Bạn đăng ký và thanh toán trên slashtype.co. Sau đó điện thoại này tự mở khóa, và máy Mac hoặc PC Windows của bạn có thể dùng cùng các đoạn văn bản.</string>
     <string name="yours">Đã mở khóa. Cảm ơn bạn!</string>
     <string name="unlock_for">Mở khóa với giá %1$s</string>
     <string name="unlock">Mở khóa</string>

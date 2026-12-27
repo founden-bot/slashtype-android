@@ -83,6 +83,7 @@
     <string name="pay_once">ادفع مرة واحدة. لا اشتراك ولا تجديد</string>
     <string name="pay_3">على كل هواتف Android وأجهزته اللوحية المرتبطة بحسابك على Google</string>
     <string name="pay_4">لا إعلانات أبدًا</string>
+    <string name="pay_site">تُنشئ حسابًا وتدفع على slashtype.co. بعدها يُفتح هذا الهاتف من تلقاء نفسه، ويمكن لجهاز Mac أو Windows استخدام النصوص نفسها.</string>
     <string name="yours">أصبحت ملكك. شكرًا!</string>
     <string name="unlock_for">إزالة الحد مقابل %1$s</string>
     <string name="unlock">إزالة الحد</string>

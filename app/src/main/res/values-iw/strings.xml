@@ -83,6 +83,7 @@
     <string name="pay_once">משלמים פעם אחת. בלי מינוי ובלי חידושים</string>
     <string name="pay_3">בכל הטלפונים והטאבלטים של Android בחשבון Google שלכם</string>
     <string name="pay_4">בלי פרסומות, אף פעם</string>
+    <string name="pay_site">נרשמים ומשלמים ב-slashtype.co. לאחר מכן הטלפון הזה נפתח מעצמו, וגם ה-Mac או מחשב ה-Windows שלך יכול להשתמש באותם טקסטים.</string>
     <string name="yours">זה שלכם. תודה!</string>
     <string name="unlock_for">הסרת ההגבלה ב-%1$s</string>
     <string name="unlock">הסרת ההגבלה</string>
