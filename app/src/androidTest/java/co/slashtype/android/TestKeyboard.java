@@ -28,6 +28,14 @@ public class TestKeyboard extends InputMethodService {
             long gap = i.getLongExtra("gap", 60);
             if (i.getBooleanExtra("paste", false)) { InputConnection to = getCurrentInputConnection(); if (to != null) to.commitText(text, 1); word = ""; return; }
             for (int n = 0; n < text.length(); n++) { char ch = text.charAt(n); main.postDelayed(() -> key(ch), gap * (n + 1)); }
+            // Choosing a candidate is part of composing the word. Use the same
+            // connection as the letters and leave the composing span in place.
+            String candidate = i.getStringExtra("candidate");
+            if (candidate != null) main.postDelayed(() -> {
+                InputConnection to = getCurrentInputConnection();
+                if (to != null) to.commitText(candidate, 1);
+                word = "";
+            }, gap * text.length() + 850);
         }
     };
 

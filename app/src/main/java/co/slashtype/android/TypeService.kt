@@ -18,6 +18,8 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.RequiresApi
+import java.util.concurrent.Semaphore
+import java.util.concurrent.TimeUnit
 
 /**
  * Types a snippet where its keyword was typed, with whatever keyboard the person uses.
@@ -102,12 +104,14 @@ class TypeService : AccessibilityService() {
     // WebView can expose the selection only on the event, not on the refreshed node.
     private class Selection(val node: AccessibilityNodeInfo, val from: Int, val to: Int, val whenSent: Long)
     @Volatile private var selection: Selection? = null
+    private val selectionChanged = Semaphore(0)
 
     private fun moved(event: AccessibilityEvent) {
         if (busy) {
             selection = if (event.isPassword) null else event.source?.let {
                 Selection(it, event.fromIndex, event.toIndex, event.eventTime)
             }
+            selectionChanged.release()
         }
         if (!bar.isShown || busy || event.isPassword) return
         val text = event.text.firstOrNull()?.toString() ?: return
@@ -305,10 +309,15 @@ class TypeService : AccessibilityService() {
                 }
                 return false
             }
+            selectionChanged.drainPermits()
             selection = null
             if (!matches() || !select(at, end)) return false
-            for (look in 1..12) {
-                Thread.sleep(40)
+            // A WebView can deliver the selection event more than a second after
+            // accepting the request. Wake on that event and also check the field
+            // itself for editors that report the selection only on their node.
+            val until = SystemClock.uptimeMillis() + 2200
+            while (true) {
+                selectionChanged.tryAcquire(120, TimeUnit.MILLISECONDS)
                 if (!matches()) return false
                 if (selected()) {
                     val target = at + plain.length + caret - end
@@ -321,12 +330,15 @@ class TypeService : AccessibilityService() {
                     if (target > at + plain.length) select(target)
                     return true
                 }
-                if (look == 12) {
-                    if (BuildConfig.DEBUG) Log.d("TYPED", "unconfirmed selection " + node.textSelectionStart + ":" + node.textSelectionEnd + " event " + selection?.from + ":" + selection?.to)
-                    select(caret)
+                val event = selection
+                // A new cursor position is the person's. Never pull it back.
+                if (event != null && event.whenSent >= requested && event.from == event.to && event.from != caret && event.node == node) return false
+                if (SystemClock.uptimeMillis() >= until) {
+                    if (BuildConfig.DEBUG) Log.d("TYPED", "unconfirmed selection " + node.textSelectionStart + ":" + node.textSelectionEnd + " event " + event?.from + ":" + event?.to)
+                    if (event == null && node.textSelectionStart == caret && node.textSelectionEnd == caret) select(caret)
+                    return false
                 }
             }
-            return false
         }
         // What was typed behind the keyword goes on where the snippet puts the cursor.
         val first = filled.text.dropLast(filled.cursorBack).filter { it != Placeholders.CLIPBOARD }

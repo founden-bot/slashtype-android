@@ -79,7 +79,7 @@ class TypingTest {
         Thread.sleep(800)
     }
 
-    private fun send(text: String, gap: Long, paste: Boolean = false, editor: String = tests.context.packageName) {
+    private fun send(text: String, gap: Long, paste: Boolean = false, editor: String = tests.context.packageName, candidate: String? = null) {
         var tries = 0
         wait("the keyboard to connect to the test field", 20_000) {
             if (++tries % 25 == 0 && editor == tests.context.packageName) {
@@ -92,8 +92,8 @@ class TypingTest {
             }, null, Activity.RESULT_OK, null, null)
             done.await(2, TimeUnit.SECONDS) && attached
         }
-        app.sendBroadcast(Intent("co.slashtype.test.TYPE").setPackage(tests.context.packageName).putExtra("text", text).putExtra("gap", gap).putExtra("paste", paste))
-        Thread.sleep(gap * text.length + 900)
+        app.sendBroadcast(Intent("co.slashtype.test.TYPE").setPackage(tests.context.packageName).putExtra("text", text).putExtra("gap", gap).putExtra("paste", paste).putExtra("candidate", candidate))
+        Thread.sleep(gap * text.length + 900 + if (candidate != null) 850 else 0)
     }
 
     private fun read(): String {
@@ -128,7 +128,7 @@ class TypingTest {
     @Test fun convertedKana() = chosen("はい /じゅうしょ", "住所", "はい 東京都港区1-2-3")
     @Test fun wideSlash() = chosen("はい ／じゅうしょ", "住所", "はい 東京都港区1-2-3")
     private fun chosen(typed: String, choice: String, becomes: String) {
-        field("plain"); send(typed, PACE); send(choice, 0, paste = true)
+        field("plain"); send(typed, PACE, candidate = choice)
         var got = read()
         for (more in 1..10) { if (got == becomes) break; Thread.sleep(300); got = read() }
         assertEquals(becomes, got)
