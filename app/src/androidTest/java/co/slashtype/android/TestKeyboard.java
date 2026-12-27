@@ -19,6 +19,11 @@ public class TestKeyboard extends InputMethodService {
     private String word = "";
     private final BroadcastReceiver orders = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
+            if (i.getBooleanExtra("ready", false)) {
+                EditorInfo info = getCurrentInputEditorInfo();
+                if (getCurrentInputConnection() != null && info != null && c.getPackageName().equals(info.packageName)) setResultData("ready");
+                return;
+            }
             String text = i.getStringExtra("text");
             long gap = i.getLongExtra("gap", 60);
             if (i.getBooleanExtra("paste", false)) { InputConnection to = getCurrentInputConnection(); if (to != null) to.commitText(text, 1); word = ""; return; }

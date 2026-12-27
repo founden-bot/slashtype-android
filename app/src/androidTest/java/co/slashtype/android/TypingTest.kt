@@ -74,6 +74,14 @@ class TypingTest {
     }
 
     private fun send(text: String, gap: Long, paste: Boolean = false) {
+        wait("the keyboard to connect to the test field", 20_000) {
+            val done = CountDownLatch(1)
+            var attached = false
+            app.sendOrderedBroadcast(Intent("co.slashtype.test.TYPE").setPackage(tests.context.packageName).putExtra("ready", true), null, object : BroadcastReceiver() {
+                override fun onReceive(c: Context, i: Intent) { attached = resultData == "ready"; done.countDown() }
+            }, null, Activity.RESULT_OK, null, null)
+            done.await(2, TimeUnit.SECONDS) && attached
+        }
         app.sendBroadcast(Intent("co.slashtype.test.TYPE").setPackage(tests.context.packageName).putExtra("text", text).putExtra("gap", gap).putExtra("paste", paste))
         Thread.sleep(gap * text.length + 900)
     }
