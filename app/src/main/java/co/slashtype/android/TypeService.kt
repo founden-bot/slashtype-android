@@ -262,19 +262,28 @@ class TypeService : AccessibilityService() {
         fun select(from: Int, to: Int = from) = node.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, Bundle().apply {
             putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, from); putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, to)
         })
-        /** A page that is behind still moves its cursor for the letters before: the keyword is chosen once the page says so. */
-        fun chosen(from: Int, to: Int): Boolean {
-            for (look in 0..11) {
-                if (look % 4 == 0 && !select(from, to)) return false
-                Thread.sleep(40); node.refresh()
-                if (node.textSelectionStart == from && node.textSelectionEnd == to) break
+        // A rich editor processes selection asynchronously. An accepted request does not tell us
+        // where the next paste will land. Keep the formatting and never replace the whole field
+        // if the editor cannot confirm that it still has this keyword selected.
+        if (isFormatted(node) && plain == filled.text) {
+            fun matches() = node.refresh() && !node.isPassword && node.isEditable &&
+                node.text?.toString()?.let { it.startsWith(typed, at) && it.take(at) == text.take(at) } == true
+            fun selected() = node.textSelectionStart == at && node.textSelectionEnd == end
+            if (!matches() || !select(at, end)) return false
+            for (look in 1..12) {
+                Thread.sleep(40)
+                if (!matches()) return false
+                if (selected()) {
+                    val following = (node.text?.length ?: 0) - text.length
+                    val target = at + plain.length + (cursor - end + following).coerceAtLeast(0)
+                    getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Slashtype", plain))
+                    if (!matches() || !selected() || !node.performAction(AccessibilityNodeInfo.ACTION_PASTE)) return false
+                    if (target > at + plain.length) select(target)
+                    return true
+                }
+                if (look % 4 == 0 && look < 12 && !select(at, end)) return false
             }
-            return true
-        }
-        // A web page's formatted text would lose its format with a new text: there the snippet goes over the keyword alone.
-        if (isFormatted(node) && plain == filled.text && chosen(at, end)) {
-            getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Slashtype", plain))
-            if (node.performAction(AccessibilityNodeInfo.ACTION_PASTE)) { if (cursor > end) select(at + plain.length + cursor - end); return true }
+            return false
         }
         // What was typed behind the keyword goes on where the snippet puts the cursor.
         val first = filled.text.dropLast(filled.cursorBack).filter { it != Placeholders.CLIPBOARD }

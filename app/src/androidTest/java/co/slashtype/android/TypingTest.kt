@@ -120,8 +120,10 @@ class TypingTest {
     @Test fun webTextBox() = types("web-text", "Come to /addr please", "Come to $address please")
     @Test fun webTextBoxFast() = types("web-text", "ok /late thanks", "ok Running about 10 minutes late, sorry! thanks", FAST)
 
-    @Test fun webFormattedTextKeepsItsFormat() {
-        field("web-rich", "<b>Hello</b> Anna,&nbsp;"); send("/late bye", 2 * PACE)
+    @Test fun webFormattedTextKeepsItsFormat() = formatted(2 * PACE)
+    @Test fun webFormattedTextFast() = formatted(FAST)
+    private fun formatted(pace: Long) {
+        field("web-rich", "<b>Hello</b> Anna,&nbsp;"); send("/late bye", pace)
         val becomes = "<b>Hello</b> Anna, Running about 10 minutes late, sorry! bye"
         var got = read().replace("&nbsp;", " ")
         for (more in 1..10) { if (got == becomes) break; Thread.sleep(300); got = read().replace("&nbsp;", " ") }
