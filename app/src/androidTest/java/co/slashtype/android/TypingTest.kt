@@ -57,7 +57,9 @@ class TypingTest {
             shell("settings put secure accessibility_enabled 1")
         }
         val board = "${tests.context.packageName}/co.slashtype.android.TestKeyboard"
-        shell("ime enable $board"); shell("ime set $board")
+        if (shell("settings get secure default_input_method").trim() != board) {
+            shell("ime enable $board"); shell("ime set $board")
+        }
         wait("the service") { TypeService.running != null }
         assertTrue(TypeService.isOn(app))
     }
@@ -68,13 +70,21 @@ class TypingTest {
     }
 
     private fun field(kind: String, start: String = "") {
-        app.startActivity(Intent().setClassName(tests.context.packageName, "co.slashtype.android.TestFields").putExtra("kind", kind).putExtra("start", start).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
-        phone.wait(Until.hasObject(By.pkg(tests.context.packageName)), 5000)
-        Thread.sleep(if (first) 5000 else 1500); first = false
+        app.startActivity(Intent().setClassName(tests.context.packageName, "co.slashtype.android.TestFields").putExtra("kind", kind).putExtra("start", start).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        // The window can appear while a fresh WebView is still attaching. A visible
+        // keyboard alone doesn't mean Android has an accessible editor yet.
+        Thread.sleep(if (first) 3000 else 500); first = false
+        val editor = By.clazz("android.widget.EditText").pkg(tests.context.packageName).focused(true)
+        assertTrue("Android exposes the focused $kind editor", phone.wait(Until.hasObject(editor), 12000))
+        Thread.sleep(800)
     }
 
     private fun send(text: String, gap: Long, paste: Boolean = false, editor: String = tests.context.packageName) {
+        var tries = 0
         wait("the keyboard to connect to the test field", 20_000) {
+            if (++tries % 25 == 0 && editor == tests.context.packageName) {
+                app.sendBroadcast(Intent("co.slashtype.test.SHOW_KEYBOARD").setPackage(editor))
+            }
             val done = CountDownLatch(1)
             var attached = false
             app.sendOrderedBroadcast(Intent("co.slashtype.test.TYPE").setPackage(tests.context.packageName).putExtra("ready", true).putExtra("editor", editor), null, object : BroadcastReceiver() {

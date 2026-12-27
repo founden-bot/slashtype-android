@@ -21,6 +21,14 @@ public class TestFields extends Activity {
     private View field;
     private final BroadcastReceiver orders = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
+            if ("co.slashtype.test.SHOW_KEYBOARD".equals(i.getAction())) {
+                if (field != null && field.hasWindowFocus()) {
+                    field.requestFocus();
+                    getSystemService(InputMethodManager.class).restartInput(field);
+                    keyboard(field);
+                }
+                return;
+            }
             if (field instanceof EditText) { setResultData(((EditText) field).getText().toString()); return; }
             PendingResult r = goAsync();
             ((WebView) field).evaluateJavascript("(function(){var f=document.getElementById('f');return f.value!==undefined?f.value:f.innerHTML})()", v -> {
@@ -33,6 +41,7 @@ public class TestFields extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         IntentFilter f = new IntentFilter("co.slashtype.test.READ");
+        f.addAction("co.slashtype.test.SHOW_KEYBOARD");
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(orders, f, Context.RECEIVER_EXPORTED); else registerReceiver(orders, f);
         show(getIntent());
     }
