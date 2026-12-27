@@ -130,9 +130,10 @@ class TypingTest {
 
     @Test fun webFormattedTextKeepsItsFormat() = formatted(2 * PACE)
     @Test fun webFormattedTextFast() = formatted(FAST)
-    private fun formatted(pace: Long) {
-        field("web-rich", "<b>Hello</b> Anna,&nbsp;"); send("/late bye", pace)
-        val becomes = "<b>Hello</b> Anna, Running about 10 minutes late, sorry! bye"
+    @Test fun webFormattedTextNoSuffix() = formatted(PACE, "<i>One</i> <b>two</b> three,", "")
+    private fun formatted(pace: Long, greeting: String = "<b>Hello</b> Anna,", suffix: String = " bye") {
+        field("web-rich", "$greeting&nbsp;"); send("/late$suffix", pace)
+        val becomes = "$greeting Running about 10 minutes late, sorry!$suffix"
         var got = read().replace("&nbsp;", " ")
         for (more in 1..10) { if (got == becomes) break; Thread.sleep(300); got = read().replace("&nbsp;", " ") }
         Log.i("TYPED", "web-rich -> $got")

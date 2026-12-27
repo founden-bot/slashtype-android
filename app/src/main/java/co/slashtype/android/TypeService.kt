@@ -101,15 +101,13 @@ class TypeService : AccessibilityService() {
     }
 
     // WebView can expose the selection only on the event, not on the refreshed node.
-    private class Selection(val node: AccessibilityNodeInfo, val from: Int, val to: Int, val length: Int, val whenSent: Long)
+    private class Selection(val node: AccessibilityNodeInfo, val from: Int, val to: Int, val whenSent: Long)
     @Volatile private var selection: Selection? = null
 
     private fun moved(event: AccessibilityEvent) {
         if (busy) {
             selection = if (event.isPassword) null else event.source?.let {
-                val n = event.text.firstOrNull()?.length ?: -1
-                if (BuildConfig.DEBUG) Log.d("TYPED", "range ${event.fromIndex}:${event.toIndex} count ${event.itemCount} length $n source ${it.text?.length} here ${it == field}")
-                Selection(it, event.fromIndex, event.toIndex, n, event.eventTime)
+                Selection(it, event.fromIndex, event.toIndex, event.eventTime)
             }
         }
         if (!bar.isShown || busy || event.isPassword) return
@@ -283,24 +281,31 @@ class TypeService : AccessibilityService() {
         // where the next paste will land. Keep the formatting and never replace the whole field
         // if the editor cannot confirm that it still has this keyword selected.
         if (isFormatted(node) && plain == filled.text) {
-            // The editing host accepts offsets into its whole text. WebView can report
-            // offsets within the last text run instead, e.g. after a bold greeting.
-            // Anchor that run at the last known insertion point in this exact field.
             val last = reported ?: ready
             if (!text.startsWith(last) || !last.startsWith(ahead + typed) || at != ahead.length) return false
             val caret = last.length
-            val origin = selection?.takeIf { it.node == node && it.from == it.to && it.to in 0..caret &&
-                (it.length == text.length || it.length == it.to + text.length - caret) }?.let { caret - it.to }
             fun matches() = node.refresh() && !node.isPassword && node.isEditable && node.isFocused &&
                 node.text?.toString() == text && field == node
             val requested = SystemClock.uptimeMillis()
             fun selected(): Boolean {
-                if (node.textSelectionStart == at && node.textSelectionEnd == end) return true
-                val seen = selection ?: return false
-                if (seen.whenSent < requested || seen.node != node || seen.from < 0 || seen.to - seen.from != typed.length) return false
-                return seen.from == at || (origin != null && seen.from + origin == at)
+                val seen = selection ?: return node.textSelectionStart == at && node.textSelectionEnd == end
+                if (seen.whenSent < requested || seen.from < 0 || seen.to - seen.from != typed.length) return false
+                if (seen.node == node) return seen.from == at
+                // WebView takes offsets into the entire editable field but reports the
+                // selection on a child containing a single run of formatted text.
+                // Match that run to one unambiguous place in this exact field.
+                val run = seen.node.text?.toString() ?: return false
+                val start = at - seen.from
+                if (seen.node.windowId != node.windowId || seen.to > run.length || start < 0 ||
+                    text.indexOf(run) != start || text.lastIndexOf(run) != start) return false
+                var ancestor = seen.node.parent
+                repeat(16) {
+                    val parent = ancestor ?: return false
+                    if (parent == node) return true
+                    ancestor = parent.parent
+                }
+                return false
             }
-            if (BuildConfig.DEBUG) Log.d("TYPED", "request $at:$end at $caret origin $origin focused ${node.isFocused} here ${field == node}")
             selection = null
             if (!matches() || !select(at, end)) return false
             for (look in 1..12) {
@@ -309,7 +314,11 @@ class TypeService : AccessibilityService() {
                 if (selected()) {
                     val target = at + plain.length + caret - end
                     getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Slashtype", plain))
-                    if (!matches() || !selected() || !node.performAction(AccessibilityNodeInfo.ACTION_PASTE)) return false
+                    if (!matches() || !selected()) return false
+                    if (!node.performAction(AccessibilityNodeInfo.ACTION_PASTE)) {
+                        if (matches()) select(caret)
+                        return false
+                    }
                     if (target > at + plain.length) select(target)
                     return true
                 }
