@@ -21,7 +21,7 @@ public class TestKeyboard extends InputMethodService {
         @Override public void onReceive(Context c, Intent i) {
             if (i.getBooleanExtra("ready", false)) {
                 EditorInfo info = getCurrentInputEditorInfo();
-                if (getCurrentInputConnection() != null && info != null && c.getPackageName().equals(info.packageName)) setResultData("ready");
+                if (getCurrentInputConnection() != null && info != null && info.packageName != null && info.packageName.equals(i.getStringExtra("editor"))) setResultData("ready");
                 return;
             }
             String text = i.getStringExtra("text");

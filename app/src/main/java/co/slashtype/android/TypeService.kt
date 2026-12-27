@@ -1,7 +1,6 @@
 package co.slashtype.android
 
 import android.accessibilityservice.AccessibilityService
-import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Context
@@ -313,7 +312,7 @@ class TypeService : AccessibilityService() {
                 if (!matches()) return false
                 if (selected()) {
                     val target = at + plain.length + caret - end
-                    getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Slashtype", plain))
+                    getSystemService(ClipboardManager::class.java).setPrimaryClip(snippetClip(plain))
                     if (!matches() || !selected()) return false
                     if (!node.performAction(AccessibilityNodeInfo.ACTION_PASTE)) {
                         if (matches()) select(caret)

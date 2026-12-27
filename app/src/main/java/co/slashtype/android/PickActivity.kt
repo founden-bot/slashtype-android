@@ -1,6 +1,5 @@
 package co.slashtype.android
 
-import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
 import android.os.Build
@@ -28,11 +27,11 @@ class PickActivity : ComponentActivity() {
 
     private fun pick(s: Snippet, replaces: Boolean) {
         val clipboard = getSystemService(ClipboardManager::class.java)
-        val copied = runCatching { clipboard.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString() }.getOrNull().orEmpty()
+        val copied = if ("{clipboard}" !in s.text) "" else runCatching { clipboard.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString() }.getOrNull().orEmpty()
         val text = Placeholders.fill(s.text, PhoneClock, clipboard = copied).text
         if (replaces) setResult(RESULT_OK, Intent().putExtra(Intent.EXTRA_PROCESS_TEXT, text))
         else {
-            clipboard.setPrimaryClip(ClipData.newPlainText(s.title, text))
+            clipboard.setPrimaryClip(snippetClip(text))
             // From Android 13 the system shows what was copied itself.
             if (Build.VERSION.SDK_INT < 33) Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show()
         }

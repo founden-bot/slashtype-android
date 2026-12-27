@@ -68,16 +68,16 @@ class TypingTest {
     }
 
     private fun field(kind: String, start: String = "") {
-        app.startActivity(Intent().setClassName(tests.context.packageName, "co.slashtype.android.TestFields").putExtra("kind", kind).putExtra("start", start).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        app.startActivity(Intent().setClassName(tests.context.packageName, "co.slashtype.android.TestFields").putExtra("kind", kind).putExtra("start", start).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         phone.wait(Until.hasObject(By.pkg(tests.context.packageName)), 5000)
         Thread.sleep(if (first) 5000 else 1500); first = false
     }
 
-    private fun send(text: String, gap: Long, paste: Boolean = false) {
+    private fun send(text: String, gap: Long, paste: Boolean = false, editor: String = tests.context.packageName) {
         wait("the keyboard to connect to the test field", 20_000) {
             val done = CountDownLatch(1)
             var attached = false
-            app.sendOrderedBroadcast(Intent("co.slashtype.test.TYPE").setPackage(tests.context.packageName).putExtra("ready", true), null, object : BroadcastReceiver() {
+            app.sendOrderedBroadcast(Intent("co.slashtype.test.TYPE").setPackage(tests.context.packageName).putExtra("ready", true).putExtra("editor", editor), null, object : BroadcastReceiver() {
                 override fun onReceive(c: Context, i: Intent) { attached = resultData == "ready"; done.countDown() }
             }, null, Activity.RESULT_OK, null, null)
             done.await(2, TimeUnit.SECONDS) && attached
@@ -132,12 +132,19 @@ class TypingTest {
     @Test fun webFormattedTextFast() = formatted(FAST)
     @Test fun webFormattedTextNoSuffix() = formatted(PACE, "<i>One</i> <b>two</b> three,", "")
     private fun formatted(pace: Long, greeting: String = "<b>Hello</b> Anna,", suffix: String = " bye") {
+        // A newly attached WebView needs a new input connection. Do not reuse the previous editor.
         field("web-rich", "$greeting&nbsp;"); send("/late$suffix", pace)
         val becomes = "$greeting Running about 10 minutes late, sorry!$suffix"
         var got = read().replace("&nbsp;", " ")
         for (more in 1..10) { if (got == becomes) break; Thread.sleep(300); got = read().replace("&nbsp;", " ") }
         Log.i("TYPED", "web-rich -> $got")
         assertEquals(becomes, got)
+    }
+
+    @Test fun privateClipboardPreview() {
+        val clip = snippetClip("Private reply")
+        assertTrue(clip.description.extras!!.getBoolean(android.content.ClipDescription.EXTRA_IS_SENSITIVE))
+        assertEquals("Private reply", clip.getItemAt(0).text)
     }
 
     @Test fun clipboard() {
@@ -168,7 +175,14 @@ class TypingTest {
         val mine = android.content.ComponentName(app, SnippetKeyboard::class.java).flattenToShortString()
         library.change { l -> l.copy(agreed = false, snippets = l.snippets.map { if (it.keyword == "/late") it.copy(folder = "Work") else it }) }
         tests.runOnMainSync { app.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("x", "see you at 5")) }
+        // Change the keyboard away from the editor, then focus a new input.
+        // On Android 11 changing it during a window transition leaves it invisible.
+        phone.pressHome()
+        phone.waitForIdle()
         shell("ime enable $mine"); shell("ime set $mine")
+        wait("the snippet keyboard to be selected") { shell("settings get secure default_input_method").trim() == mine }
+        // The Android 13 copy preview can cover the bottom row.
+        phone.wait(Until.gone(By.res("com.android.systemui", "clipboard_overlay")), 7000)
         try {
             field("plain", "Hi, ")
             fun tap(s: androidx.test.uiautomator.BySelector) { val key = phone.wait(Until.findObject(s), 6000); assertNotNull("$s", key); key.click(); Thread.sleep(700) }
@@ -193,7 +207,7 @@ class TypingTest {
         app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         phone.wait(Until.findObject(By.res("try")), 8000)!!.click()
         assertNotNull(phone.wait(Until.findObject(By.res("field")), 4000)); Thread.sleep(1200)
-        send("ok /late bye", PACE)
+        send("ok /late bye", PACE, editor = app.packageName)
         // The emulator's first screens can stand still for ten seconds; what was typed meanwhile then comes in one go.
         val becomes = "ok Running about 10 minutes late, sorry! bye"
         for (more in 1..20) { if (phone.findObject(By.res("field"))?.text == becomes) break; Thread.sleep(300) }
