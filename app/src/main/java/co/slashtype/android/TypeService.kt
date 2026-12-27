@@ -100,7 +100,12 @@ class TypeService : AccessibilityService() {
         offer(now, shelf)
     }
 
+    // WebView can expose the selection only on the event, not on the refreshed node.
+    private class Selection(val node: AccessibilityNodeInfo, val from: Int, val to: Int)
+    @Volatile private var selection: Selection? = null
+
     private fun moved(event: AccessibilityEvent) {
+        if (busy && !event.isPassword) selection = event.source?.let { Selection(it, event.fromIndex, event.toIndex) }
         if (!bar.isShown || busy || event.isPassword) return
         val text = event.text.firstOrNull()?.toString() ?: return
         if (event.fromIndex == event.toIndex && event.fromIndex in 0..text.length) {
@@ -130,7 +135,12 @@ class TypeService : AccessibilityService() {
             val done = runCatching {
                 // A web page does not say what stands before its cursor when asked as a keyboard asks, only as a field.
                 val web = webRole(node) != null
-                rest(if (web) 450 else 250)
+                // A selection in a rich editor temporarily replaces the cursor. Wait for
+                // the trailing input even if the last two reports were far apart.
+                if (web && isFormatted(node)) {
+                    val until = SystemClock.uptimeMillis() + 2500
+                    while (SystemClock.uptimeMillis() - changedAt < 700 && SystemClock.uptimeMillis() < until) Thread.sleep(25)
+                } else rest(if (web) 450 else 250)
                 byKeys = Build.VERSION.SDK_INT >= 33 && !web && asKeyboard(typed, ahead, filled, node)
                 byKeys || asField(typed, ahead, filled, node)
             }.onFailure { if (BuildConfig.DEBUG) Log.w("TYPED", it) }.getOrDefault(false)
@@ -138,6 +148,7 @@ class TypeService : AccessibilityService() {
             if (done) library.change { it.copy(typed = it.typed + 1) }
             main.postDelayed({
                 busy = false
+                selection = null
                 // A keyword typed right behind the snippet, while it was going in, has its turn now. The field is asked what
                 // stands there: a text set whole is not reported by every Android.
                 val (heard, there) = meanwhile ?: return@postDelayed
@@ -268,7 +279,12 @@ class TypeService : AccessibilityService() {
         if (isFormatted(node) && plain == filled.text) {
             fun matches() = node.refresh() && !node.isPassword && node.isEditable &&
                 node.text?.toString()?.let { it.startsWith(typed, at) && it.take(at) == text.take(at) } == true
-            fun selected() = node.textSelectionStart == at && node.textSelectionEnd == end
+            fun selected(): Boolean {
+                if (node.textSelectionStart == at && node.textSelectionEnd == end) return true
+                val seen = selection ?: return false
+                return seen.node == node && seen.from == at && seen.to == end
+            }
+            selection = null
             if (!matches() || !select(at, end)) return false
             for (look in 1..12) {
                 Thread.sleep(40)
@@ -281,7 +297,11 @@ class TypeService : AccessibilityService() {
                     if (target > at + plain.length) select(target)
                     return true
                 }
-                if (look % 4 == 0 && look < 12 && !select(at, end)) return false
+                if (look == 12) {
+                    if (BuildConfig.DEBUG) Log.d("TYPED", "unconfirmed selection " + node.textSelectionStart + ":" + node.textSelectionEnd + " event " + selection?.from + ":" + selection?.to)
+                    val restore = (cursor + (node.text?.length ?: text.length) - text.length).coerceAtLeast(end)
+                    select(restore)
+                }
             }
             return false
         }
