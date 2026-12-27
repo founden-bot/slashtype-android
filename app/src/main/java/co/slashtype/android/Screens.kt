@@ -84,7 +84,7 @@ fun App(activity: MainActivity) {
         else edit(null, copied)
     }
 
-    LaunchedEffect(Unit) { cloud.read(); activity.askToRate() }
+    LaunchedEffect(Unit) { if (!Shop.ON_SITE) cloud.read(); activity.askToRate() }
     LaunchedEffect(activity.shared) { activity.shared?.let { activity.shared = null; trail = listOf(HOME); edit(null, it) } }
     val on = activity.typingOn && shelf.agreed
     // Back from Android's settings with the switch on: straight to trying it.
