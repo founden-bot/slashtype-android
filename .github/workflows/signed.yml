@@ -1,0 +1,36 @@
+name: signed
+# The file handed to the app stores that are not Google's: is its signature right, does it install and open, and is nothing of Google's in it?
+on: { push: { branches: [stores] } }
+permissions: { contents: write }
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    strategy: { fail-fast: false, matrix: { api: [30, 34] } }
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          T=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $T/apksigner verify --verbose --print-certs --min-sdk-version 26 Slashtype.apk | head -12
+          $T/zipalign -c -v 4 Slashtype.apk | tail -1
+          $T/aapt2 dump badging Slashtype.apk | grep -E "^package|targetSdk|uses-permission|^launchable" | head -20
+          ! $T/dexdump -l plain Slashtype.apk 2>/dev/null | grep -m1 "Lcom/android/billingclient\|Lcom/google/android/play" || exit 1
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            adb install Slashtype.apk
+            adb logcat -c
+            adb shell am start -W -n co.slashtype.android/.MainActivity
+            sleep 8
+            adb exec-out screencap -p > open.png
+            adb shell pidof co.slashtype.android
+            adb logcat -d | grep -E "FATAL EXCEPTION|AndroidRuntime" | head -20
+            python3 walk.py
+            test -z "$(adb logcat -d | grep 'FATAL EXCEPTION')"
+      - if: always()
+        run: gh release create "signed-${{ github.run_number }}-android-${{ matrix.api }}" *.png --prerelease --title "The signed file, opened on Android ${{ matrix.api }}" --notes "Pictures of a check, no app file."
+        env: { GH_TOKEN: '${{ github.token }}' }
