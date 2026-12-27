@@ -3,6 +3,8 @@
 Type a keyword such as `/addr` in any app and it becomes the text you saved, with the keyboard you already use.
 Kotlin and Jetpack Compose, Android 8 and later. The website is https://slashtype.co/android.
 
+**Get it:** [Google Play](https://play.google.com/store/apps/details?id=co.slashtype.android), free for 10 snippets. It also uses the library of Slashtype for [Mac](https://slashtype.co), [Windows](https://slashtype.co/windows) and [iPhone](https://slashtype.co/iphone), all of its snippets, at no extra cost: [one text expander for Mac, Windows, iPhone and Android](https://slashtype.co/text-expander-mac-windows-iphone?utm_source=github-slashtype-android).
+
 - **Rules** (`KeywordRule.kt`, `Placeholders.kt`): the same as Slashtype on the Mac, Windows and the iPhone.
 - **Typing** (`TypeService.kt`): an accessibility service that compares the end of the field being typed in with the
   person's keywords. From Android 13 it writes the way a keyboard does; before that it sets the field's text. It keeps,
