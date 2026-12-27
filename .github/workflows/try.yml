@@ -32,7 +32,7 @@ jobs:
           adb logcat -G 8M; adb logcat -c
           O=""; [ -n "${{ inputs.only }}" ] && O="-e class co.slashtype.android.${{ inputs.only }}" || O="-e class co.slashtype.android.TypingTest"
           # Every second: does Android show a keyboard, which one, and is its window drawn.
-          (while :; do adb shell 'echo "$(date +%H:%M:%S) $(dumpsys input_method | grep -oE "mInputShown=[a-z]+|mShowRequested=[a-z]+|mCurMethodId=[^ ]+" | tr "\n" " ") $(dumpsys window InputMethod | grep -oE "isVisible=[a-z]+|isOnScreen=[a-z]+|mHasSurface=[a-z]+" | tr "\n" " ")"' >> log-ime-${{ matrix.api }}.txt 2>/dev/null; sleep 1; done) &
+          (while :; do adb shell 'echo "$(date +%H:%M:%S) $(dumpsys input_method | grep -oE "mInputShown=[a-z]+|mShowRequested=[a-z]+|mCurMethodId=[^ ]+" | tr "\n" " ") $(dumpsys window InputMethod | grep -oE "isVisible=[a-z]+|isOnScreen=[a-z]+|mHasSurface=[a-z]+" | tr "\n" " ") $(dumpsys window | grep -m1 mCurrentFocus)"' >> log-ime-${{ matrix.api }}.txt 2>/dev/null; sleep 1; done) &
           for i in $(seq ${{ inputs.times }}); do adb shell "settings put secure enabled_accessibility_services ''"; timeout 480 adb shell am instrument -w $O co.slashtype.android.test/androidx.test.runner.AndroidJUnitRunner | tee -a result.txt; done
           adb logcat -d -s TYPED:D TestRunner:I AndroidRuntime:E | cut -c1-240 > log-${{ matrix.api }}.txt
           # What the service heard in each test that failed.
@@ -41,7 +41,7 @@ jobs:
           bash tools/plain.sh plain-${{ matrix.api }}
           ! grep -q '^FAILURES' result.txt && grep -q '^OK (' result.txt
       - if: always()
-        run: gh release upload "build-${{ inputs.build }}" plain-*.png log-*.txt --clobber || true
+        run: mkdir r; for f in log-*.txt; do cp "$f" "r/${f%.txt}-try${{ github.run_number }}.txt"; done; gh release upload "build-${{ inputs.build }}" plain-*.png log-*.txt r/*.txt --clobber || true
         env: { GH_TOKEN: '${{ github.token }}' }
   walk:
     if: ${{ inputs.only == '' || startsWith(inputs.only, 'Walk') }}
