@@ -262,8 +262,17 @@ class TypeService : AccessibilityService() {
         fun select(from: Int, to: Int = from) = node.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, Bundle().apply {
             putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, from); putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, to)
         })
+        /** A page that is behind still moves its cursor for the letters before: the keyword is chosen once the page says so. */
+        fun chosen(from: Int, to: Int): Boolean {
+            for (look in 0..11) {
+                if (look % 4 == 0 && !select(from, to)) return false
+                Thread.sleep(40); node.refresh()
+                if (node.textSelectionStart == from && node.textSelectionEnd == to) break
+            }
+            return true
+        }
         // A web page's formatted text would lose its format with a new text: there the snippet goes over the keyword alone.
-        if (isFormatted(node) && plain == filled.text && select(at, end)) {
+        if (isFormatted(node) && plain == filled.text && chosen(at, end)) {
             getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Slashtype", plain))
             if (node.performAction(AccessibilityNodeInfo.ACTION_PASTE)) { if (cursor > end) select(at + plain.length + cursor - end); return true }
         }
