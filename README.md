@@ -3,6 +3,8 @@
 Type a keyword such as `/addr` in any app and it becomes the text you saved, with the keyboard you already use.
 Kotlin and Jetpack Compose, Android 8 and later. The website is https://slashtype.co/android.
 
+- **Live on Google Workspace Marketplace (Gmail Add-on):** [Slashtype for Gmail](https://workspace.google.com/marketplace/app/slashtype_text_expander_and_canned_respo/531809974917) — 1-click canned responses in Gmail web & mobile, **compose-only permission (cannot read your mail)**, 20 free snippets with your Google account, synced to Mac, Windows & phones ([slashtype.co/gmail](https://slashtype.co/gmail?utm_source=github-mobile-readme)).
+
 **Get it:** [Google Play](https://play.google.com/store/apps/details?id=co.slashtype.android), free for 10 snippets. It also uses the library of Slashtype for [Mac](https://slashtype.co), [Windows](https://slashtype.co/windows) and [iPhone](https://slashtype.co/iphone), all of its snippets, at no extra cost: [one text expander for Mac, Windows, iPhone and Android](https://slashtype.co/text-expander-mac-windows-iphone?utm_source=github-slashtype-android).
 
 - **Rules** (`KeywordRule.kt`, `Placeholders.kt`): the same as Slashtype on the Mac, Windows and the iPhone.
